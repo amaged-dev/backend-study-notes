@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2554 2564" width="2554" height="2564">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2554.3936" height="2564.25" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">OWASP API Security Top 10 (2023) — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">The ten most common API risks, what each looks like in a marketplace backend, and where it&#x27;s covered in this track.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. The list</tspan></text>
+<rect x="0" y="230" width="120" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="60.0" y="257.9">#</tspan></text>
+<rect x="120" y="230" width="520" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="257.9">Risk</tspan></text>
+<rect x="640" y="230" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1020.0" y="257.9">Looks like</tspan></text>
+<rect x="1400" y="230" width="500" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="257.9">Covered in</tspan></text>
+<rect x="0" y="276" width="120" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="60.0" y="303.6">API1</tspan></text>
+<rect x="120" y="276" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="303.6">Broken Object Level Authorization</tspan></text>
+<rect x="640" y="276" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1020.0" y="303.6">GET /orders/:id returns anyone&#x27;s order</tspan></text>
+<rect x="1400" y="276" width="500" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="303.6">04 authorization</tspan></text>
+<rect x="0" y="322" width="120" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="60.0" y="349.6">API2</tspan></text>
+<rect x="120" y="322" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="349.6">Broken Authentication</tspan></text>
+<rect x="640" y="322" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1020.0" y="349.6">no rate limit on login, JWT &#x27;none&#x27; accepted</tspan></text>
+<rect x="1400" y="322" width="500" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="349.6">01 sessions vs JWT</tspan></text>
+<rect x="0" y="368" width="120" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="60.0" y="395.6">API3</tspan></text>
+<rect x="120" y="368" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="395.6">Broken Object Property Level Auth</tspan></text>
+<rect x="640" y="368" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1020.0" y="395.6">mass assignment of role; response leaks passwordHash</tspan></text>
+<rect x="1400" y="368" width="500" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="395.6">04 authorization</tspan></text>
+<rect x="0" y="414" width="120" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="60.0" y="441.6">API4</tspan></text>
+<rect x="120" y="414" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="441.6">Unrestricted Resource Consumption</tspan></text>
+<rect x="640" y="414" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1020.0" y="441.6">?limit=1000000, huge uploads, unlimited OTP SMS</tspan></text>
+<rect x="1400" y="414" width="500" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="441.6">below + 02-NETWORKING 10</tspan></text>
+<rect x="0" y="460" width="120" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="60.0" y="487.6">API5</tspan></text>
+<rect x="120" y="460" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="487.6">Broken Function Level Authorization</tspan></text>
+<rect x="640" y="460" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1020.0" y="487.6">user calls POST /admin/refunds</tspan></text>
+<rect x="1400" y="460" width="500" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="487.6">04 authorization</tspan></text>
+<rect x="0" y="506" width="120" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="60.0" y="533.5">API6</tspan></text>
+<rect x="120" y="506" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="533.5">Unrestricted Access to Business Flows</tspan></text>
+<rect x="640" y="506" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1020.0" y="533.5">bots buy all limited stock, coupon farming</tspan></text>
+<rect x="1400" y="506" width="500" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="533.5">below</tspan></text>
+<rect x="0" y="552" width="120" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="60.0" y="579.5">API7</tspan></text>
+<rect x="120" y="552" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="579.5">Server Side Request Forgery</tspan></text>
+<rect x="640" y="552" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1020.0" y="579.5">image-import URL hits cloud metadata</tspan></text>
+<rect x="1400" y="552" width="500" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="579.5">05 injection</tspan></text>
+<rect x="0" y="598" width="120" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="60.0" y="625.5">API8</tspan></text>
+<rect x="120" y="598" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="625.5">Security Misconfiguration</tspan></text>
+<rect x="640" y="598" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1020.0" y="625.5">verbose errors, open CORS, debug routes on</tspan></text>
+<rect x="1400" y="598" width="500" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="625.5">below</tspan></text>
+<rect x="0" y="644" width="120" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="60.0" y="671.5">API9</tspan></text>
+<rect x="120" y="644" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="671.5">Improper Inventory Management</tspan></text>
+<rect x="640" y="644" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1020.0" y="671.5">old /v1 still live without new checks</tspan></text>
+<rect x="1400" y="644" width="500" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="671.5">below</tspan></text>
+<rect x="0" y="690" width="120" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="60.0" y="717.5">API10</tspan></text>
+<rect x="120" y="690" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="717.5">Unsafe Consumption of APIs</tspan></text>
+<rect x="640" y="690" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1020.0" y="717.5">trusting a partner&#x27;s response / webhook blindly</tspan></text>
+<rect x="1400" y="690" width="500" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="717.5">below + 02-NETWORKING 09</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="826.4">2. API4 — unrestricted resource consumption</tspan></text>
+<rect x="0" y="856" width="920" height="229.5" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="895.9">Where it bites</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="932.9">• list endpoints without a max page size</tspan><tspan x="22" y="954.1">• GraphQL queries 10 levels deep</tspan><tspan x="22" y="975.4">• uploads / bodies without size limits</tspan><tspan x="22" y="996.6">• expensive endpoints (report, search, export) with no</tspan><tspan x="22" y="1017.9">   per-user rate limit</tspan><tspan x="22" y="1039.2">• endpoints that cost YOU money per call: SMS, email,</tspan><tspan x="22" y="1060.4">   AI / LLM calls, map APIs</tspan></text>
+<rect x="980" y="856" width="920" height="229.5" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="895.9">Limits to set</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="932.9">• limit = Math.min(req.query.limit ?? 20, 100)</tspan><tspan x="1002" y="954.1">• body size limits, upload size limits, request timeouts</tspan><tspan x="1002" y="975.4">• rate limits per user / API key / IP, tighter on costly</tspan><tspan x="1002" y="996.6">   endpoints (→ 08-SYSTEM-DESIGN 08)</tspan><tspan x="1002" y="1017.9">• quotas + spending alerts on paid providers</tspan><tspan x="1002" y="1039.2">• maxTimeMS / statement_timeout on DB queries</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1175.9">3. API6, API8, API9, API10 in practice</tspan></text>
+<rect x="0" y="1205.5" width="460" height="180.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1245.3">API6 business flows</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1281.5">Per-user limits on coupons,</tspan><tspan x="22" y="1301.5">referrals, flash sales; device /</tspan><tspan x="22" y="1321.5">account age signals; CAPTCHA</tspan><tspan x="22" y="1341.5">or queue for hot drops; detect</tspan><tspan x="22" y="1361.5">abnormal velocity.</tspan></text>
+<rect x="480" y="1205.5" width="460" height="180.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1245.3">API8 misconfiguration</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1281.5">Security headers (helmet),</tspan><tspan x="502" y="1301.5">CORS allow-list, no stack</tspan><tspan x="502" y="1321.5">traces, TLS everywhere, admin</tspan><tspan x="502" y="1341.5">UIs off the public internet,</tspan><tspan x="502" y="1361.5">default creds removed.</tspan></text>
+<rect x="960" y="1205.5" width="460" height="180.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1245.3">API9 inventory</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1281.5">Know every host, version and</tspan><tspan x="982" y="1301.5">environment you expose. Retire</tspan><tspan x="982" y="1321.5">old versions; staging must not</tspan><tspan x="982" y="1341.5">have prod data or open access.</tspan></text>
+<rect x="1440" y="1205.5" width="460" height="180.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1245.3">API10 unsafe consumption</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1281.5">Validate partner responses</tspan><tspan x="1462" y="1301.5">like user input, timeouts on</tspan><tspan x="1462" y="1321.5">every call, verify webhook</tspan><tspan x="1462" y="1341.5">signatures, don&#x27;t follow</tspan><tspan x="1462" y="1361.5">redirects blindly.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1476.7">4. A security checklist for every new endpoint</tspan></text>
+<rect x="0" y="1506.25" width="1900" height="138.0" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1539.5">[ ] authenticated? which roles / scopes?           [ ] object scoped by owner / tenant in the QUERY?</tspan><tspan x="22" y="1559.5">[ ] input validated with a strict schema?         [ ] response mapped to a DTO (no internal fields)?</tspan><tspan x="22" y="1579.5">[ ] limits: page size, body size, rate limit?     [ ] costs money or triggers SMS / email? → stricter limit</tspan><tspan x="22" y="1599.5">[ ] idempotent or idempotency key for retries?    [ ] audit log for money / permission changes?</tspan><tspan x="22" y="1619.5">[ ] tests: other user → 404, wrong role → 403, bad input → 400</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1734.7">5. Trade-offs</tspan></text>
+<rect x="0" y="1764.25" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="1802.0">⚖ Trade-off: Strict limits everywhere</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="1842.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1869.3">Protects availability and your bill</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="1905.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1932.8">Legit power users / partners hit limits; support tickets</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="1969.2">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1996.3">Sensible defaults + higher limits per API key / plan;</tspan><tspan x="40" y="2018.8">return 429 with Retry-After and clear docs</tspan></text>
+<rect x="980" y="1764.25" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="1802.0">⚖ Trade-off: Bot defences on business flows</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="1842.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1869.3">Fair access, less fraud</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="1905.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1932.8">CAPTCHAs and checks add friction for real users</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="1969.2">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1996.3">Only on high-value flows; risk-based (step up only when</tspan><tspan x="1020" y="2018.8">signals look abnormal)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2132.7">6. Test yourself</tspan></text>
+<rect x="0" y="2162.25" width="1900" height="342.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2202.1">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2241.1">Q: Name the top 3 OWASP API risks.</tspan><tspan x="22" y="2264.8">A: BOLA, broken authentication, broken object property level authorization.</tspan><tspan x="22" y="2288.6"></tspan><tspan x="22" y="2312.3">Q: How do you prevent unrestricted resource consumption on a list endpoint?</tspan><tspan x="22" y="2336.1">A: Cap page size, rate limit, timeouts on the query.</tspan><tspan x="22" y="2359.8"></tspan><tspan x="22" y="2383.6">Q: Why is an old /v1 endpoint a security risk?</tspan><tspan x="22" y="2407.3">A: It may lack newer checks and nobody monitors it (improper inventory).</tspan><tspan x="22" y="2431.1"></tspan><tspan x="22" y="2454.8">Q: Is a partner&#x27;s API response trusted input?</tspan><tspan x="22" y="2478.6">A: No: validate it, time-limit it, verify signatures.</tspan></text>
+<ellipse cx="2242.1968" cy="1033.54" rx="252.19679999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2242.1967999999997" y="1016.4">maxTimeMS /</tspan><tspan x="2242.1967999999997" y="1038.9">statement_timeout</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2242.1967999999997" y="1043.0">Mongo / Postgres settings that abort</tspan><tspan x="2242.1967999999997" y="1063.0">a query running too long.</tspan></text>
+<polyline points="1988,1033.54 1457.7,1033.54" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

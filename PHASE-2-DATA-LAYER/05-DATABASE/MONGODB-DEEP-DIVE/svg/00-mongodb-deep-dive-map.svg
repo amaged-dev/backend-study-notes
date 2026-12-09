@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2780 2296" width="2780" height="2296">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2780" height="2296" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">MongoDB Deep Dive — Study Map</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Part of 05-DATABASE. Study in number order (01 → 25). Each topic: NN-topic (detailed) and NN-topic-simple.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="304.7">Queries</tspan></text>
+<rect x="300" y="230" width="560" height="150" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="264.9">01 · How MongoDB Runs Queries</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="308.1">planner, plan cache, explain,</tspan><tspan x="320" y="329.4">working set, hard limits</tspan></text>
+<rect x="920" y="230" width="560" height="150" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="940" y="264.9">02 · Queries &amp; Updates Done Right</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="940" y="308.1">projections, atomic operators,</tspan><tspan x="940" y="329.4">upserts, bulk writes, traps</tspan></text>
+<polyline points="864,305 916,305" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="0" y="524.7">Aggregation</tspan></text>
+<rect x="300" y="450" width="560" height="150" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="484.9">03 · Aggregation Fundamentals</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="528.1">stages, expressions,</tspan><tspan x="320" y="549.4">accumulators, find vs aggregate</tspan></text>
+<polyline points="1200,384 580,446" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="920" y="450" width="560" height="150" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="940" y="484.9">04 · Stage Order &amp; Optimizer</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="940" y="528.1">first / last rules, index use,</tspan><tspan x="940" y="549.4">what gets reordered</tspan></text>
+<polyline points="864,525 916,525" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1540" y="450" width="560" height="150" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1560" y="484.9">05 · Memory &amp; In-Memory Sorts</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1560" y="528.1">blocking stages, 100 MB,</tspan><tspan x="1560" y="549.4">allowDiskUse, 16 MB</tspan></text>
+<polyline points="1484,525 1536,525" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#f08c00" text-anchor="start" opacity="1.0"><tspan x="0" y="744.7">Design &amp; production</tspan></text>
+<rect x="300" y="670" width="560" height="150" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="705.0">06 · $lookup &amp; Joins</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="748.1">foreignField index, join last,</tspan><tspan x="320" y="769.4">embed vs join</tspan></text>
+<polyline points="1820,604 580,666" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="920" y="670" width="560" height="150" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="940" y="705.0">07 · Schema Patterns</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="940" y="748.1">access patterns, patterns,</tspan><tspan x="940" y="769.4">anti-patterns, validation</tspan></text>
+<polyline points="864,745 916,745" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1540" y="670" width="560" height="150" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1560" y="705.0">08 · Aggregation Recipes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1560" y="748.1">facet, topN, time buckets,</tspan><tspan x="1560" y="769.4">windows, $merge views</tspan></text>
+<polyline points="1484,745 1536,745" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="2160" y="670" width="560" height="150" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="2180" y="705.0">09 · Transactions &amp; Production</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="2180" y="748.1">when to use, concerns, Mongoose</tspan><tspan x="2180" y="769.4">gotchas, slow queries</tspan></text>
+<polyline points="2104,745 2156,745" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="964.7">Indexes &amp; cluster</tspan></text>
+<rect x="300" y="890" width="560" height="150" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="925.0">10 · Indexes, Every Type</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="968.1">ESR trap, partial, multikey,</tspan><tspan x="320" y="989.4">collation, live builds</tspan></text>
+<polyline points="2440,824 580,886" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="920" y="890" width="560" height="150" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="940" y="925.0">11 · Replica Sets in Practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="940" y="968.1">failover, write / read concern,</tspan><tspan x="940" y="989.4">read preference</tspan></text>
+<polyline points="864,965 916,965" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1540" y="890" width="560" height="150" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1560" y="925.0">12 · Sharding in MongoDB</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1560" y="968.1">shard key, scatter-gather,</tspan><tspan x="1560" y="989.4">balancer, reshard</tspan></text>
+<polyline points="1484,965 1536,965" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="0" y="1184.7">Special data</tspan></text>
+<rect x="300" y="1110" width="560" height="150" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="1145.0">13 · Time Series, TTL &amp; Capped</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="1188.2">expiry rules, buckets,</tspan><tspan x="320" y="1209.4">which tool when</tspan></text>
+<polyline points="1820,1044 580,1106" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="920" y="1110" width="560" height="150" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="940" y="1145.0">14 · Change Streams</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="940" y="1188.2">resume tokens, at-least-once,</tspan><tspan x="940" y="1209.4">pre / post images</tspan></text>
+<polyline points="864,1185 916,1185" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1540" y="1110" width="560" height="150" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1560" y="1145.0">15 · Atlas Search &amp; Vector</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1560" y="1188.2">$search rules, facets,</tspan><tspan x="1560" y="1209.4">embeddings, hybrid</tspan></text>
+<polyline points="1484,1185 1536,1185" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#f08c00" text-anchor="start" opacity="1.0"><tspan x="0" y="1404.7">Running it</tspan></text>
+<rect x="300" y="1330" width="560" height="150" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="1365.0">16 · Performance &amp; Monitoring</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="1408.2">profiler, maxTimeMS,</tspan><tspan x="320" y="1429.4">metrics, symptoms</tspan></text>
+<polyline points="1820,1264 580,1326" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="920" y="1330" width="560" height="150" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="940" y="1365.0">17 · Node Driver &amp; Mongoose</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="940" y="1408.2">pools, timeouts, retries,</tspan><tspan x="940" y="1429.4">prod settings</tspan></text>
+<polyline points="864,1405 916,1405" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#c2255c" text-anchor="start" opacity="1.0"><tspan x="0" y="1624.7">Senior level</tspan></text>
+<rect x="300" y="1550" width="560" height="150" rx="12" fill="#ffc9c9" stroke="#c2255c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="1585.0">18 · Schema Migrations</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="1628.2">versioning, expand / contract,</tspan><tspan x="320" y="1649.4">batched backfills</tspan></text>
+<polyline points="1200,1484 580,1546" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="920" y="1550" width="560" height="150" rx="12" fill="#ffc9c9" stroke="#c2255c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="940" y="1585.0">19 · Concurrency &amp; Idempotency</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="940" y="1628.2">lost updates, versions,</tspan><tspan x="940" y="1649.4">hot docs, idempotency keys</tspan></text>
+<polyline points="864,1625 916,1625" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1540" y="1550" width="560" height="150" rx="12" fill="#ffc9c9" stroke="#c2255c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1560" y="1585.0">20 · MongoDB Security</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1560" y="1628.2">operator injection, roles,</tspan><tspan x="1560" y="1649.4">encryption layers</tspan></text>
+<polyline points="1484,1625 1536,1625" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="2160" y="1550" width="560" height="150" rx="12" fill="#ffc9c9" stroke="#c2255c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="2180" y="1585.0">21 · Multi-Tenancy</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="2180" y="1628.2">tenantId first, scoping,</tspan><tspan x="2180" y="1649.4">noisy neighbours</tspan></text>
+<polyline points="2104,1625 2156,1625" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="0" y="1844.7">Operate &amp; design</tspan></text>
+<rect x="300" y="1770" width="560" height="150" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="1805.0">22 · Backups &amp; DR</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="1848.2">replica ≠ backup, RPO / RTO,</tspan><tspan x="320" y="1869.4">PITR, restore drills</tspan></text>
+<polyline points="2440,1704 580,1766" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="920" y="1770" width="560" height="150" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="940" y="1805.0">23 · Deleting &amp; Archiving</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="940" y="1848.2">batched deletes, archive,</tspan><tspan x="940" y="1869.4">soft deletes</tspan></text>
+<polyline points="864,1845 916,1845" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1540" y="1770" width="560" height="150" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1560" y="1805.0">24 · Testing MongoDB Code</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1560" y="1848.2">real mongod, replica set,</tspan><tspan x="1560" y="1869.4">plan tests</tspan></text>
+<polyline points="1484,1845 1536,1845" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="2160" y="1770" width="560" height="150" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="2180" y="1805.0">25 · Case Studies</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="2180" y="1848.2">chat, inventory, feed, orders,</tspan><tspan x="2180" y="1869.4">Mongo vs Postgres</tspan></text>
+<polyline points="2104,1845 2156,1845" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="300" y="2000" width="2420" height="126" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="322" y="2038.9">Already covered elsewhere</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="322" y="2075.1">• 05-DATABASE 03 (modeling basics), 04 (indexes &amp; ESR), 05 (query performance), 07 (concurrency), 09 (replica sets), 11 (sharding)</tspan><tspan x="322" y="2097.6">• 07-SEARCH 02 (Atlas Search), 05 (change streams for sync) · 06-CACHING-MESSAGING 03 (BullMQ for refresh jobs)</tspan></text>
+<rect x="0" y="2166" width="2720" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1360.0" y="2207.5">Follow the arrows. 04 and 05 are the heart of fast aggregations: read them twice.</tspan></text>
+</svg>

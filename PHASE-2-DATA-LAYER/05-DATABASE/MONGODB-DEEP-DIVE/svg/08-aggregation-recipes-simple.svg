@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 1960 401" width="1960" height="401">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="1960" height="400.75" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="44" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="41.8">Aggregation Recipes — the simple version</tspan></text>
+<rect x="0" y="100" width="600" height="130.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="139.8">List + count</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="179.8">$match then $facet;</tspan><tspan x="22" y="204.8">big sets: cached count.</tspan></text>
+<rect x="650" y="100" width="600" height="130.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="139.8">Top N per group</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="179.8">$topN, not $push + $slice.</tspan></text>
+<rect x="1300" y="100" width="600" height="130.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="139.8">Time &amp; windows</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="179.8">$dateTrunc + timezone,</tspan><tspan x="1322" y="204.8">$setWindowFields.</tspan></text>
+<rect x="0" y="260.75" width="1900" height="80" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="307.9">Heavy dashboards: precompute with $merge on a schedule.</tspan></text>
+</svg>

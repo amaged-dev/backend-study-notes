@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 1960 584" width="1960" height="584">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="1960" height="584.0" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="44" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="41.8">Streams &amp; Buffers — the simple version</tspan></text>
+<rect x="0" y="100" width="920" height="133.25" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="139.8">Without streams</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="180.7">Read the whole 2 GB file into memory,</tspan><tspan x="22" y="206.9">then send it. Slow start, can crash.</tspan></text>
+<rect x="980" y="100" width="920" height="133.25" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="139.8">With streams</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="180.7">Read a small piece, send it, read the next.</tspan><tspan x="1002" y="206.9">Constant memory, starts at once.</tspan></text>
+<rect x="0" y="263.25" width="560" height="90" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="301.9">Readable</tspan><tspan x="280.0" y="328.2">(file, DB cursor, req)</tspan></text>
+<polyline points="564,308.25 646,308.25" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="650" y="263.25" width="560" height="90" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="930.0" y="301.9">Transform</tspan><tspan x="930.0" y="328.2">(CSV, gzip)</tspan></text>
+<polyline points="1214,308.25 1296,308.25" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1300" y="263.25" width="560" height="90" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1580.0" y="301.9">Writable</tspan><tspan x="1580.0" y="328.2">(res, file, S3)</tspan></text>
+<rect x="0" y="393.25" width="920" height="130.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="433.1">Backpressure</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="473.0">If the destination is slow, the source pauses.</tspan><tspan x="22" y="498.0">That&#x27;s what keeps memory small.</tspan></text>
+<rect x="980" y="393.25" width="920" height="130.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="433.1">Use pipeline()</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="473.0">Handles backpressure AND errors for you.</tspan><tspan x="1002" y="498.0">Avoid on(&#x27;data&#x27;) + write() by hand.</tspan></text>
+</svg>

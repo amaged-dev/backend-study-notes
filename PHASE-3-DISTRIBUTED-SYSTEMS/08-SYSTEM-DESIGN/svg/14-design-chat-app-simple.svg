@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 1960 556" width="1960" height="556">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="1960" height="555.75" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="44" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="41.8">Design a Chat App — the simple version</tspan></text>
+<rect x="0" y="100" width="345" height="90" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="172.5" y="151.5">Alice&#x27;s phone</tspan></text>
+<polyline points="348,145 382,145" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="385" y="100" width="345" height="90" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="557.5" y="139.0">Chat server A</tspan><tspan x="557.5" y="164.0">① save message</tspan></text>
+<polyline points="733,145 767,145" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="770" y="100" width="345" height="90" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="942.5" y="151.5">Pub/sub</tspan></text>
+<polyline points="1118,145 1152,145" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1155" y="100" width="345" height="90" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1327.5" y="151.5">Chat server B</tspan></text>
+<polyline points="1503,145 1537,145" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1540" y="100" width="345" height="90" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1712.5" y="151.5">Bob&#x27;s phone</tspan></text>
+<rect x="0" y="230" width="600" height="155.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.9">WebSockets</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="309.8">Each phone keeps one open</tspan><tspan x="22" y="334.8">connection to a chat server.</tspan></text>
+<rect x="650" y="230" width="600" height="155.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="269.9">Save first</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="309.8">Store the message, THEN show ✓.</tspan><tspan x="672" y="334.8">So it can never be lost.</tspan></text>
+<rect x="1300" y="230" width="600" height="155.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="269.9">Offline?</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="309.8">Send a push notification;</tspan><tspan x="1322" y="334.8">the app fetches missed</tspan><tspan x="1322" y="359.8">messages when it reconnects.</tspan></text>
+<rect x="0" y="425.75" width="1900" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="467.9">Messages stored per chat, sorted by a server-given id → same order for everyone.</tspan></text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2160 1222" width="2160" height="1222">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2160" height="1222" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">DevOps &amp; Cloud — Study Map</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Track 10 (Phase 4). Study in number order (01 → 07). Each topic: NN-topic (detailed) and NN-topic-simple.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="304.7">Ship it</tspan></text>
+<rect x="300" y="230" width="560" height="150" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="264.9">01 · Docker for Node</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="308.1">multi-stage, caching,</tspan><tspan x="320" y="329.4">PID 1 &amp; SIGTERM</tspan></text>
+<rect x="920" y="230" width="560" height="150" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="940" y="264.9">02 · Kubernetes Basics</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="940" y="308.1">deployments, probes,</tspan><tspan x="940" y="329.4">resources, autoscaling</tspan></text>
+<polyline points="864,305 916,305" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1540" y="230" width="560" height="150" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1560" y="264.9">03 · CI/CD &amp; Deployments</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1560" y="308.1">build once, canary,</tspan><tspan x="1560" y="329.4">migrations during deploys</tspan></text>
+<polyline points="1484,305 1536,305" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#f08c00" text-anchor="start" opacity="1.0"><tspan x="0" y="524.7">AWS</tspan></text>
+<rect x="300" y="450" width="560" height="150" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="484.9">04 · AWS Core</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="528.1">VPC, compute options,</tspan><tspan x="320" y="549.4">S3, RDS, IAM</tspan></text>
+<polyline points="1820,384 580,446" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="920" y="450" width="560" height="150" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="940" y="484.9">05 · Messaging &amp; Serverless</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="940" y="528.1">SQS, SNS, EventBridge,</tspan><tspan x="940" y="549.4">Lambda</tspan></text>
+<polyline points="864,525 916,525" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="0" y="744.7">Run it well</tspan></text>
+<rect x="300" y="670" width="560" height="150" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="705.0">06 · Terraform (IaC)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="748.1">plan / apply, state,</tspan><tspan x="320" y="769.4">modules, drift</tspan></text>
+<polyline points="1200,604 580,666" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="920" y="670" width="560" height="150" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="940" y="705.0">07 · Cloud Cost Awareness</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="940" y="748.1">bill drivers, tags,</tspan><tspan x="940" y="769.4">unit cost, commitments</tspan></text>
+<polyline points="864,745 916,745" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="300" y="900" width="1800" height="152" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="322" y="938.9">Already covered elsewhere</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="322" y="975.1">• 01-NODE-TYPESCRIPT 07 (graceful shutdown) · 02-NETWORKING 07 (health checks, LB timeouts)</tspan><tspan x="322" y="997.6">• 04-SECURITY 07 (secrets, least privilege) · 05-DATABASE 13 (zero-downtime migrations)</tspan><tspan x="322" y="1020.1">• 06-CACHING-MESSAGING 03 (BullMQ vs SQS), 05 (Kafka vs Kinesis / MSK)</tspan></text>
+<rect x="0" y="1092" width="2100" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1050.0" y="1133.5">Follow the arrows. Package (01), run (02), ship (03), then the cloud pieces, then keep it reproducible and affordable.</tspan></text>
+</svg>

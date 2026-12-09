@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2780 1230" width="2780" height="1230">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2780" height="1230" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Networking &amp; HTTP Deep Dive — Study Map</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Track 02 (Phase 1). Study in number order (01 → 10). Each topic: NN-topic (detailed) and NN-topic-simple.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="306.6">The connection</tspan></text>
+<rect x="300" y="230" width="560" height="150" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="265.9">01 · What Happens When You Call an API</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="308.1">DNS → TCP → TLS → HTTP,</tspan><tspan x="320" y="329.4">where the milliseconds go</tspan></text>
+<rect x="920" y="230" width="560" height="150" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="940" y="265.9">02 · TCP in Practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="940" y="308.1">handshake, slow start,</tspan><tspan x="940" y="329.4">TIME_WAIT, port exhaustion</tspan></text>
+<polyline points="864,305 916,305" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1540" y="230" width="560" height="150" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1560" y="265.9">03 · DNS</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1560" y="308.1">records, TTL, migrations,</tspan><tspan x="1560" y="329.4">Node dns.lookup trap</tspan></text>
+<polyline points="1484,305 1536,305" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="2160" y="230" width="560" height="150" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="2180" y="265.9">04 · TLS &amp; HTTPS</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="2180" y="308.1">TLS 1.3, cert chain,</tspan><tspan x="2180" y="329.4">termination, mTLS</tspan></text>
+<polyline points="2104,305 2156,305" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="0" y="526.6">HTTP</tspan></text>
+<rect x="300" y="450" width="560" height="150" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="485.9">05 · HTTP Semantics for APIs</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="528.1">idempotency, status codes,</tspan><tspan x="320" y="549.4">caching, cookies, CORS</tspan></text>
+<polyline points="2440,384 580,446" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="920" y="450" width="560" height="150" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="940" y="485.9">06 · HTTP/1.1 vs 2 vs 3</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="940" y="528.1">multiplexing, QUIC,</tspan><tspan x="940" y="549.4">what changes for Node</tspan></text>
+<polyline points="864,525 916,525" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1540" y="450" width="560" height="150" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1560" y="485.9">07 · Proxies, LBs &amp; Timeouts</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1560" y="528.1">502 vs 504, client IP,</tspan><tspan x="1560" y="549.4">timeout chain, health checks</tspan></text>
+<polyline points="1484,525 1536,525" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#f08c00" text-anchor="start" opacity="1.0"><tspan x="0" y="746.6">In production</tspan></text>
+<rect x="300" y="670" width="560" height="150" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="705.9">08 · Real-time: SSE &amp; WebSockets</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="748.1">polling vs SSE vs WS,</tspan><tspan x="320" y="769.4">scaling with pub/sub</tspan></text>
+<polyline points="1820,604 580,666" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="920" y="670" width="560" height="150" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="940" y="705.9">09 · API Styles</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="940" y="748.1">REST, gRPC, GraphQL,</tspan><tspan x="940" y="769.4">webhooks</tspan></text>
+<polyline points="864,745 916,745" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1540" y="670" width="560" height="150" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1560" y="705.9">10 · Node HTTP in Production</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1560" y="748.1">pools, timeouts, retries,</tspan><tspan x="1560" y="769.4">keepAliveTimeout</tspan></text>
+<polyline points="1484,745 1536,745" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="300" y="900" width="2420" height="170" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="322" y="938.9">Already covered elsewhere</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="322" y="979.1">• 08-SYSTEM-DESIGN 03 (networking overview), 04 (load-balancing algorithms), 06 (CDN &amp; HTTP caching), 08 (API design &amp; rate limiting)</tspan><tspan x="322" y="1001.6">• 01-NODE-TYPESCRIPT 01 (event loop / thread pool used by dns.lookup), 03 (streams), 07 (graceful shutdown)</tspan><tspan x="322" y="1024.1">• 04-SECURITY (next track): authentication, OAuth2, OWASP: builds on 04 TLS and 05 cookies / CORS</tspan></text>
+<rect x="0" y="1100" width="2720" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1360.0" y="1141.8">Follow the arrows. 01-04 explain what every request pays before your code runs; 07 and 10 turn that into production settings.</tspan></text>
+</svg>

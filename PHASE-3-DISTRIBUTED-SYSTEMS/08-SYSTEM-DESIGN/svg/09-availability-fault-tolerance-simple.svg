@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 1960 586" width="1960" height="586">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="1960" height="586.5" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="44" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="41.8">Availability &amp; Fault Tolerance — the simple version</tspan></text>
+<rect x="0" y="100" width="600" height="155.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="139.8">Measure it</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="179.8">SLO = target (99.9% good requests)</tspan><tspan x="22" y="204.8">SLA = promise with a penalty</tspan><tspan x="22" y="229.8">Each extra 9 costs much more</tspan></text>
+<rect x="650" y="100" width="600" height="155.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="139.8">No single point of failure</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="179.8">2+ of everything: servers, LBs,</tspan><tspan x="672" y="204.8">database replicas, zones</tspan></text>
+<rect x="1300" y="100" width="600" height="155.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="139.8">Slow is dangerous</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="179.8">A slow dependency ties up your</tspan><tspan x="1322" y="204.8">connections → your whole service</tspan><tspan x="1322" y="229.8">stops answering</tspan></text>
+<rect x="0" y="285.75" width="460" height="130.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="325.6">Timeouts</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="365.5">On every call</tspan></text>
+<rect x="480" y="285.75" width="460" height="130.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="325.6">Retries</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="365.5">Few, with growing waits,</tspan><tspan x="502" y="390.5">only when safe</tspan></text>
+<rect x="960" y="285.75" width="460" height="130.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="325.6">Circuit breaker</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="365.5">Too many failures →</tspan><tspan x="982" y="390.5">stop calling for a while</tspan></text>
+<rect x="1440" y="285.75" width="460" height="130.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="325.6">Fallbacks</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="365.5">Show something useful</tspan><tspan x="1462" y="390.5">when a part is down</tspan></text>
+<rect x="0" y="456.5" width="1900" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="498.6">Most outages come from changes → deploy gradually (canary) and be able to roll back fast.</tspan></text>
+</svg>

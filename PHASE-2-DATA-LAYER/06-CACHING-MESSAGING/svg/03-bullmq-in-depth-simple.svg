@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 1960 606" width="1960" height="606">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="1960" height="606.5" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="44" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="41.8">BullMQ in Depth — the simple version</tspan></text>
+<rect x="0" y="100" width="560" height="90" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="138.7">API</tspan><tspan x="280.0" y="164.9">queue.add()</tspan></text>
+<polyline points="564,145 646,145" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="650" y="100" width="560" height="90" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="930.0" y="138.7">Redis</tspan><tspan x="930.0" y="164.9">(stores the jobs)</tspan></text>
+<polyline points="1214,145 1296,145" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1300" y="100" width="560" height="90" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1580.0" y="138.7">Workers</tspan><tspan x="1580.0" y="164.9">(separate processes)</tspan></text>
+<rect x="0" y="230" width="600" height="155.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.9">Retries</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="309.8">attempts + exponential backoff.</tspan><tspan x="22" y="334.8">A failed job tries again later.</tspan></text>
+<rect x="650" y="230" width="600" height="155.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="269.9">No duplicates</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="309.8">Give the job a fixed jobId.</tspan><tspan x="672" y="334.8">Same id twice = added once.</tspan></text>
+<rect x="1300" y="230" width="600" height="155.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="269.9">Can run twice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="309.8">A worker that dies (or blocks)</tspan><tspan x="1322" y="334.8">lets the job restart elsewhere.</tspan><tspan x="1322" y="359.8">→ make jobs idempotent.</tspan></text>
+<rect x="0" y="415.75" width="600" height="130.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="455.6">Clean up</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="495.5">removeOnComplete / removeOnFail</tspan><tspan x="22" y="520.5">or Redis fills up.</tspan></text>
+<rect x="650" y="415.75" width="600" height="130.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="455.6">Redis settings</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="495.5">noeviction + persistence on.</tspan><tspan x="672" y="520.5">Jobs live only in Redis.</tspan></text>
+<rect x="1300" y="415.75" width="600" height="130.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="455.6">Deploys</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="495.5">worker.close() on SIGTERM:</tspan><tspan x="1322" y="520.5">finish active jobs first.</tspan></text>
+</svg>

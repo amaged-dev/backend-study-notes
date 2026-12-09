@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 1960 762" width="1960" height="762">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="1960" height="762.5" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="44" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="41.8">SQL Normalization — the simple version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="128.5">Problem: the same fact stored in many places</tspan></text>
+<rect x="0" y="155" width="120" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="60.0" y="186.5">order</tspan></text>
+<rect x="120" y="155" width="200" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="220.0" y="186.5">customer</tspan></text>
+<rect x="320" y="155" width="200" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="420.0" y="186.5">phone</tspan></text>
+<rect x="520" y="155" width="300" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="670.0" y="186.5">products</tspan></text>
+<rect x="0" y="205" width="120" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="60.0" y="236.2">1</tspan></text>
+<rect x="120" y="205" width="200" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="220.0" y="236.2">Ahmed</tspan></text>
+<rect x="320" y="205" width="200" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="420.0" y="236.2">0100…</tspan></text>
+<rect x="520" y="205" width="300" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="670.0" y="236.2">Mouse, Cable</tspan></text>
+<rect x="0" y="255" width="120" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="60.0" y="286.2">2</tspan></text>
+<rect x="120" y="255" width="200" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="220.0" y="286.2">Ahmed</tspan></text>
+<rect x="320" y="255" width="200" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="420.0" y="286.2">0100…</tspan></text>
+<rect x="520" y="255" width="300" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="670.0" y="286.2">Keyboard</tspan></text>
+<rect x="900" y="155" width="1000" height="150" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="922" y="192.9">Ahmed&#x27;s phone is stored twice.</tspan><tspan x="922" y="219.2">Change it in one row and forget the other</tspan><tspan x="922" y="245.4">→ the data now contradicts itself.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="393.5">Fix: split into tables, each fact stored ONCE, linked by ids</tspan></text>
+<rect x="0" y="425" width="420" height="100" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="468.7">customers</tspan><tspan x="210.0" y="494.9">id · name · phone</tspan></text>
+<polyline points="424,475 486,475" fill="none" stroke="#e03131" stroke-width="2" marker-end="url(#ah)" marker-start="url(#ah)" opacity="1.0"/>
+<rect x="490" y="425" width="420" height="100" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="700.0" y="468.7">orders</tspan><tspan x="700.0" y="494.9">id · customer_id · date</tspan></text>
+<polyline points="914,475 976,475" fill="none" stroke="#e03131" stroke-width="2" marker-end="url(#ah)" marker-start="url(#ah)" opacity="1.0"/>
+<rect x="980" y="425" width="420" height="100" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1190.0" y="468.7">order_items</tspan><tspan x="1190.0" y="494.9">order_id · product_id · qty</tspan></text>
+<polyline points="1404,475 1466,475" fill="none" stroke="#e03131" stroke-width="2" marker-end="url(#ah)" marker-start="url(#ah)" opacity="1.0"/>
+<rect x="1470" y="425" width="420" height="100" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1680.0" y="468.7">products</tspan><tspan x="1680.0" y="494.9">id · name · price</tspan></text>
+<rect x="0" y="575" width="1900" height="70" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="617.5">Rule: every column depends on the key, the whole key, and nothing but the key.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="695.9">Break the rule only on purpose (counters, reports, price-at-purchase) — after measuring.</tspan></text>
+</svg>

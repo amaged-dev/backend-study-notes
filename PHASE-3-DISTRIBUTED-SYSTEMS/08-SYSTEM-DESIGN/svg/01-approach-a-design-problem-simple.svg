@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 1960 693" width="1960" height="693">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="1960" height="693.25" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="42" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="39.9">How to Approach a System Design Problem — the simple version</tspan></text>
+<rect x="0" y="100" width="290" height="120" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="145.0" y="142.4">1. Requirements</tspan><tspan x="145.0" y="166.2">What must it do?</tspan><tspan x="145.0" y="189.9">How well?</tspan></text>
+<polyline points="293,160 318,160" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="320" y="100" width="290" height="120" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="465.0" y="142.4">2. Estimates</tspan><tspan x="465.0" y="166.2">How many users,</tspan><tspan x="465.0" y="189.9">requests, data?</tspan></text>
+<polyline points="613,160 638,160" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="640" y="100" width="290" height="120" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="785.0" y="142.4">3. API</tspan><tspan x="785.0" y="166.2">What do clients</tspan><tspan x="785.0" y="189.9">call?</tspan></text>
+<polyline points="933,160 958,160" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="960" y="100" width="290" height="120" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1105.0" y="142.4">4. Data</tspan><tspan x="1105.0" y="166.2">What is stored?</tspan><tspan x="1105.0" y="189.9">How is it found?</tspan></text>
+<polyline points="1253,160 1278,160" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1280" y="100" width="290" height="120" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1425.0" y="142.4">5. Design</tspan><tspan x="1425.0" y="166.2">Boxes + arrows</tspan><tspan x="1425.0" y="189.9">that work</tspan></text>
+<polyline points="1573,160 1598,160" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1600" y="100" width="290" height="120" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1745.0" y="142.4">6. Deep dive</tspan><tspan x="1745.0" y="166.2">What breaks first?</tspan><tspan x="1745.0" y="189.9">Trade-offs.</tspan></text>
+<rect x="0" y="270" width="920" height="133.25" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="309.9">Functional</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="350.7">WHAT it does:</tspan><tspan x="22" y="376.9">create a short link, redirect to the long URL.</tspan></text>
+<rect x="980" y="270" width="920" height="133.25" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="309.9">Non-functional</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="350.7">HOW WELL: 10,000 redirects/s, under 100 ms,</tspan><tspan x="1002" y="376.9">always up. This is what shapes the design.</tspan></text>
+<rect x="0" y="443.25" width="1900" height="80" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="490.7">Every choice = a trade-off. Say it: &quot;I pick X because Y matters most here, and I accept Z.&quot;</tspan></text>
+<rect x="0" y="563.25" width="1900" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="605.4">Start simple and complete. Then fix what your numbers say will break first.</tspan></text>
+</svg>

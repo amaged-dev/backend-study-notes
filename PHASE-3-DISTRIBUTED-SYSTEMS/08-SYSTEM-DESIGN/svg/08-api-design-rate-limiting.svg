@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-677 -30 3267 4776" width="3267" height="4776">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-677.1039999999999" y="-30" width="3267.3855999999996" height="4776.0" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">API Design &amp; Rate Limiting — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Designing endpoints clients can rely on for years, and protecting them from overload and abuse.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. REST resource design</tspan></text>
+<rect x="0" y="230" width="920" height="250.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.9">Nouns + HTTP methods</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="306.9">GET    /orders            list</tspan><tspan x="22" y="328.1">GET    /orders/42         one order</tspan><tspan x="22" y="349.4">POST   /orders            create</tspan><tspan x="22" y="370.6">PATCH  /orders/42         change some fields</tspan><tspan x="22" y="391.9">DELETE /orders/42         delete</tspan><tspan x="22" y="413.1">GET    /users/7/orders    orders of user 7</tspan><tspan x="22" y="434.4">POST   /orders/42/cancel  an action that isn&#x27;t CRUD</tspan></text>
+<rect x="980" y="230" width="920" height="250.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="269.9">Avoid</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="306.9">✗ /getOrders, /createOrder  (the method already says it)</tspan><tspan x="1002" y="328.1">✗ GET that changes data (crawlers and prefetch call GETs;</tspan><tspan x="1002" y="349.4">   caches may replay them)</tspan><tspan x="1002" y="370.6">✗ 200 OK with { error: &quot;…&quot; } in the body: clients, LBs and</tspan><tspan x="1002" y="391.9">   monitoring read the STATUS CODE to detect failures</tspan><tspan x="1002" y="413.1">✗ Deep nesting: /users/7/orders/42/items/3/notes</tspan><tspan x="1002" y="434.4">✗ Returning DB rows as-is (leaks internals, couples</tspan><tspan x="1002" y="455.6">   clients to your schema)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="571.1">2. Status codes that matter</tspan></text>
+<rect x="0" y="600.75" width="140" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="70.0" y="628.0">Code</tspan></text>
+<rect x="140" y="600.75" width="520" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="400.0" y="628.0">Meaning</tspan></text>
+<rect x="660" y="600.75" width="640" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="980.0" y="628.0">Client should…</tspan></text>
+<rect x="1300" y="600.75" width="600" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="628.0">Retry?</tspan></text>
+<rect x="0" y="644.75" width="140" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="70.0" y="671.6">200 / 201</tspan></text>
+<rect x="140" y="644.75" width="520" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="400.0" y="671.6">OK / created</tspan></text>
+<rect x="660" y="644.75" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="980.0" y="671.6">use the result</tspan></text>
+<rect x="1300" y="644.75" width="600" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="671.6">—</tspan></text>
+<rect x="0" y="688.75" width="140" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="70.0" y="715.6">204</tspan></text>
+<rect x="140" y="688.75" width="520" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="400.0" y="715.6">OK, no body (e.g. DELETE)</tspan></text>
+<rect x="660" y="688.75" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="980.0" y="715.6">nothing to read</tspan></text>
+<rect x="1300" y="688.75" width="600" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="715.6">—</tspan></text>
+<rect x="0" y="732.75" width="140" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="70.0" y="759.6">400 / 422</tspan></text>
+<rect x="140" y="732.75" width="520" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="400.0" y="759.6">your request is invalid</tspan></text>
+<rect x="660" y="732.75" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="980.0" y="759.6">fix the input</tspan></text>
+<rect x="1300" y="732.75" width="600" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="759.6">no: same input fails again</tspan></text>
+<rect x="0" y="776.75" width="140" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="70.0" y="803.6">401 / 403</tspan></text>
+<rect x="140" y="776.75" width="520" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="400.0" y="803.6">not logged in / not allowed</tspan></text>
+<rect x="660" y="776.75" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="980.0" y="803.6">log in / stop</tspan></text>
+<rect x="1300" y="776.75" width="600" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="803.6">no</tspan></text>
+<rect x="0" y="820.75" width="140" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="70.0" y="847.6">404</tspan></text>
+<rect x="140" y="820.75" width="520" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="400.0" y="847.6">doesn&#x27;t exist</tspan></text>
+<rect x="660" y="820.75" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="980.0" y="847.6">stop</tspan></text>
+<rect x="1300" y="820.75" width="600" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="847.6">no</tspan></text>
+<rect x="0" y="864.75" width="140" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="70.0" y="891.6">409</tspan></text>
+<rect x="140" y="864.75" width="520" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="400.0" y="891.6">conflicts with current state</tspan></text>
+<rect x="660" y="864.75" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="980.0" y="891.6">reload and decide</tspan></text>
+<rect x="1300" y="864.75" width="600" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="891.6">maybe, after reloading</tspan></text>
+<rect x="0" y="908.75" width="140" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="70.0" y="935.6">429</tspan></text>
+<rect x="140" y="908.75" width="520" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="400.0" y="935.6">too many requests</tspan></text>
+<rect x="660" y="908.75" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="980.0" y="935.6">wait (Retry-After header)</tspan></text>
+<rect x="1300" y="908.75" width="600" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="935.6">yes, after the wait</tspan></text>
+<rect x="0" y="952.75" width="140" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="70.0" y="979.6">500</tspan></text>
+<rect x="140" y="952.75" width="520" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="400.0" y="979.6">server bug</tspan></text>
+<rect x="660" y="952.75" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="980.0" y="979.6">show an error</tspan></text>
+<rect x="1300" y="952.75" width="600" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="979.6">maybe, with backoff</tspan></text>
+<rect x="0" y="996.75" width="140" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="70.0" y="1023.6">502 / 503 / 504</tspan></text>
+<rect x="140" y="996.75" width="520" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="400.0" y="1023.6">upstream down / overloaded / timeout</tspan></text>
+<rect x="660" y="996.75" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="980.0" y="1023.6">try later</tspan></text>
+<rect x="1300" y="996.75" width="600" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="1023.6">yes, with backoff + jitter</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1073.8">Why it matters: retry logic, alerting and load balancers all decide by the status code. 4xx = the client&#x27;s fault (don&#x27;t retry), 5xx = the server&#x27;s (retry may help).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1153.9">3. Idempotency: safe to retry?</tspan></text>
+<rect x="0" y="1183.5" width="200" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="100.0" y="1211.0">Method</tspan></text>
+<rect x="200" y="1183.5" width="260" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="330.0" y="1211.0">Idempotent?</tspan></text>
+<rect x="460" y="1183.5" width="1440" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1180.0" y="1211.0">Why</tspan></text>
+<rect x="0" y="1227.5" width="200" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="100.0" y="1254.7">GET / HEAD</tspan></text>
+<rect x="200" y="1227.5" width="260" height="44" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="330.0" y="1254.7">yes</tspan></text>
+<rect x="460" y="1227.5" width="1440" height="44" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1180.0" y="1254.7">only reads</tspan></text>
+<rect x="0" y="1271.5" width="200" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="100.0" y="1298.7">PUT</tspan></text>
+<rect x="200" y="1271.5" width="260" height="44" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="330.0" y="1298.7">yes</tspan></text>
+<rect x="460" y="1271.5" width="1440" height="44" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1180.0" y="1298.7">&quot;set the order to THIS&quot;: sending it twice leaves the same result</tspan></text>
+<rect x="0" y="1315.5" width="200" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="100.0" y="1342.7">DELETE</tspan></text>
+<rect x="200" y="1315.5" width="260" height="44" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="330.0" y="1342.7">yes</tspan></text>
+<rect x="460" y="1315.5" width="1440" height="44" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1180.0" y="1342.7">deleting twice leaves it deleted (second call may return 404)</tspan></text>
+<rect x="0" y="1359.5" width="200" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="100.0" y="1386.7">PATCH</tspan></text>
+<rect x="200" y="1359.5" width="260" height="44" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="330.0" y="1386.7">depends</tspan></text>
+<rect x="460" y="1359.5" width="1440" height="44" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1180.0" y="1386.7">{ status: &quot;paid&quot; } yes;  { balance: +100 } no</tspan></text>
+<rect x="0" y="1403.5" width="200" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="100.0" y="1430.7">POST</tspan></text>
+<rect x="200" y="1403.5" width="260" height="44" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="330.0" y="1430.7">no</tspan></text>
+<rect x="460" y="1403.5" width="1440" height="44" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1180.0" y="1430.7">each call creates something new → a retry after a timeout can create a SECOND order / charge</tspan></text>
+<rect x="0" y="1462.5" width="1900" height="98.0" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1495.7">POST /payments            Idempotency-Key: 9f1c-…   ← client generates a unique key per payment attempt</tspan><tspan x="22" y="1515.7">// server: store the key with a unique index; on a repeat key → return the SAVED response, don&#x27;t charge again</tspan><tspan x="22" y="1535.7">// the client can now retry safely after a timeout (details + code → DATABASE 08-distributed-data)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1650.9">4. Pagination, filtering, response shape</tspan></text>
+<rect x="0" y="1680.5" width="920" height="220.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1720.3">Pagination</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1756.5">GET /orders?limit=20&amp;cursor=eyJpZCI6MTAyNH0</tspan><tspan x="22" y="1776.5">→ { data: [ … ], nextCursor: &quot;eyJpZCI6MTA0NH0&quot; }</tspan><tspan x="22" y="1796.5"></tspan><tspan x="22" y="1816.5">Cursor (not offset) because the DB can jump straight to</tspan><tspan x="22" y="1836.5">the position via the index, and inserts don&#x27;t shift pages</tspan><tspan x="22" y="1856.5">(→ DATABASE 05). Always cap limit (e.g. max 100) or one call</tspan><tspan x="22" y="1876.5">can ask for a million rows.</tspan></text>
+<rect x="980" y="1680.5" width="920" height="220.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1720.3">Consistent errors and filters</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1756.5">{ &quot;error&quot;: { &quot;code&quot;: &quot;ORDER_NOT_FOUND&quot;,</tspan><tspan x="1002" y="1776.5">              &quot;message&quot;: &quot;Order 42 not found&quot;,</tspan><tspan x="1002" y="1796.5">              &quot;requestId&quot;: &quot;req_8f2a&quot; } }</tspan><tspan x="1002" y="1816.5"></tspan><tspan x="1002" y="1836.5">GET /orders?status=paid&amp;sort=-createdAt&amp;fields=id,total</tspan><tspan x="1002" y="1856.5">Same shape on every endpoint → clients handle errors once;</tspan><tspan x="1002" y="1876.5">requestId lets support find the request in logs (→ 10)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1991.7">5. Versioning and breaking changes</tspan></text>
+<rect x="0" y="2021.25" width="920" height="238.25" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2061.1">Safe (non-breaking)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2099.1">✓ Add a new endpoint</tspan><tspan x="22" y="2121.6">✓ Add an OPTIONAL request field</tspan><tspan x="22" y="2144.1">✓ Add a response field (clients must ignore unknown fields)</tspan><tspan x="22" y="2166.6"></tspan><tspan x="22" y="2189.1">Why this is safe: old clients keep sending and reading</tspan><tspan x="22" y="2211.6">exactly what they did before.</tspan></text>
+<rect x="980" y="2021.25" width="920" height="238.25" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2061.1">Breaking → needs a new version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2099.1">✗ Remove or rename a field   ✗ Change a field&#x27;s type</tspan><tspan x="1002" y="2121.6">✗ Make an optional field required   ✗ Change meaning</tspan><tspan x="1002" y="2144.1"></tspan><tspan x="1002" y="2166.6">/v1/orders and /v2/orders side by side; announce a</tspan><tspan x="1002" y="2189.1">deprecation date; watch traffic on v1 before removing it.</tspan><tspan x="1002" y="2211.6">Why it&#x27;s serious: mobile apps stay installed for months —</tspan><tspan x="1002" y="2234.1">you can&#x27;t force every user to update.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2349.9">6. Rate limiting — why</tspan></text>
+<rect x="0" y="2379.5" width="460" height="144.5" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2419.3">Protect capacity</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2456.4">One buggy client in a loop</tspan><tspan x="22" y="2477.7">shouldn&#x27;t take the API down</tspan><tspan x="22" y="2498.9">for everyone else.</tspan></text>
+<rect x="480" y="2379.5" width="460" height="144.5" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="2419.3">Stop abuse</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="2456.4">Password guessing, scraping,</tspan><tspan x="502" y="2477.7">OTP / SMS spam (each SMS</tspan><tspan x="502" y="2498.9">costs money).</tspan></text>
+<rect x="960" y="2379.5" width="460" height="144.5" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="2419.3">Fairness / plans</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="2456.4">Free plan: 100 req/min.</tspan><tspan x="982" y="2477.7">Paid: 5,000 req/min.</tspan><tspan x="982" y="2498.9">Per user, per API key, per IP.</tspan></text>
+<rect x="1440" y="2379.5" width="460" height="144.5" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="2419.3">Cost control</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="2456.4">Calls to paid third parties</tspan><tspan x="1462" y="2477.7">(SMS, maps, AI) are capped</tspan><tspan x="1462" y="2498.9">before the bill explodes.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2614.4">7. Rate limiting algorithms</tspan></text>
+<rect x="0" y="2644.0" width="920" height="330" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2680.8">Fixed window</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2716.1">Count requests per calendar minute; reset at :00.</tspan></text>
+<rect x="40" y="2749.0" width="400" height="60" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="240.0" y="2784.2">12:00:00 – 12:00:59   limit 100</tspan></text>
+<rect x="460" y="2749.0" width="400" height="60" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="660.0" y="2784.2">12:01:00 – 12:01:59   limit 100</tspan></text>
+<rect x="330" y="2829.0" width="260" height="50" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="460.0" y="2849.5">100 at 12:00:59</tspan><tspan x="460.0" y="2868.2">+100 at 12:01:00</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2911.1">✓ one counter, trivial (Redis INCR + EXPIRE)</tspan><tspan x="22" y="2933.6">✗ burst at the boundary: 200 requests in 2 seconds</tspan></text>
+<rect x="980" y="2644.0" width="920" height="330" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2680.8">Sliding window</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2716.1">Count requests in the LAST 60 seconds at every moment.</tspan></text>
+<rect x="1020" y="2749.0" width="840" height="60" rx="12" fill="#ffffff" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1440.0" y="2784.5">← window always ends &quot;now&quot; →</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2851.1">Log version: store each timestamp (Redis sorted set),</tspan><tspan x="1002" y="2873.6">drop the old ones, count the rest → exact, more memory.</tspan><tspan x="1002" y="2896.1">Counter version: weight the previous window&#x27;s count by</tspan><tspan x="1002" y="2918.6">how much of it overlaps → close enough, two numbers.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2951.1">✓ no boundary burst</tspan></text>
+<rect x="0" y="2994.0" width="1900" height="260" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3030.8">Token bucket (most common in gateways)</tspan></text>
+<rect x="60" y="3104.0" width="240" height="120" rx="12" fill="#ffffff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="180.0" y="3158.6">Bucket</tspan><tspan x="180.0" y="3181.1">capacity 20 tokens</tspan></text>
+<polyline points="180,3066.0 180,3100.0" fill="none" stroke="#2f9e44" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="200" y="3079.2">+10 tokens / second</tspan></text>
+<polyline points="304,3164.0 450,3164.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="470" y="3156.1">each request takes 1 token;</tspan><tspan x="470" y="3178.6">empty bucket → 429</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="900" y="3081.1">• Average rate = refill rate (10/s)</tspan><tspan x="900" y="3103.6">• Short bursts up to the capacity (20 at once) are allowed</tspan><tspan x="900" y="3126.1">   → real clients that send a few requests together aren&#x27;t punished</tspan><tspan x="900" y="3148.6">• Leaky bucket (a variant): requests leave at a fixed rate,</tspan><tspan x="900" y="3171.1">   smoothing output instead of allowing bursts</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="3344.4">8. Rate limiting in a real system</tspan></text>
+<rect x="0" y="3374.0" width="920" height="272.0" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3413.8">Where the counter lives</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3450.9">In each server&#x27;s memory: 5 servers each allow 100/min</tspan><tspan x="22" y="3472.2">→ the user really gets 500/min, and it changes as you scale.</tspan><tspan x="22" y="3493.4"></tspan><tspan x="22" y="3514.7">In Redis (shared): one counter for all servers → correct.</tspan><tspan x="22" y="3535.9">Do the check atomically (INCR, or a Lua script for token</tspan><tspan x="22" y="3557.2">bucket) or two servers can both read 99 and both allow.</tspan><tspan x="22" y="3578.4"></tspan><tspan x="22" y="3599.7">If Redis is down: fail OPEN (allow) for normal APIs so the</tspan><tspan x="22" y="3620.9">limiter can&#x27;t take you down; fail CLOSED for login / OTP.</tspan></text>
+<rect x="980" y="3374.0" width="920" height="272.0" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="3413.8">What the client sees</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="3450.9">HTTP/1.1 429 Too Many Requests</tspan><tspan x="1002" y="3472.2">Retry-After: 30</tspan><tspan x="1002" y="3493.4">RateLimit-Limit: 100</tspan><tspan x="1002" y="3514.7">RateLimit-Remaining: 0</tspan><tspan x="1002" y="3535.9">RateLimit-Reset: 30</tspan><tspan x="1002" y="3557.2"></tspan><tspan x="1002" y="3578.4">Usually enforced at the API gateway / LB (→ 04, 11)</tspan><tspan x="1002" y="3599.7">before requests reach your app servers.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="3736.4">9. Trade-offs</tspan></text>
+<rect x="0" y="3766.0" width="920" height="345.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="3803.8">⚖ Trade-off: Fixed window vs token bucket</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="3844.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="3871.1">Fixed: one counter per key, easy to explain</tspan><tspan x="40" y="3893.6">Token bucket: smooth rate + allows small bursts</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="3930.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="3957.1">Fixed: up to 2× the limit at window boundaries</tspan><tspan x="40" y="3979.6">Token bucket: two values per key and atomic refill logic</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="4016.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="4043.1">Login / OTP: simple fixed window is fine (strict, low volume)</tspan><tspan x="40" y="4065.6">Public API: token bucket or sliding window</tspan></text>
+<rect x="980" y="3766.0" width="920" height="345.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="3803.8">⚖ Trade-off: REST vs GraphQL for a public API</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="3844.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="3871.1">REST: HTTP caching, simple per-endpoint rate limits</tspan><tspan x="1020" y="3893.6">GraphQL: clients fetch exactly what they need in one call</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="3930.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="3957.1">REST: more round trips / over-fetching for complex screens</tspan><tspan x="1020" y="3979.6">GraphQL: a single query can be very expensive → you must</tspan><tspan x="1020" y="4002.1">limit by query cost/depth, not just request count</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="4038.5">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="4065.6">REST for public / partner APIs; GraphQL when you own</tspan><tspan x="1020" y="4088.1">the clients and have many different screens (→ 03)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="4201.9">10. Test yourself</tspan></text>
+<rect x="0" y="4231.5" width="1900" height="484.5" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="4271.4">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="4310.3">Q: Which HTTP methods are idempotent?</tspan><tspan x="22" y="4334.1">A: GET, PUT, DELETE (and HEAD). POST isn&#x27;t; PATCH depends on the change.</tspan><tspan x="22" y="4357.8"></tspan><tspan x="22" y="4381.6">Q: How do you make POST /payments safe to retry?</tspan><tspan x="22" y="4405.3">A: An Idempotency-Key header stored with a unique index; repeats return the saved response.</tspan><tspan x="22" y="4429.1"></tspan><tspan x="22" y="4452.8">Q: Why return 429 and not 500 when rate limited?</tspan><tspan x="22" y="4476.6">A: 429 tells the client it&#x27;s their rate and to retry after Retry-After; 500 means a server bug.</tspan><tspan x="22" y="4500.3"></tspan><tspan x="22" y="4524.1">Q: What&#x27;s wrong with a fixed-window limiter?</tspan><tspan x="22" y="4547.8">A: A burst at the window boundary can let through up to 2× the limit.</tspan><tspan x="22" y="4571.6"></tspan><tspan x="22" y="4595.3">Q: Why keep rate-limit counters in Redis, not in memory?</tspan><tspan x="22" y="4619.1">A: With several servers, in-memory counters multiply the real limit by the number of servers.</tspan><tspan x="22" y="4642.8"></tspan><tspan x="22" y="4666.6">Q: Is adding a response field a breaking change?</tspan><tspan x="22" y="4690.3">A: No, if clients ignore unknown fields. Removing or renaming one is.</tspan></text>
+<ellipse cx="-355.3744" cy="1751.17" rx="265.3744" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-355.3744" y="1734.0">Cursor</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-355.3744" y="1760.6">Opaque marker of &quot;where the last page</tspan><tspan x="-355.3744" y="1780.6">ended&quot;, sent back to get the next one.</tspan></text>
+<polyline points="-88.0,1751.17 12.0,1751.17" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-368.55199999999996" cy="2710.16" rx="278.55199999999996" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-368.5519999999999" y="2693.0">Redis INCR + EXPIRE</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-368.5519999999999" y="2719.6">Atomic +1 on a key, with an expiry so</tspan><tspan x="-368.5519999999999" y="2739.6">the counter disappears after the window.</tspan></text>
+<polyline points="-88.0,2710.16 12.0,2710.16" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-342.19679999999994" cy="3493.5299999999997" rx="252.19679999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-342.19679999999994" y="3476.4">Lua script (Redis)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-342.19679999999994" y="3503.0">Code Redis runs as ONE atomic step,</tspan><tspan x="-342.19679999999994" y="3523.0">so no other request runs in between.</tspan></text>
+<polyline points="-87.99999999999994,3493.5299999999997 12.0,3530.29" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-269.71999999999997" cy="3630.8" rx="179.71999999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-269.71999999999997" y="3613.7">Fail open / closed</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-269.71999999999997" y="3640.2">Open: allow when unsure.</tspan><tspan x="-269.71999999999997" y="3660.2">Closed: deny when unsure.</tspan></text>
+<polyline points="-88.0,3630.8 12.0,3594.04" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2229.0192" cy="322.54" rx="239.01919999999998" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2229.0192" y="305.4">Safe method</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2229.0191999999997" y="332.0">A method that must not change data</tspan><tspan x="2229.0191999999997" y="352.0">(GET, HEAD).</tspan></text>
+<polyline points="1988,322.54 1576.02,322.54" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2275.1408" cy="2205.66" rx="285.14079999999996" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2275.1408" y="2188.5">Deprecation</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2275.1407999999997" y="2215.1">Announcing that something will be</tspan><tspan x="2275.1407999999997" y="2235.1">removed, with a date, before removing it.</tspan></text>
+<polyline points="1988,2205.66 1609.08,2205.66" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2248.7856" cy="3572.79" rx="258.78559999999993" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2248.7856" y="3555.6">API gateway</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2248.7855999999997" y="3582.2">One entry point in front of services:</tspan><tspan x="2248.7855999999997" y="3602.2">auth, rate limits, routing (→ 11).</tspan></text>
+<polyline points="1988,3572.79 1534.1999999999998,3572.79" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

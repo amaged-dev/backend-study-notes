@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 1960 556" width="1960" height="556">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="1960" height="555.75" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="44" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="41.8">Stream Processing &amp; Backpressure — the simple version</tspan></text>
+<rect x="0" y="100" width="600" height="155.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="139.8">Exactly-once?</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="179.8">Messages can arrive twice.</tspan><tspan x="22" y="204.8">Make writes idempotent → the</tspan><tspan x="22" y="229.8">RESULT happens once.</tspan></text>
+<rect x="650" y="100" width="600" height="155.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="139.8">Event time</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="179.8">Group by when it HAPPENED,</tspan><tspan x="672" y="204.8">not when it arrived. Late events</tspan><tspan x="672" y="229.8">(offline phones) are normal.</tspan></text>
+<rect x="1300" y="100" width="600" height="155.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="139.8">Backpressure</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="179.8">Producer faster than consumer?</tspan><tspan x="1322" y="204.8">Slow it down, add consumers,</tspan><tspan x="1322" y="229.8">batch, or drop what you can lose.</tspan></text>
+<rect x="0" y="295.75" width="560" height="90" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="334.4">Producer</tspan><tspan x="280.0" y="360.7">10,000 / s</tspan></text>
+<polyline points="564,340.75 646,340.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="650" y="295.75" width="560" height="90" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="930.0" y="347.6">Queue keeps growing</tspan></text>
+<polyline points="1214,340.75 1296,340.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1300" y="295.75" width="560" height="90" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1580.0" y="334.4">Consumer</tspan><tspan x="1580.0" y="360.7">6,000 / s</tspan></text>
+<rect x="0" y="425.75" width="1900" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="467.9">Node.js: use stream.pipeline() — it pauses reading when writing can&#x27;t keep up.</tspan></text>
+</svg>

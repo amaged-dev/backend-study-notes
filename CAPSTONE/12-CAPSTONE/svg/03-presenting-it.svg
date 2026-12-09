@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-611 -30 2589 2050" width="2589" height="2050">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-611.2159999999999" y="-30" width="2589.416" height="2050.25" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Capstone: Presenting It — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Turn the project into proof: the README, the docs that show senior thinking, and a 5-minute walkthrough for interviews.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. README structure</tspan></text>
+<rect x="0" y="230" width="920" height="272.0" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.9">Sections</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="306.9">1. One-line pitch + architecture diagram</tspan><tspan x="22" y="328.1">2. Run it: docker compose up, seed script, test command</tspan><tspan x="22" y="349.4">3. Features → link to the code module</tspan><tspan x="22" y="370.6">4. Key decisions (links to ADRs)</tspan><tspan x="22" y="391.9">5. Reliability: idempotency, outbox, retries, drills</tspan><tspan x="22" y="413.1">6. Performance: k6 results table + graphs</tspan><tspan x="22" y="434.4">7. Security: checklist, what&#x27;s protected how</tspan><tspan x="22" y="455.6">8. Observability: screenshots of dashboard + a trace</tspan><tspan x="22" y="476.9">9. What I&#x27;d do next / known limitations</tspan></text>
+<rect x="980" y="230" width="920" height="272.0" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="269.9">Why this order</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="306.9">A recruiter reads 30 seconds: pitch + diagram.</tspan><tspan x="1002" y="328.1">An engineer tries to run it: one command must work.</tspan><tspan x="1002" y="349.4">An interviewer looks for judgment: decisions, trade-offs,</tspan><tspan x="1002" y="370.6">numbers, limitations.</tspan><tspan x="1002" y="391.9"></tspan><tspan x="1002" y="413.1">&quot;Known limitations&quot; is a strength: it shows you know</tspan><tspan x="1002" y="434.4">what production would still need.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="592.4">2. Docs that show senior thinking</tspan></text>
+<rect x="0" y="622.0" width="460" height="160.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="661.9">ADRs</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="698.0">5-8 short records: database</tspan><tspan x="22" y="718.0">choice, monolith vs services,</tspan><tspan x="22" y="738.0">outbox, search engine, auth</tspan><tspan x="22" y="758.0">model, deploy target.</tspan></text>
+<rect x="480" y="622.0" width="460" height="160.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="661.9">Load test report</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="698.0">Scenario, data size, p95 / p99,</tspan><tspan x="502" y="718.0">throughput, first bottleneck,</tspan><tspan x="502" y="738.0">fix, before / after numbers.</tspan></text>
+<rect x="960" y="622.0" width="460" height="160.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="661.9">Resilience notes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="698.0">The failure drills: what you</tspan><tspan x="982" y="718.0">broke, what happened, what</tspan><tspan x="982" y="738.0">you changed.</tspan></text>
+<rect x="1440" y="622.0" width="460" height="160.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="661.9">A postmortem</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="698.0">One real bug you hit, written</tspan><tspan x="1462" y="718.0">as a blameless postmortem</tspan><tspan x="1462" y="738.0">(→ 11-PRODUCTION 05).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="873.1">3. The 5-minute walkthrough</tspan></text>
+<rect x="0" y="902.75" width="160" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="80.0" y="931.0">Minute</tspan></text>
+<rect x="160" y="902.75" width="1740" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1030.0" y="931.0">Say / show</tspan></text>
+<rect x="0" y="948.75" width="160" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="80.0" y="976.6">0-1</tspan></text>
+<rect x="160" y="948.75" width="1740" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1030.0" y="976.6">problem + architecture diagram: modules, workers, data stores, why a modular monolith</tspan></text>
+<rect x="0" y="994.75" width="160" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="80.0" y="1022.6">1-2</tspan></text>
+<rect x="160" y="994.75" width="1740" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1030.0" y="1022.6">the checkout flow end to end: idempotency key → transaction + outbox → payment → webhook → events</tspan></text>
+<rect x="0" y="1040.75" width="160" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="80.0" y="1068.6">2-3</tspan></text>
+<rect x="160" y="1040.75" width="1740" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1030.0" y="1068.6">one hard problem in depth (search sync, payouts lock, webhook dedupe): options, choice, trade-off</tspan></text>
+<rect x="0" y="1086.75" width="160" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="80.0" y="1114.6">3-4</tspan></text>
+<rect x="160" y="1086.75" width="1740" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1030.0" y="1114.6">proof: k6 numbers, a trace screenshot, the failure drill that taught you the most</tspan></text>
+<rect x="0" y="1132.75" width="160" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="80.0" y="1160.6">4-5</tspan></text>
+<rect x="160" y="1132.75" width="1740" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1030.0" y="1160.6">limitations and next steps: what you&#x27;d change for 10× traffic or a bigger team</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1211.8">Practise it out loud and record yourself. Interviewers remember one clear story with numbers more than ten features.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1291.9">4. Trade-offs</tspan></text>
+<rect x="0" y="1321.5" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="1359.3">⚖ Trade-off: Polishing vs shipping</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="1399.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1426.6">Polish: impressive repo</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="1463.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1490.1">Months pass; no applications sent</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="1526.5">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1553.6">Start applying when M1-M5 are solid; keep building and</tspan><tspan x="40" y="1576.1">updating the README as you go</tspan></text>
+<rect x="980" y="1321.5" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="1359.3">⚖ Trade-off: Showing everything</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="1399.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1426.6">Shows breadth</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="1463.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1490.1">Interviewers get lost; nothing stands out</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="1526.5">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1553.6">Lead with 2-3 deep stories; the rest is in the README for</tspan><tspan x="1020" y="1576.1">those who want it</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1689.9">5. Interview check</tspan></text>
+<rect x="0" y="1719.5" width="1900" height="270.75" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1759.3">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1798.3">Q: Walk me through your project.</tspan><tspan x="22" y="1822.0">A: The 5-minute script: problem, architecture, one flow, one deep problem, proof, next steps.</tspan><tspan x="22" y="1845.8"></tspan><tspan x="22" y="1869.5">Q: How do you know it performs?</tspan><tspan x="22" y="1893.3">A: k6 results with p95 / p99 and the bottleneck you found and fixed.</tspan><tspan x="22" y="1917.0"></tspan><tspan x="22" y="1940.8">Q: What would you change for production at scale?</tspan><tspan x="22" y="1964.5">A: Your known-limitations list, prioritised, with reasons.</tspan></text>
+<ellipse cx="-335.60799999999995" cy="692.67" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-335.6079999999999" y="675.5">ADR</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="702.1">Architecture decision record:</tspan><tspan x="-335.60799999999995" y="722.1">context, options, decision, impact.</tspan></text>
+<polyline points="-88.0,692.67 12.0,692.67" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

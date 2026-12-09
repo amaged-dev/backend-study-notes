@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-585 -30 3057 2552" width="3057" height="2552">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-584.8607999999999" y="-30" width="3056.544" height="2552.5" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">AWS Messaging &amp; Serverless — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">SQS, SNS and EventBridge for decoupling services, Lambda for event-driven work, and the settings that decide whether messages get lost or duplicated.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Which one?</tspan></text>
+<rect x="0" y="230" width="260" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="257.9">Service</tspan></text>
+<rect x="260" y="230" width="520" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="520.0" y="257.9">Model</tspan></text>
+<rect x="780" y="230" width="620" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1090.0" y="257.9">Use for</tspan></text>
+<rect x="1400" y="230" width="500" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="257.9">Remember</tspan></text>
+<rect x="0" y="276" width="260" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="303.6">SQS standard</tspan></text>
+<rect x="260" y="276" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="520.0" y="303.6">queue, consumers poll</tspan></text>
+<rect x="780" y="276" width="620" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1090.0" y="303.6">background work, buffering spikes</tspan></text>
+<rect x="1400" y="276" width="500" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="303.6">at-least-once, order not guaranteed</tspan></text>
+<rect x="0" y="322" width="260" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="349.6">SQS FIFO</tspan></text>
+<rect x="260" y="322" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="520.0" y="349.6">ordered per message group id</tspan></text>
+<rect x="780" y="322" width="620" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1090.0" y="349.6">per-order / per-user ordering</tspan></text>
+<rect x="1400" y="322" width="500" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="349.6">lower throughput; dedupe window</tspan></text>
+<rect x="0" y="368" width="260" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="395.6">SNS</tspan></text>
+<rect x="260" y="368" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="520.0" y="395.6">pub/sub topic → many subscribers</tspan></text>
+<rect x="780" y="368" width="620" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1090.0" y="395.6">fan-out one event to several queues</tspan></text>
+<rect x="1400" y="368" width="500" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="395.6">SNS → SQS per consumer</tspan></text>
+<rect x="0" y="414" width="260" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="441.6">EventBridge</tspan></text>
+<rect x="260" y="414" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="520.0" y="441.6">event bus with routing rules</tspan></text>
+<rect x="780" y="414" width="620" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1090.0" y="441.6">routing by content, SaaS events, schedules</tspan></text>
+<rect x="1400" y="414" width="500" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="441.6">rules on event fields</tspan></text>
+<rect x="0" y="460" width="260" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="487.6">Kinesis / MSK</tspan></text>
+<rect x="260" y="460" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="520.0" y="487.6">streams (Kafka-like)</tspan></text>
+<rect x="780" y="460" width="620" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1090.0" y="487.6">high-volume streams, replay</tspan></text>
+<rect x="1400" y="460" width="500" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="487.6">→ 06-CACHING-MESSAGING 05</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="596.4">2. SQS: visibility timeout is everything</tspan></text>
+<rect x="0" y="626" width="920" height="220.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="665.9">Lifecycle of a message</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="702.0">1. consumer ReceiveMessage → message becomes INVISIBLE</tspan><tspan x="22" y="722.0">    for the visibility timeout (default 30 s)</tspan><tspan x="22" y="742.0">2. success → DeleteMessage (this is the &quot;ack&quot;)</tspan><tspan x="22" y="762.0">3. crash / no delete before the timeout → message becomes</tspan><tspan x="22" y="782.0">    visible again → another consumer gets it</tspan><tspan x="22" y="802.0">4. after maxReceiveCount attempts → dead-letter queue</tspan></text>
+<rect x="980" y="626" width="920" height="220.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="665.9">Settings that bite</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="702.0">• visibility timeout &lt; job duration → the same message is</tspan><tspan x="1002" y="722.0">   processed twice in parallel. Set it above your max</tspan><tspan x="1002" y="742.0">   processing time, or extend it while working.</tspan><tspan x="1002" y="762.0">• long polling (WaitTimeSeconds 20): fewer empty receives,</tspan><tspan x="1002" y="782.0">   lower cost and latency.</tspan><tspan x="1002" y="802.0">• DLQ with maxReceiveCount (e.g. 5) + an alarm on DLQ size.</tspan><tspan x="1002" y="822.0">• Handlers idempotent: at-least-once means duplicates.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="937.1">3. Fan-out: SNS → SQS</tspan></text>
+<rect x="0" y="1036.75" width="300" height="90" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1076.7">orders service</tspan><tspan x="150.0" y="1097.9">publish OrderPaid</tspan></text>
+<rect x="420" y="1036.75" width="280" height="90" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="560.0" y="1076.7">SNS topic</tspan><tspan x="560.0" y="1097.9">order-events</tspan></text>
+<rect x="840" y="966.75" width="320" height="70" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1000.0" y="1007.3">SQS: payouts</tspan></text>
+<polyline points="704,1081.75 836,1001.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="840" y="1051.75" width="320" height="70" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1000.0" y="1092.3">SQS: notifications</tspan></text>
+<polyline points="704,1081.75 836,1086.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="840" y="1136.75" width="320" height="70" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1000.0" y="1177.3">SQS: analytics</tspan></text>
+<polyline points="704,1081.75 836,1171.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<polyline points="304,1081.75 416,1081.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1260" y="966.75" width="640" height="187.0" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1282" y="1006.6">Why a queue per subscriber</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1282" y="1043.7">Each consumer gets its own durable</tspan><tspan x="1282" y="1064.9">copy and its own retry / DLQ. A slow</tspan><tspan x="1282" y="1086.2">analytics consumer can&#x27;t delay payouts.</tspan><tspan x="1282" y="1107.4">Subscription filter policies send only</tspan><tspan x="1282" y="1128.7">the event types each queue needs.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1317.2">4. Lambda for backend work</tspan></text>
+<rect x="0" y="1346.75" width="920" height="240.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1386.6">Good fits</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1422.7">• SQS / SNS / EventBridge consumers (thumbnails, emails,</tspan><tspan x="22" y="1442.7">   webhooks out)</tspan><tspan x="22" y="1462.7">• S3 events (file uploaded → process)</tspan><tspan x="22" y="1482.7">• scheduled jobs (EventBridge Scheduler)</tspan><tspan x="22" y="1502.7">• low-traffic internal APIs</tspan><tspan x="22" y="1522.7"></tspan><tspan x="22" y="1542.7">Pay per invocation and duration; zero cost when idle.</tspan></text>
+<rect x="980" y="1346.75" width="920" height="240.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1386.6">What to watch</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1422.7">• cold starts: new instances load your bundle (keep it small,</tspan><tspan x="1002" y="1442.7">   init clients outside the handler, reuse them)</tspan><tspan x="1002" y="1462.7">• max 15 minutes per invocation</tspan><tspan x="1002" y="1482.7">• each concurrent instance opens its OWN DB connections →</tspan><tspan x="1002" y="1502.7">   1,000 concurrent = 1,000 connections: RDS Proxy, a</tspan><tspan x="1002" y="1522.7">   connection limit, or reserved concurrency</tspan><tspan x="1002" y="1542.7">• SQS batch: report partial failures, or one bad message</tspan><tspan x="1002" y="1562.7">   retries the whole batch</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1677.9">5. Trade-offs</tspan></text>
+<rect x="0" y="1707.5" width="920" height="323.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="1745.3">⚖ Trade-off: SQS vs BullMQ</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="1785.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1812.6">SQS: fully managed, scales without thinking, IAM + DLQ</tspan><tspan x="40" y="1835.1">built in</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="1871.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1898.6">No job priorities / flows / repeatable jobs; delay max</tspan><tspan x="40" y="1921.1">15 min; AWS-only; polling model</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="1957.5">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1984.6">SQS for cross-service work on AWS; BullMQ for rich Node job</tspan><tspan x="40" y="2007.1">features (→ 06-CACHING-MESSAGING 03)</tspan></text>
+<rect x="980" y="1707.5" width="920" height="323.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="1745.3">⚖ Trade-off: Lambda vs containers</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="1785.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1812.6">No servers, scales to zero, great for spiky events</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="1849.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1876.1">Cold starts, time limit, connection storms, harder local dev,</tspan><tspan x="1020" y="1898.6">cost at high steady load</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="1935.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1962.1">Lambda for events and glue; containers for steady APIs and</tspan><tspan x="1020" y="1984.6">long workers</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2120.9">6. Test yourself</tspan></text>
+<rect x="0" y="2150.5" width="1900" height="342.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2190.3">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2229.3">Q: A job takes 60 s but the visibility timeout is 30 s. What happens?</tspan><tspan x="22" y="2253.1">A: The message reappears and a second consumer processes it in parallel.</tspan><tspan x="22" y="2276.8"></tspan><tspan x="22" y="2300.6">Q: How do you fan out one event to three services?</tspan><tspan x="22" y="2324.3">A: SNS topic with one SQS queue per service (with filter policies).</tspan><tspan x="22" y="2348.1"></tspan><tspan x="22" y="2371.8">Q: Why can Lambda overload a database?</tspan><tspan x="22" y="2395.6">A: Each concurrent instance opens its own connections; use RDS Proxy or limits.</tspan><tspan x="22" y="2419.3"></tspan><tspan x="22" y="2443.1">Q: SQS standard vs FIFO?</tspan><tspan x="22" y="2466.8">A: Standard: high throughput, no ordering; FIFO: ordered per group, deduped, lower throughput.</tspan></text>
+<ellipse cx="-322.43039999999996" cy="696.67" rx="232.43039999999996" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-322.4304" y="679.5">Visibility timeout</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-322.43039999999996" y="706.1">How long a received message stays</tspan><tspan x="-322.43039999999996" y="726.1">hidden from other consumers.</tspan></text>
+<polyline points="-88.0,696.67 12.0,696.67" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2215.8415999999997" cy="1517.42" rx="225.84159999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2215.8416" y="1500.3">RDS Proxy</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2215.8416" y="1526.9">Managed pool between Lambdas and</tspan><tspan x="2215.8416" y="1546.9">RDS that shares connections.</tspan></text>
+<polyline points="1988,1517.42 1422.32,1517.42" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

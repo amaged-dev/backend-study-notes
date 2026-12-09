@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2160 1222" width="2160" height="1222">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2160" height="1222" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Security &amp; Auth — Study Map</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Track 04 (Phase 1). Study in number order (01 → 07). Each topic: NN-topic (detailed) and NN-topic-simple.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="304.7">Identity</tspan></text>
+<rect x="300" y="230" width="560" height="150" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="264.9">01 · Sessions vs JWT</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="308.1">token models, JWT pitfalls,</tspan><tspan x="320" y="329.4">protecting login</tspan></text>
+<rect x="920" y="230" width="560" height="150" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="940" y="264.9">02 · OAuth 2 &amp; OIDC</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="940" y="308.1">code + PKCE, client credentials,</tspan><tspan x="940" y="329.4">what your API checks</tspan></text>
+<polyline points="864,305 916,305" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1540" y="230" width="560" height="150" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1560" y="264.9">03 · Hashing &amp; Encryption</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1560" y="308.1">passwords, AES-GCM,</tspan><tspan x="1560" y="329.4">keys &amp; KMS</tspan></text>
+<polyline points="1484,305 1536,305" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="0" y="524.7">Access &amp; attacks</tspan></text>
+<rect x="300" y="450" width="560" height="150" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="484.9">04 · Authorization Models</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="528.1">BOLA, RBAC / ABAC,</tspan><tspan x="320" y="549.4">multi-tenancy</tspan></text>
+<polyline points="1820,384 580,446" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="920" y="450" width="560" height="150" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="940" y="484.9">05 · Injection &amp; Input Attacks</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="940" y="528.1">SQL / NoSQL, SSRF, ReDoS,</tspan><tspan x="940" y="549.4">uploads</tspan></text>
+<polyline points="864,525 916,525" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1540" y="450" width="560" height="150" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1560" y="484.9">06 · OWASP API Top 10</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1560" y="528.1">the 2023 list mapped to</tspan><tspan x="1560" y="549.4">this track + checklist</tspan></text>
+<polyline points="1484,525 1536,525" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="0" y="744.7">Operations</tspan></text>
+<rect x="300" y="670" width="560" height="150" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="705.0">07 · Secrets &amp; Supply Chain</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="748.1">secret managers, npm risks,</tspan><tspan x="320" y="769.4">least privilege, leaks</tspan></text>
+<polyline points="1820,604 580,666" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="300" y="900" width="1800" height="152" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="322" y="938.9">Already covered elsewhere</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="322" y="975.1">• 02-NETWORKING 04 (TLS, mTLS), 05 (cookies, CORS), 09 (webhook signatures)</tspan><tspan x="322" y="997.6">• 08-SYSTEM-DESIGN 08 (rate limiting)</tspan><tspan x="322" y="1020.1">• 03-BACKEND-ARCHITECTURE 05 (error model: no leaking internals)</tspan></text>
+<rect x="0" y="1092" width="2100" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1050.0" y="1133.5">Follow the arrows. 01-03 prove who the caller is; 04-06 limit what they can do; 07 protects the keys to everything.</tspan></text>
+</svg>

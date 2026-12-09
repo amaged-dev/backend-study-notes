@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-664 -30 3188 3777" width="3188" height="3777">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-663.9264" y="-30" width="3188.3199999999997" height="3777.0" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">MongoDB Data Modeling &amp; Aggregation — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Model around how the app READS data. Patterns for real cases, and the aggregation pipeline step by step.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Start from the relationship</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="250.9">MongoDB&#x27;s golden rule: data that is accessed together should be stored together.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="289.6">Coming from SQL? Normalization (→ 02) stores every fact once and JOINs at read time. MongoDB accepts some duplication to skip the JOIN, because most apps read far more often than they update.</tspan></text>
+<rect x="0" y="309.25" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="338.1">Relationship</tspan></text>
+<rect x="300" y="309.25" width="560" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="338.1">Example</tspan></text>
+<rect x="860" y="309.25" width="1040" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1380.0" y="338.1">Model it as</tspan></text>
+<rect x="0" y="355.25" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="383.8">One-to-one</tspan></text>
+<rect x="300" y="355.25" width="560" height="46" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="383.8">user ↔ profile</tspan></text>
+<rect x="860" y="355.25" width="1040" height="46" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1380.0" y="383.8">Embed (one document)</tspan></text>
+<rect x="0" y="401.25" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="429.8">One-to-few</tspan></text>
+<rect x="300" y="401.25" width="560" height="46" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="429.8">user → addresses (a handful)</tspan></text>
+<rect x="860" y="401.25" width="1040" height="46" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1380.0" y="429.8">Embed an array</tspan></text>
+<rect x="0" y="447.25" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="475.8">One-to-many</tspan></text>
+<rect x="300" y="447.25" width="560" height="46" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="475.8">product → reviews (hundreds+)</tspan></text>
+<rect x="860" y="447.25" width="1040" height="46" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1380.0" y="475.8">Reference: review.productId  (+ Subset pattern for the top ones)</tspan></text>
+<rect x="0" y="493.25" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="521.8">One-to-squillions</tspan></text>
+<rect x="300" y="493.25" width="560" height="46" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="521.8">server → log lines (millions)</tspan></text>
+<rect x="860" y="493.25" width="1040" height="46" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1380.0" y="521.8">Child stores the parent id. NEVER an array in the parent</tspan></text>
+<rect x="0" y="539.25" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="567.8">Many-to-many</tspan></text>
+<rect x="300" y="539.25" width="560" height="46" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="567.8">students ↔ courses</tspan></text>
+<rect x="860" y="539.25" width="1040" height="46" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1380.0" y="567.8">Arrays of ids on one side — or a junction collection (enrollments) if the link has data</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="675.6">2. Design patterns for real cases</tspan></text>
+<rect x="0" y="705.25" width="620" height="360" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20" y="743.0">Computed pattern</tspan></text>
+<rect x="20" y="765.25" width="580" height="150" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="42" y="796.5">{ name: &quot;Mouse&quot;,</tspan><tspan x="42" y="814.0">  ratingsCount: 1520,</tspan><tspan x="42" y="831.5">  ratingsSum: 6840,</tspan><tspan x="42" y="849.0">  avgRating: 4.5 }</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20" y="952.4">Pre-calculate on WRITE ($inc on each new</tspan><tspan x="20" y="974.9">review) so reads are instant.</tspan><tspan x="20" y="997.4">Use when reads ≫ writes.</tspan></text>
+<rect x="640" y="705.25" width="620" height="360" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="660" y="743.0">Bucket pattern</tspan></text>
+<rect x="660" y="765.25" width="580" height="150" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="682" y="796.5">{ sensorId: 7,</tspan><tspan x="682" y="814.0">  hour: &quot;2026-11-07T10:00&quot;,</tspan><tspan x="682" y="831.5">  count: 60,</tspan><tspan x="682" y="849.0">  readings: [ { t, v }, … ] }</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="660" y="952.4">Group many small items (one per minute)</tspan><tspan x="660" y="974.9">into one doc per hour → fewer docs,</tspan><tspan x="660" y="997.4">smaller indexes. Time series data.</tspan></text>
+<rect x="1280" y="705.25" width="620" height="360" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1300" y="743.0">Outlier pattern</tspan></text>
+<rect x="1300" y="765.25" width="580" height="150" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="796.5">{ _id: &quot;celebrity&quot;,</tspan><tspan x="1322" y="814.0">  followers: [ …first 1,000… ],</tspan><tspan x="1322" y="831.5">  hasOverflow: true }</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1300" y="952.4">Most users have few followers; a few have</tspan><tspan x="1300" y="974.9">millions. Keep normal docs simple, move</tspan><tspan x="1300" y="997.4">the extra into overflow docs.</tspan></text>
+<rect x="0" y="1085.25" width="620" height="360" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20" y="1123.0">Polymorphic pattern</tspan></text>
+<rect x="20" y="1145.25" width="580" height="150" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="42" y="1176.5">{ type: &quot;book&quot;,  title, price, author, pages }</tspan><tspan x="42" y="1194.0">{ type: &quot;phone&quot;, title, price, ram, screen }</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20" y="1332.3">Different shapes in ONE collection with</tspan><tspan x="20" y="1354.8">shared fields → one query for all products.</tspan><tspan x="20" y="1377.3">Mongoose: discriminators.</tspan></text>
+<rect x="640" y="1085.25" width="620" height="360" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="660" y="1123.0">Attribute pattern</tspan></text>
+<rect x="660" y="1145.25" width="580" height="150" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="682" y="1176.5">{ name: &quot;T-shirt&quot;,</tspan><tspan x="682" y="1194.0">  specs: [ { k: &quot;color&quot;, v: &quot;red&quot; },</tspan><tspan x="682" y="1211.5">           { k: &quot;size&quot;,  v: &quot;M&quot; } ] }</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="660" y="1332.3">Many optional fields to search on →</tspan><tspan x="660" y="1354.8">one index { &quot;specs.k&quot;: 1, &quot;specs.v&quot;: 1 }</tspan><tspan x="660" y="1377.3">instead of one index per field.</tspan></text>
+<rect x="1280" y="1085.25" width="620" height="360" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1300" y="1123.0">Already covered</tspan></text>
+<rect x="1300" y="1145.25" width="580" height="150" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="1176.5">Extended Reference</tspan><tspan x="1322" y="1194.0">Subset</tspan><tspan x="1322" y="1211.5">Schema Versioning</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1300" y="1332.3">See 01-sql-vs-nosql (embedding vs</tspan><tspan x="1300" y="1354.8">referencing and flexible schema).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="1493.3">MongoDB 5.0+ has native Time Series collections — they apply the Bucket pattern for you.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1573.4">3. Aggregation pipeline — data flows through stages</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="1623.9">Example: top 5 customers by spending this month</tspan></text>
+<rect x="0" y="1647.5" width="300" height="144" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1714.1">orders</tspan><tspan x="150.0" y="1736.6">1,000,000 docs</tspan></text>
+<polyline points="304,1719.5 342,1719.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="346" y="1653.5" width="270" height="132" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="481.00000000000006" y="1714.1">$match</tspan><tspan x="481.00000000000006" y="1736.6">40,000 docs</tspan></text>
+<polyline points="620,1719.5 658,1719.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="662" y="1659.5" width="240" height="120" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="782.0" y="1714.1">$group</tspan><tspan x="782.0" y="1736.6">8,000 docs</tspan></text>
+<polyline points="906,1719.5 944,1719.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="948" y="1665.5" width="210" height="108" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1053.0" y="1714.1">$sort</tspan><tspan x="1053.0" y="1736.6">8,000 docs</tspan></text>
+<polyline points="1162,1719.5 1200,1719.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1204" y="1671.5" width="180" height="96" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1294.0" y="1714.1">$limit</tspan><tspan x="1294.0" y="1736.6">5 docs</tspan></text>
+<polyline points="1388,1719.5 1426,1719.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1430" y="1677.5" width="180" height="84" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1520.0" y="1714.1">$lookup</tspan><tspan x="1520.0" y="1736.6">5 + user docs</tspan></text>
+<polyline points="1614,1719.5 1652,1719.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1656" y="1683.5" width="180" height="72" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1746.0" y="1714.1">$project</tspan><tspan x="1746.0" y="1736.6">5 docs</tspan></text>
+<rect x="0" y="1824.5" width="1100" height="258.0" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1857.7">db.orders.aggregate([</tspan><tspan x="22" y="1877.7">  { $match: { status: &quot;paid&quot;, createdAt: { $gte: monthStart } } },</tspan><tspan x="22" y="1897.7">  { $group: { _id: &quot;$customerId&quot;, spent: { $sum: &quot;$total&quot; },</tspan><tspan x="22" y="1917.7">              orders: { $sum: 1 } } },</tspan><tspan x="22" y="1937.7">  { $sort: { spent: -1 } },</tspan><tspan x="22" y="1957.7">  { $limit: 5 },</tspan><tspan x="22" y="1977.7">  { $lookup: { from: &quot;users&quot;, localField: &quot;_id&quot;,</tspan><tspan x="22" y="1997.7">               foreignField: &quot;_id&quot;, as: &quot;customer&quot; } },</tspan><tspan x="22" y="2017.7">  { $unwind: &quot;$customer&quot; },</tspan><tspan x="22" y="2037.7">  { $project: { _id: 0, name: &quot;$customer.name&quot;, spent: 1, orders: 1 } }</tspan><tspan x="22" y="2057.7">])</tspan></text>
+<rect x="1150" y="1824.5" width="230" height="40" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1265.0" y="1849.7">Stage</tspan></text>
+<rect x="1380" y="1824.5" width="300" height="40" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1530.0" y="1849.7">Does</tspan></text>
+<rect x="1680" y="1824.5" width="220" height="40" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1790.0" y="1849.7">SQL</tspan></text>
+<rect x="1150" y="1864.5" width="230" height="40" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1265.0" y="1889.4">$match</tspan></text>
+<rect x="1380" y="1864.5" width="300" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1530.0" y="1889.4">filter</tspan></text>
+<rect x="1680" y="1864.5" width="220" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1790.0" y="1889.4">WHERE</tspan></text>
+<rect x="1150" y="1904.5" width="230" height="40" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1265.0" y="1929.4">$project</tspan></text>
+<rect x="1380" y="1904.5" width="300" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1530.0" y="1929.4">pick / rename fields</tspan></text>
+<rect x="1680" y="1904.5" width="220" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1790.0" y="1929.4">SELECT</tspan></text>
+<rect x="1150" y="1944.5" width="230" height="40" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1265.0" y="1969.4">$group</tspan></text>
+<rect x="1380" y="1944.5" width="300" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1530.0" y="1969.4">aggregate</tspan></text>
+<rect x="1680" y="1944.5" width="220" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1790.0" y="1969.4">GROUP BY</tspan></text>
+<rect x="1150" y="1984.5" width="230" height="40" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1265.0" y="2009.4">$sort / $limit</tspan></text>
+<rect x="1380" y="1984.5" width="300" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1530.0" y="2009.4">order / cut</tspan></text>
+<rect x="1680" y="1984.5" width="220" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1790.0" y="2009.4">ORDER BY / LIMIT</tspan></text>
+<rect x="1150" y="2024.5" width="230" height="40" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1265.0" y="2049.4">$lookup</tspan></text>
+<rect x="1380" y="2024.5" width="300" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1530.0" y="2049.4">join another coll.</tspan></text>
+<rect x="1680" y="2024.5" width="220" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1790.0" y="2049.4">JOIN</tspan></text>
+<rect x="1150" y="2064.5" width="230" height="40" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1265.0" y="2089.4">$unwind</tspan></text>
+<rect x="1380" y="2064.5" width="300" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1530.0" y="2089.4">array → 1 doc per item</tspan></text>
+<rect x="1680" y="2064.5" width="220" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1790.0" y="2089.4">—</tspan></text>
+<rect x="1150" y="2104.5" width="230" height="40" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1265.0" y="2129.4">$facet</tspan></text>
+<rect x="1380" y="2104.5" width="300" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1530.0" y="2129.4">several pipelines at once</tspan></text>
+<rect x="1680" y="2104.5" width="220" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1790.0" y="2129.4">—</tspan></text>
+<rect x="0" y="2174.5" width="1900" height="223.25" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2214.3">Performance rules</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2253.3">• Put $match (and $sort) FIRST — only the first stages can use indexes</tspan><tspan x="22" y="2277.1">• $limit early when you can; $lookup only on the few docs that survive (like above: $limit before $lookup)</tspan><tspan x="22" y="2300.8">• Index the foreignField used by $lookup</tspan><tspan x="22" y="2324.6">• $unwind multiplies documents — a 100-item array becomes 100 docs</tspan><tspan x="22" y="2348.3">• Each stage has a RAM limit (100 MB); bigger work spills to disk (allowDiskUse) and gets slower</tspan><tspan x="22" y="2372.1">• db.orders.explain().aggregate([...]) works too</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2488.2">4. Trade-offs</tspan></text>
+<rect x="0" y="2517.75" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2555.6">⚖ Trade-off: Computed pattern</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2595.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2622.8">Reads are instant — no aggregation on every request</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2659.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2686.3">Every write does extra work</tspan><tspan x="40" y="2708.8">The stored value can drift if an update is missed</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2745.2">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2772.3">Update it atomically in the same operation ($inc)</tspan><tspan x="40" y="2794.8">Run a periodic job that recomputes and fixes drift</tspan></text>
+<rect x="980" y="2517.75" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2555.6">⚖ Trade-off: Bucket pattern</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2595.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2622.8">Far fewer documents and index entries</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2659.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2686.3">Queries and updates are more complex</tspan><tspan x="1020" y="2708.8">(push into the right bucket, handle full buckets)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2745.2">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2772.3">Use a native Time Series collection when possible</tspan><tspan x="1020" y="2794.8">Cap bucket size (e.g. 1 hour or 200 items)</tspan></text>
+<rect x="0" y="2838.25" width="920" height="345.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2876.1">⚖ Trade-off: Polymorphic collection</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2916.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2943.3">One query / one index for all product types</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2979.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="3006.8">Validation differs per type</tspan><tspan x="40" y="3029.3">Fields exist only for some types</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="3065.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="3092.8">Mongoose discriminators + partial indexes per type</tspan><tspan x="40" y="3115.3">Keep the shared fields identical across types</tspan></text>
+<rect x="980" y="2838.25" width="920" height="345.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2876.1">⚖ Trade-off: Aggregation in the DB vs in Node</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2916.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2943.3">DB sends only the result; can use indexes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2979.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="3006.8">Harder to test and debug than plain JS</tspan><tspan x="1020" y="3029.3">Heavy analytics on the primary slow the live app: they</tspan><tspan x="1020" y="3051.8">compete for the same CPU, RAM cache and disk</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="3088.2">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="3115.3">Simple shaping → DB pipeline</tspan><tspan x="1020" y="3137.8">Heavy reports → run on a secondary / analytics node,</tspan><tspan x="1020" y="3160.3">or precompute (Computed pattern, nightly job)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="3274.2">5. Test yourself</tspan></text>
+<rect x="0" y="3303.75" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3343.6">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3382.6">Q: When do you embed vs reference in MongoDB?</tspan><tspan x="22" y="3406.3">A: Embed one-to-few data read together; reference one-to-many / unbounded or shared data.</tspan><tspan x="22" y="3430.1"></tspan><tspan x="22" y="3453.8">Q: How would you model 1 million log lines per server?</tspan><tspan x="22" y="3477.6">A: Each log stores serverId (child → parent). Never an array in the server doc. Consider Bucket / Time Series.</tspan><tspan x="22" y="3501.3"></tspan><tspan x="22" y="3525.1">Q: Why put $match first in a pipeline?</tspan><tspan x="22" y="3548.8">A: Only early stages can use indexes, and it shrinks the data every later stage must process.</tspan><tspan x="22" y="3572.6"></tspan><tspan x="22" y="3596.3">Q: How do you show a product&#x27;s average rating fast?</tspan><tspan x="22" y="3620.1">A: Computed pattern: keep ratingsCount + ratingsSum on the product, $inc on each review.</tspan><tspan x="22" y="3643.8"></tspan><tspan x="22" y="3667.6">Q: What does $unwind do?</tspan><tspan x="22" y="3691.3">A: Turns a document with an array into one document per array element.</tspan></text>
+<ellipse cx="-322.43039999999996" cy="516.165" rx="232.43039999999996" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-322.43039999999996" y="499.0">One-to-squillions</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-322.43039999999996" y="525.6">MongoDB&#x27;s term for a relationship</tspan><tspan x="-322.43039999999996" y="545.6">with a HUGE number of children.</tspan></text>
+<polyline points="-88.0,516.165 56.19,516.165" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-289.4864" cy="968.91" rx="199.48639999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-289.4864" y="951.8">$inc</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-289.4864" y="978.4">Atomic increment / decrement</tspan><tspan x="-289.4864" y="998.4">of a number field.</tspan></text>
+<polyline points="-88.0,968.91 10.0,968.91" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-361.9632" cy="1360.585" rx="271.9632" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-361.9632" y="1343.4">Discriminators</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-361.9632" y="1370.0">Mongoose feature: several models</tspan><tspan x="-361.9632" y="1390.0">with different schemas, one collection.</tspan></text>
+<polyline points="-88.0,1360.585 10.0,1371.41" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-355.3744" cy="1497.855" rx="265.3744" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-355.3744" y="1480.7">Time Series collection</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-355.3744" y="1507.3">Special collection for measurements</tspan><tspan x="-355.3744" y="1527.3">over time; buckets data automatically.</tspan></text>
+<polyline points="-88.0,1497.855 -10.0,1487.03" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-329.01919999999996" cy="2342.03" rx="239.01919999999998" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-329.01919999999996" y="2324.9">allowDiskUse</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-329.01919999999996" y="2351.5">Lets a big stage use temp files on</tspan><tspan x="-329.01919999999996" y="2371.5">disk when it passes the RAM limit.</tspan></text>
+<polyline points="-87.99999999999994,2342.03 12.0,2342.03" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-355.3744" cy="2702.91" rx="265.3744" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-355.3743999999999" y="2685.8">Drift</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-355.3744" y="2712.4">The stored total slowly stops matching</tspan><tspan x="-355.3744" y="2732.4">the real data (missed update, bug).</tspan></text>
+<polyline points="-88.0,2702.91 30.0,2702.91" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-348.78559999999993" cy="3086.91" rx="258.78559999999993" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-348.7855999999999" y="3069.8">Partial index</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-348.78559999999993" y="3096.4">Index only the docs matching a filter</tspan><tspan x="-348.78559999999993" y="3116.4">(e.g. type: &quot;book&quot;).</tspan></text>
+<polyline points="-88.0,3086.91 30.0,3086.91" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2242.1968" cy="562.165" rx="252.19679999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2242.1967999999997" y="545.0">Junction collection</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2242.1967999999997" y="571.6">A collection that only links two</tspan><tspan x="2242.1967999999997" y="591.6">others (studentId, courseId, grade).</tspan></text>
+<polyline points="1988,562.165 1820.9099999999999,562.165" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2242.1968" cy="3131.91" rx="252.19679999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2242.1967999999997" y="3114.8">Analytics node</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2242.1967999999997" y="3141.4">A replica member used only for</tspan><tspan x="2242.1967999999997" y="3161.4">reports, so prod traffic isn&#x27;t hurt.</tspan></text>
+<polyline points="1988,3131.91 1574.88,3131.91" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

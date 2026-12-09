@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 1960 863" width="1960" height="863">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="1960" height="863.25" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="44" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="41.8">Sharding — the simple version</tspan></text>
+<rect x="0" y="100" width="920" height="200" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="139.7">Replication = copies</tspan></text>
+<rect x="40" y="170" width="250" height="60" rx="12" fill="#ffffff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="165.0" y="206.2">ALL users</tspan></text>
+<rect x="330" y="170" width="250" height="60" rx="12" fill="#ffffff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="454.99999999999994" y="206.2">ALL users</tspan></text>
+<rect x="620" y="170" width="250" height="60" rx="12" fill="#ffffff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="745.0" y="206.2">ALL users</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.0">Same data everywhere → safety + more reads</tspan></text>
+<rect x="980" y="100" width="920" height="200" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="139.7">Sharding = slices</tspan></text>
+<rect x="1020" y="170" width="250" height="60" rx="12" fill="#ffffff" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1145.0" y="206.2">users A – H</tspan></text>
+<rect x="1310" y="170" width="250" height="60" rx="12" fill="#ffffff" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1435.0" y="206.2">users I – P</tspan></text>
+<rect x="1600" y="170" width="250" height="60" rx="12" fill="#ffffff" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1725.0" y="206.2">users Q – Z</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="269.0">Different data per server → more size + more writes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="378.5">How a query finds its server</tspan></text>
+<rect x="0" y="410" width="400" height="100" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="200.0" y="466.8">App</tspan></text>
+<polyline points="404,460 486,460" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="490" y="410" width="400" height="100" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="690.0" y="453.7">Router (mongos)</tspan><tspan x="690.0" y="479.9">looks at the shard key</tspan></text>
+<polyline points="894,460 976,460" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="980" y="410" width="400" height="100" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1180.0" y="453.7">Map: userId 1.5M</tspan><tspan x="1180.0" y="479.9">→ Shard 2</tspan></text>
+<polyline points="1384,460 1466,460" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1470" y="410" width="400" height="100" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1670.0" y="453.7">Shard 2</tspan><tspan x="1670.0" y="479.9">does the work</tspan></text>
+<rect x="0" y="560" width="600" height="133.25" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="599.9">Query has the shard key</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="640.7">→ goes to ONE shard. Fast.</tspan></text>
+<rect x="650" y="560" width="600" height="133.25" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="599.9">Query without it</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="640.7">→ asks ALL shards. Slow.</tspan></text>
+<rect x="1300" y="560" width="600" height="133.25" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="599.9">Pick the key carefully</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="640.7">Many values, evenly spread,</tspan><tspan x="1322" y="667.0">used in most queries.</tspan></text>
+<rect x="0" y="733.25" width="1900" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="775.4">Shard LAST: indexes → cache → bigger server → read replicas → then sharding.</tspan></text>
+</svg>

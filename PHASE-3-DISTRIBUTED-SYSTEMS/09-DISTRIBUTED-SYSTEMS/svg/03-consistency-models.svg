@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-611 -30 3149 3628" width="3149" height="3628">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-611.2159999999999" y="-30" width="3148.7871999999998" height="3627.5" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Consistency Models — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">&quot;Strong&quot; vs &quot;eventual&quot; is too coarse: what exactly a reader may see after a write, and the bugs each level allows.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. The question every model answers</tspan></text>
+<rect x="0" y="230" width="1900" height="85.5" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="266.1">Data is copied to several replicas. A client writes x = 2 (it was 1). Right after that, someone reads x.  May they see 1?  May they see 2, then 1?  Must everyone agree?</tspan><tspan x="22" y="289.8">A consistency model is the contract that answers this. Stronger contracts are easier to program against; weaker ones are faster and stay available when the network breaks.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="405.9">2. The ladder (strongest at the top)</tspan></text>
+<rect x="0" y="435.5" width="380" height="84" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="484.3">Linearizable</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="400" y="466.6">Behaves like ONE copy: once a write completes, every later read (by anyone) sees it.</tspan><tspan x="400" y="489.1">Requires coordination on every write/read → slowest, unavailable during partitions.</tspan></text>
+<rect x="60" y="535.5" width="380" height="84" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="250.0" y="584.3">Sequential</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="460" y="566.6">Everyone sees all operations in the SAME order, consistent with each client&#x27;s own order,</tspan><tspan x="460" y="589.1">but that order may lag real time.</tspan></text>
+<rect x="120" y="635.5" width="380" height="84" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="310.00000000000006" y="684.3">Causal</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="520" y="666.6">If one write could have caused another (reply after a post), everyone sees them in that order.</tspan><tspan x="520" y="689.1">Unrelated writes may appear in different orders. Strongest model that stays available.</tspan></text>
+<rect x="180" y="735.5" width="380" height="84" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="370.0" y="784.3">Session guarantees</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="580" y="766.6">Per-client promises: read-your-writes, monotonic reads, monotonic writes, writes-follow-reads.</tspan><tspan x="580" y="789.1">What users actually notice.</tspan></text>
+<rect x="240" y="835.5" width="380" height="84" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="430.0" y="884.3">Eventual</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="640" y="866.6">If writes stop, replicas converge eventually. Says nothing about what you read in between.</tspan><tspan x="640" y="889.1">Fastest, always available.</tspan></text>
+<polyline points="1870,445.5 1870,915.5" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1650" y="680.7">faster,</tspan><tspan x="1650" y="700.7">more available,</tspan><tspan x="1650" y="720.7">harder to program</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1015.9">3. Session guarantees — the bugs users see</tspan></text>
+<rect x="0" y="1045.5" width="460" height="240.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1085.3">Read-your-writes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1121.5">Bug: I change my profile</tspan><tspan x="22" y="1141.5">picture, refresh, and see the</tspan><tspan x="22" y="1161.5">OLD one (read hit a lagging</tspan><tspan x="22" y="1181.5">replica).</tspan><tspan x="22" y="1201.5">Fix: read from the primary</tspan><tspan x="22" y="1221.5">for a while after a write, or</tspan><tspan x="22" y="1241.5">wait until the replica has</tspan><tspan x="22" y="1261.5">my write&#x27;s position.</tspan></text>
+<rect x="480" y="1045.5" width="460" height="240.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1085.3">Monotonic reads</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1121.5">Bug: I see a new comment,</tspan><tspan x="502" y="1141.5">refresh, it&#x27;s gone, refresh,</tspan><tspan x="502" y="1161.5">it&#x27;s back (each read hit a</tspan><tspan x="502" y="1181.5">different replica).</tspan><tspan x="502" y="1201.5">Fix: stick a user to one</tspan><tspan x="502" y="1221.5">replica, or never read from</tspan><tspan x="502" y="1241.5">a replica older than the</tspan><tspan x="502" y="1261.5">last one I read.</tspan></text>
+<rect x="960" y="1045.5" width="460" height="240.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1085.3">Monotonic writes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1121.5">Bug: I set status &quot;away&quot; then</tspan><tspan x="982" y="1141.5">&quot;online&quot;; another replica</tspan><tspan x="982" y="1161.5">applies them in reverse →</tspan><tspan x="982" y="1181.5">I look away forever.</tspan><tspan x="982" y="1201.5">Fix: one leader orders a</tspan><tspan x="982" y="1221.5">client&#x27;s writes, or version</tspan><tspan x="982" y="1241.5">numbers.</tspan></text>
+<rect x="1440" y="1045.5" width="460" height="240.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1085.3">Writes-follow-reads</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1121.5">Bug: I reply to a post; someone</tspan><tspan x="1462" y="1141.5">sees my reply but not the post</tspan><tspan x="1462" y="1161.5">it answers.</tspan><tspan x="1462" y="1181.5">Fix: causal consistency — my</tspan><tspan x="1462" y="1201.5">reply carries &quot;after event X&quot;,</tspan><tspan x="1462" y="1221.5">replicas wait for X first.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1376.7">4. What your databases actually give you</tspan></text>
+<rect x="0" y="1406.25" width="640" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="1435.5">System / setting</tspan></text>
+<rect x="640" y="1406.25" width="560" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="920.0" y="1435.5">Guarantee</tspan></text>
+<rect x="1200" y="1406.25" width="700" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1435.5">Notes</tspan></text>
+<rect x="0" y="1454.25" width="640" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="1483.1">PostgreSQL, reads on the primary</tspan></text>
+<rect x="640" y="1454.25" width="560" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="920.0" y="1483.1">linearizable for single rows</tspan></text>
+<rect x="1200" y="1454.25" width="700" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1483.1">replicas: async by default → stale reads possible</tspan></text>
+<rect x="0" y="1502.25" width="640" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="1531.1">MongoDB, readConcern majority + writeConcern majority</tspan></text>
+<rect x="640" y="1502.25" width="560" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="920.0" y="1531.1">no rolled-back reads; read-your-writes on primary</tspan></text>
+<rect x="1200" y="1502.25" width="700" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1531.1">readConcern linearizable for single-doc linearizable reads (slower)</tspan></text>
+<rect x="0" y="1550.25" width="640" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="1579.1">MongoDB causally consistent sessions</tspan></text>
+<rect x="640" y="1550.25" width="560" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="920.0" y="1579.1">causal + all 4 session guarantees</tspan></text>
+<rect x="1200" y="1550.25" width="700" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1579.1">pass the session to every read/write (works with secondaries)</tspan></text>
+<rect x="0" y="1598.25" width="640" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="1627.1">Cassandra / DynamoDB, R + W &gt; N</tspan></text>
+<rect x="640" y="1598.25" width="560" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="920.0" y="1627.1">a read overlaps the latest write&#x27;s replicas</tspan></text>
+<rect x="1200" y="1598.25" width="700" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1627.1">not full linearizability; LWW on conflicts</tspan></text>
+<rect x="0" y="1646.25" width="640" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="1675.1">DynamoDB ConsistentRead: true</tspan></text>
+<rect x="640" y="1646.25" width="560" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="920.0" y="1675.1">strongly consistent single-item read</tspan></text>
+<rect x="1200" y="1646.25" width="700" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1675.1">costs 2× read capacity, not on global secondary indexes</tspan></text>
+<rect x="0" y="1694.25" width="640" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="1723.1">Redis replica / any cache</tspan></text>
+<rect x="640" y="1694.25" width="560" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="920.0" y="1723.1">eventual (or stale until TTL)</tspan></text>
+<rect x="1200" y="1694.25" width="700" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1723.1">never the source of truth for &quot;right now&quot; values</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="1775.3">Exact guarantees depend on version and settings: check your database&#x27;s docs for the precise semantics before relying on one.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1855.4">5. Quorums: R + W &gt; N</tspan></text>
+<rect x="0" y="1885.0" width="1900" height="260" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1920.0">N = 3 replicas,  W = 2 must ack a write,  R = 2 must answer a read</tspan></text>
+<rect x="60" y="1965.0" width="180" height="60" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="2000.5">replica 1</tspan></text>
+<rect x="60" y="2045.0" width="180" height="60" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="2080.5">replica 1</tspan></text>
+<rect x="280" y="1965.0" width="180" height="60" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="370.0" y="2000.5">replica 2</tspan></text>
+<rect x="280" y="2045.0" width="180" height="60" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="370.0" y="2080.5">replica 2</tspan></text>
+<rect x="500" y="1965.0" width="180" height="60" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="590.0" y="2000.5">replica 3</tspan></text>
+<rect x="500" y="2045.0" width="180" height="60" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="590.0" y="2080.5">replica 3</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="760" y="1996.2">write went to 1 + 2</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="760" y="2076.2">read asks 2 + 3</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1100" y="1982.1">2 + 2 &gt; 3 → the two sets must share at least one</tspan><tspan x="1100" y="2004.6">replica (here: replica 2), so the read sees the latest</tspan><tspan x="1100" y="2027.1">write and returns the newest version.</tspan><tspan x="1100" y="2049.6"></tspan><tspan x="1100" y="2072.1">R + W ≤ N (e.g. 1 + 1) → read and write sets may not</tspan><tspan x="1100" y="2094.6">overlap → stale reads, but each operation is faster.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="2183.1">Edge cases (sloppy quorums, concurrent writes, failed partial writes) mean quorums give &quot;usually the latest&quot;, not linearizability. Tune R/W per query: W=N, R=1 for read-heavy; W=1 for fast writes.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2263.2">6. Choosing per piece of data</tspan></text>
+<rect x="0" y="2292.75" width="560" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="2321.3">Data</tspan></text>
+<rect x="560" y="2292.75" width="520" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="820.0" y="2321.3">Needs</tspan></text>
+<rect x="1080" y="2292.75" width="820" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1490.0" y="2321.3">Because</tspan></text>
+<rect x="0" y="2338.75" width="560" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="2366.9">Account balance, stock, seat booking</tspan></text>
+<rect x="560" y="2338.75" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="820.0" y="2366.9">linearizable (single leader / ACID)</tspan></text>
+<rect x="1080" y="2338.75" width="820" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1490.0" y="2366.9">two readers acting on stale values → double spend / oversell</tspan></text>
+<rect x="0" y="2384.75" width="560" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="2412.9">User&#x27;s own profile, settings</tspan></text>
+<rect x="560" y="2384.75" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="820.0" y="2412.9">read-your-writes</tspan></text>
+<rect x="1080" y="2384.75" width="820" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1490.0" y="2412.9">users notice their own change disappearing</tspan></text>
+<rect x="0" y="2430.75" width="560" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="2458.9">Comments, chat threads</tspan></text>
+<rect x="560" y="2430.75" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="820.0" y="2458.9">causal</tspan></text>
+<rect x="1080" y="2430.75" width="820" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1490.0" y="2458.9">a reply shown before its question is confusing</tspan></text>
+<rect x="0" y="2476.75" width="560" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="2504.9">Like counts, view counts, feeds</tspan></text>
+<rect x="560" y="2476.75" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="820.0" y="2504.9">eventual</tspan></text>
+<rect x="1080" y="2476.75" width="820" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1490.0" y="2504.9">a few seconds stale is invisible and much cheaper</tspan></text>
+<rect x="0" y="2522.75" width="560" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="2550.9">Search index, analytics, caches</tspan></text>
+<rect x="560" y="2522.75" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="820.0" y="2550.9">eventual</tspan></text>
+<rect x="1080" y="2522.75" width="820" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1490.0" y="2550.9">derived copies; source of truth lives elsewhere</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2659.2">7. Trade-offs</tspan></text>
+<rect x="0" y="2688.75" width="920" height="345.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2726.6">⚖ Trade-off: Linearizable vs eventual</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2766.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2793.8">Linearizable: programs like one machine, no stale reads</tspan><tspan x="40" y="2816.3">Eventual: low latency, always available, scales across regions</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2852.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2879.8">Linearizable: every op coordinates (slower, worse across regions);</tspan><tspan x="40" y="2902.3">unavailable on the minority side of a split</tspan><tspan x="40" y="2924.8">Eventual: stale reads and conflicts the app must handle</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2961.2">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2988.3">Strong for invariants (money, uniqueness), eventual for</tspan><tspan x="40" y="3010.8">everything else; add session guarantees where users notice</tspan></text>
+<rect x="980" y="2688.75" width="920" height="345.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2726.6">⚖ Trade-off: Reading from replicas</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2766.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2793.8">More read capacity, lower latency near users</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2830.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2857.3">Breaks read-your-writes and monotonic reads unless handled</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2893.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2920.8">Route reads after a user&#x27;s own write to the primary (or use</tspan><tspan x="1020" y="2943.3">causal sessions); send dashboards / reports to replicas</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="3124.7">8. Test yourself</tspan></text>
+<rect x="0" y="3154.25" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3194.1">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3233.1">Q: Linearizable in one sentence?</tspan><tspan x="22" y="3256.8">A: The system behaves like a single copy: once a write completes, all later reads see it.</tspan><tspan x="22" y="3280.6"></tspan><tspan x="22" y="3304.3">Q: A user updates their name, refreshes, and sees the old one. Which guarantee broke?</tspan><tspan x="22" y="3328.1">A: Read-your-writes, usually from reading a lagging replica.</tspan><tspan x="22" y="3351.8"></tspan><tspan x="22" y="3375.6">Q: What does causal consistency guarantee?</tspan><tspan x="22" y="3399.3">A: Operations that may be causally related are seen in that order by everyone; unrelated ones may differ.</tspan><tspan x="22" y="3423.1"></tspan><tspan x="22" y="3446.8">Q: Why does R + W &gt; N help?</tspan><tspan x="22" y="3470.6">A: Read and write replica sets must overlap, so a read reaches at least one replica with the latest write.</tspan><tspan x="22" y="3494.3"></tspan><tspan x="22" y="3518.1">Q: Why not make everything linearizable?</tspan><tspan x="22" y="3541.8">A: It costs latency and availability; most data doesn&#x27;t need it.</tspan></text>
+<ellipse cx="-315.84159999999997" cy="477.395" rx="225.84159999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-315.84159999999997" y="460.2">Linearizable</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-315.84159999999997" y="486.8">Strongest single-object model:</tspan><tspan x="-315.84159999999997" y="506.8">acts like one copy in real time.</tspan></text>
+<polyline points="-88.0,477.395 106.92000000000002,477.395" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-335.60799999999995" cy="658.76" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="641.6">Causal consistency</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="668.2">Cause-and-effect order is preserved</tspan><tspan x="-335.60799999999995" y="688.2">for everyone; the rest may vary.</tspan></text>
+<polyline points="-88.0,658.76 263.46000000000004,677.395" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-329.01919999999996" cy="796.03" rx="239.01919999999998" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-329.01919999999996" y="778.9">Session guarantees</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-329.01919999999996" y="805.5">Consistency promises scoped to one</tspan><tspan x="-329.01919999999996" y="825.5">client&#x27;s sequence of operations.</tspan></text>
+<polyline points="-87.99999999999994,796.03 250.38,777.395" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-322.43039999999996" cy="1622.175" rx="232.43039999999996" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-322.4304" y="1605.0">Quorum (R, W, N)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-322.43039999999996" y="1631.6">N copies; W must confirm a write,</tspan><tspan x="-322.43039999999996" y="1651.6">R must answer a read.</tspan></text>
+<polyline points="-88.0,1622.175 175.14999999999998,1622.175" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-335.60799999999995" cy="2176.78" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="2159.6">Sloppy quorum</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="2186.2">Writing to any available nodes when</tspan><tspan x="-335.60799999999995" y="2206.2">the proper ones are down.</tspan></text>
+<polyline points="-88.0,2176.78 -10.0,2176.78" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2248.7856" cy="1574.175" rx="258.78559999999993" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2248.7855999999997" y="1557.0">Causal session</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2248.7855999999997" y="1583.6">MongoDB session that carries cluster</tspan><tspan x="2248.7855999999997" y="1603.6">time so reads see its earlier writes.</tspan></text>
+<polyline points="1988,1574.175 1827.35,1574.175" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

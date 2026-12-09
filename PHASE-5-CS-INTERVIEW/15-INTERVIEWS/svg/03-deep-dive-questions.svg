@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-638 -30 2616 2917" width="2616" height="2917">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-637.5711999999999" y="-30" width="2615.7712" height="2916.75" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Backend Deep-Dive Question Bank — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">The questions senior backend interviews keep asking, a one-line answer for each, and the lesson to study for the full answer.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Node.js &amp; TypeScript</tspan></text>
+<rect x="0" y="230" width="820" height="56" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="262.9">Question</tspan></text>
+<rect x="820" y="230" width="760" height="56" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="262.9">Short answer</tspan></text>
+<rect x="1580" y="230" width="320" height="56" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="262.9">Study</tspan></text>
+<rect x="0" y="286" width="820" height="56" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="318.6">Is Node single-threaded?</tspan></text>
+<rect x="820" y="286" width="760" height="56" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="318.6">JS runs on one thread; libuv uses a thread pool + OS async I/O</tspan></text>
+<rect x="1580" y="286" width="320" height="56" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="318.6">01 · 01</tspan></text>
+<rect x="0" y="342" width="820" height="56" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="374.6">process.nextTick vs setImmediate vs Promise?</tspan></text>
+<rect x="820" y="342" width="760" height="56" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="365.8">nextTick, then microtasks, before the loop continues;</tspan><tspan x="1200.0" y="383.3">setImmediate in the check phase</tspan></text>
+<rect x="1580" y="342" width="320" height="56" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="374.6">01 · 01</tspan></text>
+<rect x="0" y="398" width="820" height="56" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="430.6">How do you run CPU-heavy work?</tspan></text>
+<rect x="820" y="398" width="760" height="56" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="430.6">worker_threads / separate process / queue worker</tspan></text>
+<rect x="1580" y="398" width="320" height="56" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="430.6">01 · 04</tspan></text>
+<rect x="0" y="454" width="820" height="56" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="486.6">How do you find a memory leak?</tspan></text>
+<rect x="820" y="454" width="760" height="56" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="486.6">heap snapshots over time, compare retainers</tspan></text>
+<rect x="1580" y="454" width="320" height="56" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="486.6">01 · 05</tspan></text>
+<rect x="0" y="510" width="820" height="56" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="542.5">Why validate input if you use TypeScript?</tspan></text>
+<rect x="820" y="510" width="760" height="56" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="542.5">types are erased at runtime</tspan></text>
+<rect x="1580" y="510" width="320" height="56" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="542.5">01 · 09</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="656.4">2. Databases</tspan></text>
+<rect x="0" y="686" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="715.9">Question</tspan></text>
+<rect x="820" y="686" width="760" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="715.9">Short answer</tspan></text>
+<rect x="1580" y="686" width="320" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="715.9">Study</tspan></text>
+<rect x="0" y="736" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="765.5">How does an index speed up a query? Downsides?</tspan></text>
+<rect x="820" y="736" width="760" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="765.5">B-tree lookup O(log n); slower writes, more storage</tspan></text>
+<rect x="1580" y="736" width="320" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="765.5">05 · 04</tspan></text>
+<rect x="0" y="786" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="815.5">Compound index field order?</tspan></text>
+<rect x="820" y="786" width="760" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="815.5">equality, then sort, then range (ESR)</tspan></text>
+<rect x="1580" y="786" width="320" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="815.5">05 · 04</tspan></text>
+<rect x="0" y="836" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="865.5">Embed vs reference in MongoDB?</tspan></text>
+<rect x="820" y="836" width="760" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="865.5">by access pattern, growth and independence</tspan></text>
+<rect x="1580" y="836" width="320" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="865.5">05 · 03</tspan></text>
+<rect x="0" y="886" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="915.5">Isolation levels and anomalies?</tspan></text>
+<rect x="820" y="886" width="760" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="915.5">read committed vs repeatable read vs serializable</tspan></text>
+<rect x="1580" y="886" width="320" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="915.5">05 · 07</tspan></text>
+<rect x="0" y="936" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="965.5">Replication lag: what breaks?</tspan></text>
+<rect x="820" y="936" width="760" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="965.5">read-your-writes; route those reads to the primary</tspan></text>
+<rect x="1580" y="936" width="320" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="965.5">05 · 09</tspan></text>
+<rect x="0" y="986" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="1015.5">Sharding key choice?</tspan></text>
+<rect x="820" y="986" width="760" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="1015.5">high cardinality, even writes, matches queries</tspan></text>
+<rect x="1580" y="986" width="320" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="1015.5">05 · 11</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1126.4">3. Caching, queues &amp; distributed systems</tspan></text>
+<rect x="0" y="1156" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="1185.9">Question</tspan></text>
+<rect x="820" y="1156" width="760" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="1185.9">Short answer</tspan></text>
+<rect x="1580" y="1156" width="320" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="1185.9">Study</tspan></text>
+<rect x="0" y="1206" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="1235.5">Cache invalidation strategies? Stampede?</tspan></text>
+<rect x="820" y="1206" width="760" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="1235.5">TTL, write-through / delete on write; locks or early refresh</tspan></text>
+<rect x="1580" y="1206" width="320" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="1235.5">05 · 12</tspan></text>
+<rect x="0" y="1256" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="1285.5">At-least-once vs exactly-once?</tspan></text>
+<rect x="820" y="1256" width="760" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="1285.5">duplicates happen → idempotent consumers</tspan></text>
+<rect x="1580" y="1256" width="320" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="1285.5">06 · 05</tspan></text>
+<rect x="0" y="1306" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="1335.5">How do you avoid losing events after a DB write?</tspan></text>
+<rect x="820" y="1306" width="760" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="1335.5">transactional outbox</tspan></text>
+<rect x="1580" y="1306" width="320" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="1335.5">05 · 08</tspan></text>
+<rect x="0" y="1356" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="1385.5">BullMQ job stalled: what happened?</tspan></text>
+<rect x="820" y="1356" width="760" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="1385.5">worker lock expired (blocked loop / crash)</tspan></text>
+<rect x="1580" y="1356" width="320" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="1385.5">06 · 03</tspan></text>
+<rect x="0" y="1406" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="1435.5">CAP in practice?</tspan></text>
+<rect x="820" y="1406" width="760" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="1435.5">during a partition choose consistency or availability</tspan></text>
+<rect x="1580" y="1406" width="320" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="1435.5">08 / 09</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1546.4">4. APIs, networking &amp; security</tspan></text>
+<rect x="0" y="1576" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="1605.9">Question</tspan></text>
+<rect x="820" y="1576" width="760" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="1605.9">Short answer</tspan></text>
+<rect x="1580" y="1576" width="320" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="1605.9">Study</tspan></text>
+<rect x="0" y="1626" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="1655.5">502 vs 504?</tspan></text>
+<rect x="820" y="1626" width="760" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="1655.5">bad / no response vs upstream timeout</tspan></text>
+<rect x="1580" y="1626" width="320" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="1655.5">02 · 07</tspan></text>
+<rect x="0" y="1676" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="1705.5">How do you make POST /payments retry-safe?</tspan></text>
+<rect x="820" y="1676" width="760" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="1705.5">Idempotency-Key + unique constraint + stored result</tspan></text>
+<rect x="1580" y="1676" width="320" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="1705.5">02 · 05</tspan></text>
+<rect x="0" y="1726" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="1755.5">JWT vs sessions?</tspan></text>
+<rect x="820" y="1726" width="760" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="1755.5">stateless vs revocable; short JWT + refresh token</tspan></text>
+<rect x="1580" y="1726" width="320" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="1755.5">04 · 01</tspan></text>
+<rect x="0" y="1776" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="1805.5">What is BOLA and how do you prevent it?</tspan></text>
+<rect x="820" y="1776" width="760" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="1805.5">scope every query by owner / tenant</tspan></text>
+<rect x="1580" y="1776" width="320" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="1805.5">04 · 04</tspan></text>
+<rect x="0" y="1826" width="820" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="410.0" y="1855.5">How do you store passwords?</tspan></text>
+<rect x="820" y="1826" width="760" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="1855.5">argon2id / bcrypt, salted, slow</tspan></text>
+<rect x="1580" y="1826" width="320" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="1855.5">04 · 03</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1966.4">5. How to answer</tspan></text>
+<rect x="0" y="1996" width="920" height="165.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2035.8">Shape</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2072.9">1. Direct answer in one sentence</tspan><tspan x="22" y="2094.2">2. How it works (one level deeper)</tspan><tspan x="22" y="2115.4">3. When it bites in production + what you&#x27;d do</tspan><tspan x="22" y="2136.7">4. Your own example if you have one</tspan></text>
+<rect x="980" y="1996" width="920" height="165.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2035.8">If you don&#x27;t know</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2072.9">&quot;I haven&#x27;t used X in production. My understanding is…</tspan><tspan x="1002" y="2094.2">I&#x27;d verify by…&quot; Honest + reasoning beats a confident</tspan><tspan x="1002" y="2115.4">wrong answer. Interviewers follow up until you hit your</tspan><tspan x="1002" y="2136.7">limit; they&#x27;re checking HOW you think at the edge.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2252.2">6. Trade-offs</tspan></text>
+<rect x="0" y="2281.75" width="920" height="255.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2319.6">⚖ Trade-off: Memorised answers</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2359.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2386.8">Fast and confident</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2423.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2450.3">Falls apart on follow-ups; sounds rehearsed</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2486.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2513.8">Understand the mechanism; use these lines only as anchors</tspan></text>
+<rect x="980" y="2281.75" width="920" height="255.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2319.6">⚖ Trade-off: Long answers</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2359.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2386.8">Shows depth</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2423.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2450.3">Interviewer loses the thread; fewer questions covered</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2486.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2513.8">Short answer first, then &quot;want me to go deeper on…?&quot;</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2627.7">7. Interview check</tspan></text>
+<rect x="0" y="2657.25" width="1900" height="199.5" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2697.1">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2736.1">Q: Pick 5 questions above and answer each out loud in 2 minutes.</tspan><tspan x="22" y="2759.8">A: Record yourself; check: direct first sentence, mechanism, production example.</tspan><tspan x="22" y="2783.6"></tspan><tspan x="22" y="2807.3">Q: Which answers can you back with your own experience?</tspan><tspan x="22" y="2831.1">A: Mark them: those are your strongest; prepare a story for each.</tspan></text>
+<ellipse cx="-348.78559999999993" cy="2088.54" rx="258.78559999999993" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-348.7855999999999" y="2071.4">Follow-up</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-348.78559999999993" y="2098.0">Interviewers keep asking &quot;why?&quot; until</tspan><tspan x="-348.78559999999993" y="2118.0">they find the edge of your knowledge.</tspan></text>
+<polyline points="-88.0,2088.54 12.0,2088.54" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

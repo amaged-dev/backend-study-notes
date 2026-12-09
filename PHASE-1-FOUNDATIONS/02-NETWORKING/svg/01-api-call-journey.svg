@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-572 -30 3109 2926" width="3109" height="2926">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-571.6831999999999" y="-30" width="3109.2544" height="2926.25" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">What Happens When You Call an API — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">One HTTPS request step by step, where the milliseconds go, and why reusing connections matters.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. The journey of GET https://api.payments.com/v1/charges</tspan></text>
+<rect x="0" y="230" width="290" height="110" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="145.0" y="269.3">1. DNS</tspan><tspan x="145.0" y="290.5">api.payments.com</tspan><tspan x="145.0" y="311.8">→ 203.0.113.10</tspan></text>
+<polyline points="293,285 317,285" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="320" y="230" width="290" height="110" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="465.0" y="269.3">2. TCP connect</tspan><tspan x="465.0" y="290.5">3-way handshake</tspan><tspan x="465.0" y="311.8">1 round trip</tspan></text>
+<polyline points="613,285 637,285" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="640" y="230" width="290" height="110" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="785.0" y="269.3">3. TLS handshake</tspan><tspan x="785.0" y="290.5">keys + certificate</tspan><tspan x="785.0" y="311.8">1 round trip (TLS 1.3)</tspan></text>
+<polyline points="933,285 957,285" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="960" y="230" width="290" height="110" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1105.0" y="269.3">4. HTTP request</tspan><tspan x="1105.0" y="290.5">GET /v1/charges</tspan><tspan x="1105.0" y="311.8">headers + body</tspan></text>
+<polyline points="1253,285 1277,285" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1280" y="230" width="290" height="110" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1425.0" y="269.3">5. Server work</tspan><tspan x="1425.0" y="290.5">your handler, DB,</tspan><tspan x="1425.0" y="311.8">other services</tspan></text>
+<polyline points="1573,285 1597,285" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1600" y="230" width="290" height="110" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1745.0" y="269.3">6. Response</tspan><tspan x="1745.0" y="290.5">status + headers</tspan><tspan x="1745.0" y="311.8">+ body bytes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="388.1">Steps 1–3 happen only for a NEW connection. Reuse an open connection (keep-alive) and the next request starts at step 4.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="468.1">2. Where the time goes</tspan></text>
+<rect x="0" y="497.75" width="920" height="280.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="537.6">Measure it yourself</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="573.7">curl -s -o /dev/null -w &#x27;</tspan><tspan x="22" y="593.7">dns      %{time_namelookup}</tspan><tspan x="22" y="613.7">connect  %{time_connect}</tspan><tspan x="22" y="633.7">tls      %{time_appconnect}</tspan><tspan x="22" y="653.7">ttfb     %{time_starttransfer}</tspan><tspan x="22" y="673.7">total    %{time_total}</tspan><tspan x="22" y="693.7">&#x27; https://api.payments.com/health</tspan><tspan x="22" y="713.7"></tspan><tspan x="22" y="733.7"># example (seconds, cumulative):</tspan><tspan x="22" y="753.7">dns 0.012  connect 0.062  tls 0.115  ttfb 0.290  total 0.301</tspan></text>
+<rect x="980" y="497.75" width="920" height="280.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="537.6">Reading the numbers</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="573.7">The values are CUMULATIVE (each includes the ones before).</tspan><tspan x="1002" y="593.7"></tspan><tspan x="1002" y="613.7">dns 12 ms   → name lookup</tspan><tspan x="1002" y="633.7">connect 50 ms → TCP handshake = one round trip (RTT)</tspan><tspan x="1002" y="653.7">tls 53 ms   → TLS handshake ≈ one more RTT + crypto</tspan><tspan x="1002" y="673.7">ttfb 175 ms → request sent, server worked, first byte back</tspan><tspan x="1002" y="693.7">download 11 ms → rest of the body</tspan><tspan x="1002" y="713.7"></tspan><tspan x="1002" y="733.7">Here 115 ms (≈ 40%) was spent BEFORE the request was even</tspan><tspan x="1002" y="753.7">sent. With a reused connection those 115 ms disappear.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="868.9">3. Latency is mostly distance; bandwidth is pipe size</tspan></text>
+<rect x="0" y="898.5" width="920" height="272.0" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="938.4">Latency (RTT)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="975.4">Time for a packet to go and come back. Limited by distance</tspan><tspan x="22" y="996.6">and the speed of light in fibre (~200 km per ms one way).</tspan><tspan x="22" y="1017.9"></tspan><tspan x="22" y="1039.2">Same data centre: &lt; 1 ms   ·   Cairo ↔ Frankfurt: ~50–70 ms</tspan><tspan x="22" y="1060.4">Riyadh ↔ US-East: ~150+ ms (typical, varies by route)</tspan><tspan x="22" y="1081.7"></tspan><tspan x="22" y="1102.9">You can&#x27;t make light faster: you reduce the NUMBER of</tspan><tspan x="22" y="1124.2">round trips (reuse connections, batch calls, avoid</tspan><tspan x="22" y="1145.4">chatty APIs) or move servers closer (regions, CDN).</tspan></text>
+<rect x="980" y="898.5" width="920" height="272.0" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="938.4">Bandwidth</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="975.4">How many bytes per second the pipe carries.</tspan><tspan x="1002" y="996.6"></tspan><tspan x="1002" y="1017.9">Matters for big payloads (exports, images, huge JSON).</tspan><tspan x="1002" y="1039.2">For a typical 2 KB API response, bandwidth is almost</tspan><tspan x="1002" y="1060.4">irrelevant: 3 round trips at 150 ms = 450 ms, while</tspan><tspan x="1002" y="1081.7">sending 2 KB on a 100 Mbit/s link takes ~0.2 ms.</tspan><tspan x="1002" y="1102.9"></tspan><tspan x="1002" y="1124.2">So for APIs: count round trips first, bytes second.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1260.9">4. The layers you actually deal with</tspan></text>
+<rect x="0" y="1290.5" width="340" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="1319.7">Layer</tspan></text>
+<rect x="340" y="1290.5" width="420" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="550.0" y="1319.7">Protocol</tspan></text>
+<rect x="760" y="1290.5" width="460" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="990.0" y="1319.7">Addresses / units</tspan></text>
+<rect x="1220" y="1290.5" width="680" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="1319.7">What breaks here (backend view)</tspan></text>
+<rect x="0" y="1338.5" width="340" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="1367.4">Application (L7)</tspan></text>
+<rect x="340" y="1338.5" width="420" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="550.0" y="1367.4">HTTP, gRPC, WebSocket, DNS</tspan></text>
+<rect x="760" y="1338.5" width="460" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="990.0" y="1367.4">URLs, headers, status codes</tspan></text>
+<rect x="1220" y="1338.5" width="680" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="1367.4">4xx/5xx, bad JSON, timeouts in your code</tspan></text>
+<rect x="0" y="1386.5" width="340" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="1415.4">Security</tspan></text>
+<rect x="340" y="1386.5" width="420" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="550.0" y="1415.4">TLS</tspan></text>
+<rect x="760" y="1386.5" width="460" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="990.0" y="1415.4">certificates, SNI</tspan></text>
+<rect x="1220" y="1386.5" width="680" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="1415.4">expired cert, wrong hostname, missing CA</tspan></text>
+<rect x="0" y="1434.5" width="340" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="1463.4">Transport (L4)</tspan></text>
+<rect x="340" y="1434.5" width="420" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="550.0" y="1463.4">TCP, UDP (QUIC on top of UDP)</tspan></text>
+<rect x="760" y="1434.5" width="460" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="990.0" y="1463.4">ports (443, 27017), connections</tspan></text>
+<rect x="1220" y="1434.5" width="680" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="1463.4">ECONNREFUSED, ECONNRESET, port exhaustion</tspan></text>
+<rect x="0" y="1482.5" width="340" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="1511.4">Network (L3)</tspan></text>
+<rect x="340" y="1482.5" width="420" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="550.0" y="1511.4">IP</tspan></text>
+<rect x="760" y="1482.5" width="460" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="990.0" y="1511.4">IP addresses, routes</tspan></text>
+<rect x="1220" y="1482.5" width="680" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="1511.4">EHOSTUNREACH, wrong security group / firewall</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1563.5">Debugging rule: walk up the layers. Can you resolve the name? Open the port? Complete TLS? Only then debug HTTP.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1643.7">5. Errors you will see in Node, and the layer they come from</tspan></text>
+<rect x="0" y="1673.25" width="330" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="165.0" y="1702.1">Error</tspan></text>
+<rect x="330" y="1673.25" width="820" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="740.0" y="1702.1">Meaning</tspan></text>
+<rect x="1150" y="1673.25" width="750" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1525.0" y="1702.1">Usual cause</tspan></text>
+<rect x="0" y="1721.25" width="330" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="165.0" y="1749.8">ENOTFOUND</tspan></text>
+<rect x="330" y="1721.25" width="820" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="740.0" y="1749.8">DNS could not resolve the name</tspan></text>
+<rect x="1150" y="1721.25" width="750" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1525.0" y="1749.8">typo in host, missing internal DNS record, no network</tspan></text>
+<rect x="0" y="1769.25" width="330" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="165.0" y="1797.8">ECONNREFUSED</tspan></text>
+<rect x="330" y="1769.25" width="820" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="740.0" y="1797.8">host reached, nothing listening on that port</tspan></text>
+<rect x="1150" y="1769.25" width="750" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1525.0" y="1797.8">service down, wrong port, container not ready</tspan></text>
+<rect x="0" y="1817.25" width="330" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="165.0" y="1845.8">ETIMEDOUT</tspan></text>
+<rect x="330" y="1817.25" width="820" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="740.0" y="1845.8">no answer at all within the time limit</tspan></text>
+<rect x="1150" y="1817.25" width="750" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1525.0" y="1845.8">firewall dropping packets, wrong IP, overloaded host</tspan></text>
+<rect x="0" y="1865.25" width="330" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="165.0" y="1893.8">ECONNRESET</tspan></text>
+<rect x="330" y="1865.25" width="820" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="740.0" y="1893.8">the other side (or a proxy) closed the connection abruptly</tspan></text>
+<rect x="1150" y="1865.25" width="750" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1525.0" y="1893.8">idle connection killed by LB, server crashed mid-request</tspan></text>
+<rect x="0" y="1913.25" width="330" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="165.0" y="1941.8">CERT_HAS_EXPIRED etc.</tspan></text>
+<rect x="330" y="1913.25" width="820" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="740.0" y="1941.8">TLS verification failed (also UNABLE_TO_VERIFY_LEAF_SIGNATURE)</tspan></text>
+<rect x="1150" y="1913.25" width="750" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1525.0" y="1941.8">expired cert, missing intermediate, private CA</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2051.7">6. Trade-offs</tspan></text>
+<rect x="0" y="2081.25" width="920" height="323.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2119.1">⚖ Trade-off: Long-lived (keep-alive) connections</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2159.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2186.3">Skip DNS + TCP + TLS on every request; less CPU for</tspan><tspan x="40" y="2208.8">handshakes; lower latency</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2245.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2272.3">Idle connections can be silently closed by a proxy / LB →</tspan><tspan x="40" y="2294.8">ECONNRESET on the next request; uneven load across servers</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2331.2">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2358.3">Keep-alive on, with an idle timeout SHORTER than the LB&#x27;s,</tspan><tspan x="40" y="2380.8">and retry idempotent requests once on ECONNRESET (lesson 10)</tspan></text>
+<rect x="980" y="2081.25" width="920" height="323.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2119.1">⚖ Trade-off: Many small calls vs one batched call</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2159.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2186.3">Small calls are simple and cache well</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2222.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2249.8">Each call pays at least one RTT; 20 sequential calls at 50 ms</tspan><tspan x="1020" y="2272.3">= 1 s of pure waiting</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2308.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2335.8">Run independent calls in parallel; batch endpoints for lists</tspan><tspan x="1020" y="2358.3">(GET /users?ids=…); avoid chatty service-to-service APIs</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2494.7">7. Test yourself</tspan></text>
+<rect x="0" y="2524.25" width="1900" height="342.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2564.1">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2603.1">Q: What happens before the first byte of an HTTPS request is sent?</tspan><tspan x="22" y="2626.8">A: DNS lookup, TCP handshake, TLS handshake (for a new connection).</tspan><tspan x="22" y="2650.6"></tspan><tspan x="22" y="2674.3">Q: Why does keep-alive make APIs faster?</tspan><tspan x="22" y="2698.1">A: It skips DNS, TCP and TLS round trips for every request after the first.</tspan><tspan x="22" y="2721.8"></tspan><tspan x="22" y="2745.6">Q: API is slow only for users far away. Bandwidth or latency?</tspan><tspan x="22" y="2769.3">A: Latency: each round trip costs more; reduce round trips or serve from closer.</tspan><tspan x="22" y="2793.1"></tspan><tspan x="22" y="2816.8">Q: ECONNREFUSED vs ETIMEDOUT?</tspan><tspan x="22" y="2840.6">A: Refused: host answered, nothing on the port. Timed out: no answer at all (often a firewall).</tspan></text>
+<ellipse cx="-315.84159999999997" cy="381.78" rx="225.84159999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-315.8416" y="364.6">Keep-alive</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-315.84159999999997" y="391.2">Keeping a TCP connection open to</tspan><tspan x="-315.84159999999997" y="411.2">send more requests on it.</tspan></text>
+<polyline points="-88.0,381.78 -10.0,381.78" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2235.608" cy="579.785" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2235.6079999999997" y="562.6">RTT</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2235.608" y="589.2">Round-trip time: a packet there and</tspan><tspan x="2235.608" y="609.2">its answer back.</tspan></text>
+<polyline points="1988,579.785 1496.56,628.42" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2248.7856" cy="717.055" rx="258.78559999999993" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2248.7856" y="699.9">TTFB</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2248.7855999999997" y="726.5">Time to first byte: when the response</tspan><tspan x="2248.7855999999997" y="746.5">starts arriving.</tspan></text>
+<polyline points="1988,717.055 1552.24,668.42" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

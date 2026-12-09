@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-611 -30 3149 4072" width="3149" height="4072">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-611.2159999999999" y="-30" width="3148.7871999999998" height="4072.25" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Load Balancing — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Spreading traffic over many servers, routing around dead ones, and the choices that decide how even and how safe that is.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Why you need one</tspan></text>
+<rect x="0" y="230" width="920" height="250" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="266.9">Without: clients talk to ONE server</tspan></text>
+<rect x="40" y="300" width="200" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="140.0" y="341.2">Users</tspan></text>
+<rect x="460" y="300" width="220" height="70" rx="12" fill="#ffffff" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="570.0" y="341.2">app-1</tspan></text>
+<polyline points="244,335 456,335" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="412.1">Its CPU/RAM is the limit for everyone, and if it dies</tspan><tspan x="22" y="434.6">or restarts for a deploy, the whole site is down.</tspan></text>
+<rect x="980" y="230" width="920" height="250" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="266.9">With: a load balancer in front of N servers</tspan></text>
+<rect x="1010" y="315" width="160" height="60" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1090.0" y="350.9">Users</tspan></text>
+<rect x="1250" y="310" width="200" height="70" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1350.0" y="339.6">Load</tspan><tspan x="1350.0" y="362.1">balancer</tspan></text>
+<rect x="1560" y="285" width="160" height="40" rx="12" fill="#ffffff" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1640.0" y="310.2">app-1</tspan></text>
+<polyline points="1454,345 1556,305" fill="none" stroke="#2f9e44" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1560" y="335" width="160" height="40" rx="12" fill="#ffffff" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1640.0" y="360.2">app-2</tspan></text>
+<polyline points="1454,345 1556,355" fill="none" stroke="#2f9e44" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1560" y="385" width="160" height="40" rx="12" fill="#ffffff" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1640.0" y="410.2">app-3</tspan></text>
+<polyline points="1454,345 1556,405" fill="none" stroke="#2f9e44" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<polyline points="1174,345 1246,345" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="457.1">More capacity = add a server. A dead server is skipped.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="518.0">Three jobs: 1) spread load  2) detect and skip unhealthy servers  3) let you take servers out for deploys without users noticing.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="598.1">2. Where load balancers sit</tspan></text>
+<rect x="0" y="627.75" width="245" height="90" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="122.5" y="678.3">Users</tspan></text>
+<polyline points="248,672.75 272,672.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="275" y="627.75" width="245" height="90" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="397.5" y="667.6">DNS</tspan><tspan x="397.5" y="688.9">(geo / multi-region)</tspan></text>
+<polyline points="523,672.75 547,672.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="550" y="627.75" width="245" height="90" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="672.5" y="667.6">Public LB</tspan><tspan x="672.5" y="688.9">(L7, HTTPS)</tspan></text>
+<polyline points="798,672.75 822,672.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="825" y="627.75" width="245" height="90" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="947.5" y="678.3">API servers</tspan></text>
+<polyline points="1073,672.75 1097,672.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1100" y="627.75" width="245" height="90" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1222.5" y="667.6">Internal LB /</tspan><tspan x="1222.5" y="688.9">service mesh</tspan></text>
+<polyline points="1348,672.75 1372,672.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1375" y="627.75" width="245" height="90" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1497.5" y="678.3">Other services</tspan></text>
+<polyline points="1623,672.75 1647,672.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1650" y="627.75" width="245" height="90" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1772.5" y="667.6">DB proxy</tspan><tspan x="1772.5" y="688.9">(PgBouncer…)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="755.8">Load balancing happens at several layers. This lesson focuses on the one in front of your app servers; DNS-level routing is in 03.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="835.9">3. Layer 4 vs Layer 7</tspan></text>
+<rect x="0" y="865.5" width="920" height="283.25" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="905.4">Layer 4 — sees connections (IP + port)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="943.4">Forwards TCP/UDP connections without reading the content.</tspan><tspan x="22" y="965.9"></tspan><tspan x="22" y="988.4">✓ Very fast and cheap: no HTTP parsing</tspan><tspan x="22" y="1010.9">✓ Works for any protocol (DB, gRPC, raw TCP)</tspan><tspan x="22" y="1033.3">✗ Can&#x27;t route by URL, header or cookie: it never sees them</tspan><tspan x="22" y="1055.8">✗ Balances CONNECTIONS, not requests: one long-lived</tspan><tspan x="22" y="1078.3">   connection carrying many requests stays on one server</tspan><tspan x="22" y="1100.8"></tspan><tspan x="22" y="1123.3">e.g. AWS NLB, HAProxy (TCP mode)</tspan></text>
+<rect x="980" y="865.5" width="920" height="283.25" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="905.4">Layer 7 — sees HTTP requests</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="943.4">Terminates the connection and reads each HTTP request.</tspan><tspan x="1002" y="965.9"></tspan><tspan x="1002" y="988.4">✓ Route by path / host / header: /api → API, /img → images</tspan><tspan x="1002" y="1010.9">✓ Balances per REQUEST, can retry a failed request elsewhere</tspan><tspan x="1002" y="1033.3">✓ TLS termination, compression, auth checks, rate limits</tspan><tspan x="1002" y="1055.8">✗ More CPU per request: it must decrypt and parse HTTP</tspan><tspan x="1002" y="1078.3">✗ Only for protocols it understands (HTTP/1.1, HTTP/2, gRPC)</tspan><tspan x="1002" y="1100.8"></tspan><tspan x="1002" y="1123.3">e.g. AWS ALB, Nginx, Envoy, HAProxy (HTTP mode)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1239.2">4. Algorithms: which server gets the next request?</tspan></text>
+<rect x="0" y="1268.75" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1297.0">Algorithm</tspan></text>
+<rect x="300" y="1268.75" width="560" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="579.9999999999999" y="1297.0">How</tspan></text>
+<rect x="860" y="1268.75" width="480" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1100.0" y="1297.0">Good when</tspan></text>
+<rect x="1340" y="1268.75" width="560" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1620.0" y="1297.0">Problem</tspan></text>
+<rect x="0" y="1314.75" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1342.6">Round robin</tspan></text>
+<rect x="300" y="1314.75" width="560" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="1342.6">1, 2, 3, 1, 2, 3 …</tspan></text>
+<rect x="860" y="1314.75" width="480" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1100.0" y="1342.6">requests are similar and servers equal</tspan></text>
+<rect x="1340" y="1314.75" width="560" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1620.0" y="1342.6">a slow request still gets the same share</tspan></text>
+<rect x="0" y="1360.75" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1388.6">Weighted round robin</tspan></text>
+<rect x="300" y="1360.75" width="560" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="1388.6">big server gets 2× the turns</tspan></text>
+<rect x="860" y="1360.75" width="480" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1100.0" y="1388.6">servers have different sizes</tspan></text>
+<rect x="1340" y="1360.75" width="560" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1620.0" y="1388.6">weights are static, set by hand</tspan></text>
+<rect x="0" y="1406.75" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1434.6">Least connections</tspan></text>
+<rect x="300" y="1406.75" width="560" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="1434.6">pick the server with fewest open requests</tspan></text>
+<rect x="860" y="1406.75" width="480" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1100.0" y="1434.6">request durations vary a lot</tspan></text>
+<rect x="1340" y="1406.75" width="560" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1620.0" y="1434.6">needs per-server state in the LB</tspan></text>
+<rect x="0" y="1452.75" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1480.6">Least response time</tspan></text>
+<rect x="300" y="1452.75" width="560" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="1480.6">pick the fastest-answering server</tspan></text>
+<rect x="860" y="1452.75" width="480" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1100.0" y="1480.6">latency matters most</tspan></text>
+<rect x="1340" y="1452.75" width="560" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1620.0" y="1480.6">a server that fails fast looks &quot;fast&quot;</tspan></text>
+<rect x="0" y="1498.75" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1526.6">IP hash</tspan></text>
+<rect x="300" y="1498.75" width="560" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="1526.6">hash(client IP) % N</tspan></text>
+<rect x="860" y="1498.75" width="480" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1100.0" y="1526.6">same client → same server</tspan></text>
+<rect x="1340" y="1498.75" width="560" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1620.0" y="1526.6">adding a server reshuffles almost everyone</tspan></text>
+<rect x="0" y="1544.75" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1572.6">Consistent hashing</tspan></text>
+<rect x="300" y="1544.75" width="560" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="1572.6">servers + keys on a ring (below)</tspan></text>
+<rect x="860" y="1544.75" width="480" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1100.0" y="1572.6">caches, sharded state</tspan></text>
+<rect x="1340" y="1544.75" width="560" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1620.0" y="1572.6">more complex; needs virtual nodes</tspan></text>
+<rect x="0" y="1615.75" width="1900" height="380" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1652.6">Why consistent hashing: what happens when you add a 4th server?</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="1700.7">hash % N</tspan></text>
+<rect x="30" y="1720.75" width="85" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="72.5" y="1745.6">k0→0</tspan></text>
+<rect x="30" y="1780.75" width="85" height="40" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="72.5" y="1805.6">k0→0</tspan></text>
+<rect x="130" y="1720.75" width="85" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="172.5" y="1745.6">k1→1</tspan></text>
+<rect x="130" y="1780.75" width="85" height="40" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="172.5" y="1805.6">k1→1</tspan></text>
+<rect x="230" y="1720.75" width="85" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="272.5" y="1745.6">k2→2</tspan></text>
+<rect x="230" y="1780.75" width="85" height="40" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="272.5" y="1805.6">k2→2</tspan></text>
+<rect x="330" y="1720.75" width="85" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="372.5" y="1745.6">k3→0</tspan></text>
+<rect x="330" y="1780.75" width="85" height="40" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="372.5" y="1805.6">k3→3</tspan></text>
+<rect x="430" y="1720.75" width="85" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="472.5" y="1745.6">k4→1</tspan></text>
+<rect x="430" y="1780.75" width="85" height="40" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="472.5" y="1805.6">k4→0</tspan></text>
+<rect x="530" y="1720.75" width="85" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="572.5" y="1745.6">k5→2</tspan></text>
+<rect x="530" y="1780.75" width="85" height="40" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="572.5" y="1805.6">k5→1</tspan></text>
+<rect x="630" y="1720.75" width="85" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="672.5" y="1745.6">k6→0</tspan></text>
+<rect x="630" y="1780.75" width="85" height="40" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="672.5" y="1805.6">k6→2</tspan></text>
+<rect x="730" y="1720.75" width="85" height="40" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="772.5" y="1745.6">k7→1</tspan></text>
+<rect x="730" y="1780.75" width="85" height="40" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="772.5" y="1805.6">k7→3</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1857.8">N goes 3 → 4: most keys get a different server (red).</tspan><tspan x="22" y="1880.3">For a cache that means most entries miss at once</tspan><tspan x="22" y="1902.8">→ the database gets hit by everything.</tspan></text>
+<ellipse cx="1350.0" cy="1815.75" rx="120.0" ry="120.0" fill="none" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<rect x="1300.0" y="1675.75" width="100" height="40" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1350.0" y="1701.0">A</tspan></text>
+<rect x="1403.9230484541326" y="1855.75" width="100" height="40" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1453.9230484541326" y="1881.0">B</tspan></text>
+<rect x="1196.0769515458674" y="1855.75" width="100" height="40" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1246.0769515458674" y="1881.0">C</tspan></text>
+<rect x="1300.0" y="1915.75" width="100" height="40" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1350.0" y="1941.0">D (new)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1520" y="1705.7">Consistent hashing (ring)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1520" y="1741.9">Each key goes to the next</tspan><tspan x="1520" y="1763.2">server clockwise on the ring.</tspan><tspan x="1520" y="1784.4">Adding D only takes the keys</tspan><tspan x="1520" y="1805.7">between C and D: ~1/N of all</tspan><tspan x="1520" y="1826.9">keys move, the rest stay.</tspan><tspan x="1520" y="1848.2">Virtual nodes = each server</tspan><tspan x="1520" y="1869.4">placed many times on the ring</tspan><tspan x="1520" y="1890.7">so the load stays even.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2076.2">5. Health checks</tspan></text>
+<rect x="0" y="2105.75" width="920" height="260.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2145.6">Active vs passive</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2183.6">Active: LB calls GET /health every few seconds.</tspan><tspan x="22" y="2206.1">   e.g. 3 failures in a row → out; 2 successes → back in.</tspan><tspan x="22" y="2228.6">Passive: LB watches real traffic; a server returning</tspan><tspan x="22" y="2251.1">   5xx or timing out repeatedly is taken out.</tspan><tspan x="22" y="2273.6"></tspan><tspan x="22" y="2296.1">Why thresholds and not 1 failure: one slow GC pause or</tspan><tspan x="22" y="2318.6">network blip would otherwise flap servers in and out.</tspan></text>
+<rect x="980" y="2105.75" width="920" height="260.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2145.6">Danger: the deep health check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2183.6">/health checks the DB too. The DB gets slow for 30 s →</tspan><tspan x="1002" y="2206.1">EVERY server&#x27;s /health fails at the same moment →</tspan><tspan x="1002" y="2228.6">LB removes ALL servers → full outage, even though the</tspan><tspan x="1002" y="2251.1">servers were fine and could have served cached data.</tspan><tspan x="1002" y="2273.6"></tspan><tspan x="1002" y="2296.1">Better: /health (liveness) = &quot;my process works&quot;.</tspan><tspan x="1002" y="2318.6">Report dependency trouble in metrics and alerts, not by</tspan><tspan x="1002" y="2341.1">taking yourself out of the load balancer.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2456.9">6. Sticky sessions, TLS termination, draining</tspan></text>
+<rect x="0" y="2486.5" width="620" height="229.5" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2526.3">Sticky sessions</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2563.4">LB sends a user to the same server</tspan><tspan x="22" y="2584.7">every time (cookie or IP hash).</tspan><tspan x="22" y="2605.9">Why they exist: the session lives in that</tspan><tspan x="22" y="2627.2">server&#x27;s memory.</tspan><tspan x="22" y="2648.4">✗ uneven load (a few heavy users pile up)</tspan><tspan x="22" y="2669.7">✗ server dies → its users are logged out</tspan><tspan x="22" y="2690.9">→ Better: keep sessions in Redis (→ 05)</tspan></text>
+<rect x="640" y="2486.5" width="620" height="229.5" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="2526.3">TLS termination at the LB</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="2563.4">LB decrypts HTTPS; servers get plain HTTP.</tspan><tspan x="662" y="2584.7">✓ certificates managed in one place</tspan><tspan x="662" y="2605.9">✓ servers skip encryption CPU work</tspan><tspan x="662" y="2627.2">✗ traffic LB → server is unencrypted</tspan><tspan x="662" y="2648.4">   inside your network</tspan><tspan x="662" y="2669.7">→ Re-encrypt (LB → server TLS) when</tspan><tspan x="662" y="2690.9">   compliance or zero-trust requires it</tspan></text>
+<rect x="1280" y="2486.5" width="620" height="229.5" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="2526.3">Connection draining</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="2563.4">Before a server is removed (deploy,</tspan><tspan x="1302" y="2584.7">scale-in), the LB stops sending NEW</tspan><tspan x="1302" y="2605.9">requests but lets in-flight ones finish</tspan><tspan x="1302" y="2627.2">(e.g. up to 30 s).</tspan><tspan x="1302" y="2648.4">Why: otherwise users whose request was</tspan><tspan x="1302" y="2669.7">mid-way get an error on every deploy.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2806.4">7. Isn&#x27;t the load balancer a single point of failure?</tspan></text>
+<rect x="0" y="2896.0" width="200" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="100.0" y="2937.2">Users</tspan></text>
+<rect x="330" y="2836.0" width="260" height="80" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="460.0" y="2870.9">LB-1 (active)</tspan><tspan x="460.0" y="2892.2">holds the virtual IP</tspan></text>
+<rect x="330" y="2956.0" width="260" height="80" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="460.0" y="3001.5">LB-2 (standby)</tspan></text>
+<polyline points="204,2921.0 326,2876.0" fill="none" stroke="#2f9e44" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<polyline points="460,2920.0 460,2952.0" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" marker-start="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="476" y="2938.2">heartbeat</tspan></text>
+<rect x="680" y="2836.0" width="1220" height="200" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="702" y="2871.1">Yes, if there is only one. Ways around it:</tspan><tspan x="702" y="2893.6">• Active–passive pair: the standby takes over a virtual IP (an IP that can move between machines) when heartbeats stop</tspan><tspan x="702" y="2916.1">   (keepalived, using the VRRP protocol).</tspan><tspan x="702" y="2938.6">• Managed cloud LB (ALB, NLB, Google LB): already runs on many machines across availability zones</tspan><tspan x="702" y="2961.1">   (separate data centers inside one region, with their own power and network).</tspan><tspan x="702" y="2983.6">• Several LBs behind DNS, so losing one LB removes only part of the capacity.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="3126.4">8. Trade-offs</tspan></text>
+<rect x="0" y="3156.0" width="920" height="323.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="3193.8">⚖ Trade-off: L4 vs L7</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="3234.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="3261.1">L4: fastest, any protocol, little CPU</tspan><tspan x="40" y="3283.6">L7: smart routing, per-request balancing, retries, TLS, auth</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="3320.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="3347.1">L4: no URL routing; long connections stay unbalanced</tspan><tspan x="40" y="3369.6">L7: more CPU and latency per request (decrypt + parse)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="3406.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="3433.1">L7 in front of web/API traffic (you want path routing + TLS)</tspan><tspan x="40" y="3455.6">L4 for non-HTTP (databases, raw TCP) or extreme throughput</tspan></text>
+<rect x="980" y="3156.0" width="920" height="323.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="3193.8">⚖ Trade-off: Sticky sessions vs stateless servers</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="3234.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="3261.1">Sticky: works with in-memory sessions, no extra store</tspan><tspan x="1020" y="3283.6">Stateless: any server can take any request</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="3320.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="3347.1">Sticky: uneven load; a dead server logs its users out</tspan><tspan x="1020" y="3369.6">Stateless: needs a shared session store or tokens</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="3406.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="3433.1">Keep servers stateless (sessions in Redis or tokens);</tspan><tspan x="1020" y="3455.6">use stickiness only where state can&#x27;t move (WebSockets)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="3569.4">9. Test yourself</tspan></text>
+<rect x="0" y="3599.0" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3638.8">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3677.8">Q: L4 vs L7 load balancer?</tspan><tspan x="22" y="3701.6">A: L4 forwards connections by IP/port without reading them; L7 reads HTTP so it can route by path, retry and terminate TLS.</tspan><tspan x="22" y="3725.3"></tspan><tspan x="22" y="3749.1">Q: Why is round robin bad when requests vary a lot in duration?</tspan><tspan x="22" y="3772.8">A: It gives every server the same count, so a server stuck with slow requests keeps getting more. Least-connections adapts.</tspan><tspan x="22" y="3796.6"></tspan><tspan x="22" y="3820.3">Q: Why consistent hashing instead of hash % N?</tspan><tspan x="22" y="3844.1">A: Changing N with modulo remaps most keys; on a ring only ~1/N of keys move.</tspan><tspan x="22" y="3867.8"></tspan><tspan x="22" y="3891.6">Q: Why shouldn&#x27;t /health check the database?</tspan><tspan x="22" y="3915.3">A: A slow DB would fail every server&#x27;s check at once and the LB would remove them all.</tspan><tspan x="22" y="3939.1"></tspan><tspan x="22" y="3962.8">Q: How do you avoid the LB being a single point of failure?</tspan><tspan x="22" y="3986.6">A: Active-passive pair with a floating IP, a managed multi-AZ LB, or several LBs behind DNS.</tspan></text>
+<ellipse cx="-329.01919999999996" cy="937.41" rx="239.01919999999998" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-329.01919999999996" y="920.3">Layer 4 / Layer 7</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-329.01919999999996" y="946.9">OSI model layers: 4 = transport</tspan><tspan x="-329.01919999999996" y="966.9">(TCP/UDP), 7 = application (HTTP).</tspan></text>
+<polyline points="-87.99999999999994,937.41 12.0,937.41" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-335.60799999999995" cy="2290.16" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="2273.0">GC pause</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="2299.6">Garbage collection briefly freezing</tspan><tspan x="-335.60799999999995" y="2319.6">the process (Node, Java).</tspan></text>
+<polyline points="-88.0,2290.16 12.0,2290.16" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2222.4304" cy="1027.41" rx="232.43039999999996" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2222.4304" y="1010.3">TLS termination</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2222.4303999999997" y="1036.9">Decrypting HTTPS at the LB so the</tspan><tspan x="2222.4303999999997" y="1056.9">servers behind it get plain HTTP.</tspan></text>
+<polyline points="1988,1027.41 1598.6399999999999,1027.41" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2235.608" cy="1842.54" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2235.608" y="1825.4">Virtual nodes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2235.608" y="1852.0">Each real server appears many times</tspan><tspan x="2235.608" y="1872.0">on the ring → even spread.</tspan></text>
+<polyline points="1988,1842.54 1798.22,1842.54" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2248.7856" cy="2290.16" rx="258.78559999999993" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2248.7856" y="2273.0">Liveness</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2248.7855999999997" y="2299.6">&quot;Is the process alive?&quot; vs readiness:</tspan><tspan x="2248.7855999999997" y="2319.6">&quot;can it take traffic right now?&quot;</tspan></text>
+<polyline points="1988,2290.16 1515.12,2290.16" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2540 1840" width="2540" height="1840">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2540" height="1840" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">System Design Study Map</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Study in number order (01 → 16). Each topic: NN-topic (detailed: glossary + trade-offs + interview check) and NN-topic-simple.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="306.6">Foundations</tspan></text>
+<rect x="260" y="230" width="500" height="140" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="280" y="265.9">01 · Approach a Design Problem</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="280" y="304.1">requirements, 6-step method, trade-offs</tspan></text>
+<rect x="820" y="230" width="500" height="140" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="840" y="265.9">02 · Estimation</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="840" y="304.1">QPS, storage, bandwidth, latency numbers</tspan></text>
+<polyline points="764,300 816,300" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1380" y="230" width="500" height="140" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1400" y="265.9">03 · Networking</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1400" y="304.1">DNS, TCP/UDP, HTTP/2-3, REST/gRPC, WebSockets</tspan></text>
+<polyline points="1324,300 1376,300" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="0" y="516.6">Building blocks</tspan></text>
+<rect x="260" y="440" width="500" height="140" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="280" y="475.9">04 · Load Balancing</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="280" y="514.1">L4 vs L7, algorithms, health checks</tspan></text>
+<polyline points="1630,374 510,436" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="820" y="440" width="500" height="140" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="840" y="475.9">05 · Scaling the App Tier</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="840" y="514.1">stateless servers, sessions, autoscaling</tspan></text>
+<polyline points="764,510 816,510" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1380" y="440" width="500" height="140" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1400" y="475.9">06 · CDN &amp; HTTP Caching</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1400" y="514.1">edge caching, Cache-Control, invalidation</tspan></text>
+<polyline points="1324,510 1376,510" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="260" y="650" width="500" height="140" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="280" y="685.9">07 · Queues &amp; Async Processing</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="280" y="724.1">Kafka / RabbitMQ / SQS, pub/sub, retries</tspan></text>
+<polyline points="1630,584 510,646" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="820" y="650" width="500" height="140" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="840" y="685.9">08 · API Design &amp; Rate Limiting</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="840" y="724.1">REST design, pagination, versioning, limits</tspan></text>
+<polyline points="764,720 816,720" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#f08c00" text-anchor="start" opacity="1.0"><tspan x="0" y="936.6">Reliability</tspan></text>
+<rect x="260" y="860" width="500" height="140" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="280" y="895.9">09 · Availability &amp; Fault Tolerance</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="280" y="934.1">SLOs, redundancy, timeouts, circuit breakers</tspan></text>
+<polyline points="1070,794 510,856" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="820" y="860" width="500" height="140" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="840" y="895.9">10 · Observability</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="840" y="934.1">logs, metrics, traces, alerting</tspan></text>
+<polyline points="764,930 816,930" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1380" y="860" width="500" height="140" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1400" y="895.9">11 · Monolith vs Microservices</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1400" y="934.1">boundaries, API gateway, service discovery</tspan></text>
+<polyline points="1324,930 1376,930" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="260" y="1070" width="500" height="140" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="280" y="1105.9">12 · Consensus &amp; Coordination</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="280" y="1144.2">leader election, distributed locks, Raft</tspan></text>
+<polyline points="1630,1004 510,1066" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="0" y="1356.6">Case studies</tspan></text>
+<rect x="260" y="1280" width="500" height="140" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="280" y="1315.9">13 · Design a URL Shortener</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="280" y="1354.2">end-to-end, using 01–12</tspan></text>
+<polyline points="510,1214 510,1276" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="820" y="1280" width="500" height="140" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="840" y="1315.9">14 · Design a Chat App</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="840" y="1354.2">WebSockets, delivery, presence</tspan></text>
+<polyline points="764,1350 816,1350" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1380" y="1280" width="500" height="140" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1400" y="1315.9">15 · Design a News Feed</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1400" y="1354.2">fan-out on write vs read</tspan></text>
+<polyline points="1324,1350 1376,1350" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="260" y="1490" width="500" height="140" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="280" y="1525.9">16 · Design a Notification System</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="280" y="1564.2">queues, retries, multi-channel</tspan></text>
+<polyline points="1630,1424 510,1486" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1960" y="230" width="520" height="230" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1982" y="268.9">Covered in 05-DATABASE</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1982" y="312.1">(PHASE-2-DATA-LAYER/05-DATABASE)</tspan><tspan x="1982" y="334.6">Don&#x27;t repeat, read them there:</tspan><tspan x="1982" y="357.1">• 09 Replication &amp; HA</tspan><tspan x="1982" y="379.6">• 10 Partitioning · 11 Sharding</tspan><tspan x="1982" y="402.1">• 12 Caching (Redis, invalidation)</tspan><tspan x="1982" y="424.6">• 14 Choosing the right database</tspan></text>
+<rect x="1960" y="500" width="520" height="230" rx="12" fill="#ffc9c9" stroke="#c2255c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1982" y="538.9">Deep dive: FAILURE-SCENARIOS/</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1982" y="582.1">&#x27;What if…?&#x27; interview drills, 10 lessons:</tspan><tspan x="1982" y="604.6">LLM / DB / CRM down, duplicates,</tspan><tspan x="1982" y="627.1">stale data, wrong AI answers, leaks,</tspan><tspan x="1982" y="649.6">traffic spikes, consent withdrawal.</tspan><tspan x="1982" y="672.1">Take it after 09 and 10. Own 00 map.</tspan></text>
+<rect x="0" y="1710" width="2480" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1240.0" y="1751.8">Follow the arrows. Case studies (13–16) reuse everything before them — try designing each one yourself first, then compare.</tspan></text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 1960 506" width="1960" height="506">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="1960" height="505.75" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="44" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="41.8">Consistency Models — the simple version</tspan></text>
+<rect x="0" y="100" width="600" height="120" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="300.0" y="141.5">Strong (linearizable)</tspan><tspan x="300.0" y="166.5">acts like one copy: you always</tspan><tspan x="300.0" y="191.5">see the latest write</tspan></text>
+<rect x="650" y="100" width="600" height="120" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="141.5">Causal</tspan><tspan x="950.0" y="166.5">a reply never shows up</tspan><tspan x="950.0" y="191.5">before its question</tspan></text>
+<rect x="1300" y="100" width="600" height="120" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="141.5">Eventual</tspan><tspan x="1600.0" y="166.5">copies agree… eventually;</tspan><tspan x="1600.0" y="191.5">may be a bit old</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="252.1">← safer, slower</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1600" y="252.1">faster, always available →</tspan></text>
+<rect x="0" y="290" width="920" height="155.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="329.9">Bugs users actually notice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="369.8">I saved my profile, refreshed, and saw the OLD one.</tspan><tspan x="22" y="394.8">A comment appeared, then vanished, then came back.</tspan><tspan x="22" y="419.8">→ Read your own writes from the primary.</tspan></text>
+<rect x="980" y="290" width="920" height="155.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="329.9">Pick per data</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="369.8">Balance, stock, bookings → strong</tspan><tspan x="1002" y="394.8">Profile → read-your-writes</tspan><tspan x="1002" y="419.8">Likes, feeds, search → eventual</tspan></text>
+</svg>

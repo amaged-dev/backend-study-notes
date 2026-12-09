@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 1960 704" width="1960" height="704">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="1960" height="704.0" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="44" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="41.8">Storage Internals — the simple version</tspan></text>
+<rect x="0" y="100" width="600" height="185.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="139.8">1. Log first</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="180.7">Every change is first appended</tspan><tspan x="22" y="206.9">to a log (WAL / journal).</tspan><tspan x="22" y="233.2">After a crash the DB replays it</tspan><tspan x="22" y="259.4">→ nothing saved is lost.</tspan></text>
+<rect x="650" y="100" width="600" height="185.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="139.8">2. RAM is everything</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="180.7">Data is read in pages. Pages</tspan><tspan x="672" y="206.9">you use often stay in RAM.</tspan><tspan x="672" y="233.2">If hot data doesn&#x27;t fit in RAM</tspan><tspan x="672" y="259.4">→ disk reads → slow.</tspan></text>
+<rect x="1300" y="100" width="600" height="185.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="139.8">3. Versions, not locks</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="180.7">An update makes a NEW version.</tspan><tspan x="1322" y="206.9">Readers keep the old one</tspan><tspan x="1322" y="233.2">→ reads and writes don&#x27;t</tspan><tspan x="1322" y="259.4">block each other (MVCC).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="374.2">Two kinds of engines</tspan></text>
+<rect x="0" y="400.75" width="920" height="133.25" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="440.6">B-tree</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="481.4">Fast reads, update in place.</tspan><tspan x="22" y="507.7">PostgreSQL, MySQL, MongoDB.</tspan></text>
+<rect x="980" y="400.75" width="920" height="133.25" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="440.6">LSM tree</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="481.4">Fast writes, append then merge.</tspan><tspan x="1002" y="507.7">Cassandra, RocksDB.</tspan></text>
+<rect x="0" y="574.0" width="1900" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="616.1">Row store = your app (OLTP)        Column store = analytics on billions of rows (OLAP)</tspan></text>
+</svg>

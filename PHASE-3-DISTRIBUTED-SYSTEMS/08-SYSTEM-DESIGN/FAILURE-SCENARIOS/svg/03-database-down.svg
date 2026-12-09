@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-664 -30 2659 2831" width="2659" height="2831">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-663.9264" y="-30" width="2658.9664" height="2831.25" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">What if the Database Suddenly Stops? — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Postgres or MongoDB goes down at 3 a.m. What detects it, what keeps the app alive, how failover and restores work, and what you prepare before it happens.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Owner and the two different failures</tspan></text>
+<rect x="0" y="230" width="920" height="240.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.9">Server / node failure</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="305.9">Primary crashes, disk dies, AZ outage.</tspan><tspan x="22" y="325.9">The DATA is fine on other copies.</tspan><tspan x="22" y="345.9"></tspan><tspan x="22" y="365.9">Fix: FAILOVER to a replica.</tspan><tspan x="22" y="385.9">Time: seconds to a minute.</tspan></text>
+<rect x="980" y="230" width="920" height="240.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="269.9">Data failure</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="305.9">Bad migration, DROP TABLE, deleteMany({}), corruption,</tspan><tspan x="1002" y="325.9">ransomware. Every replica copied the damage.</tspan><tspan x="1002" y="345.9"></tspan><tspan x="1002" y="365.9">Fix: RESTORE from a backup (point-in-time).</tspan><tspan x="1002" y="385.9">Time: minutes to hours, depending on size.</tspan><tspan x="1002" y="405.9"></tspan><tspan x="1002" y="425.9">Mixing these up is the classic mistake: &#x27;we have</tspan><tspan x="1002" y="445.9">replicas&#x27; does not answer &#x27;someone dropped the table&#x27;.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="561.1">2. Detect: health checks that mean something</tspan></text>
+<rect x="0" y="590.75" width="520" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="618.6">Check</tspan></text>
+<rect x="520" y="590.75" width="700" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="618.6">Tells you</tspan></text>
+<rect x="1220" y="590.75" width="680" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="618.6">Catch</tspan></text>
+<rect x="0" y="636.75" width="520" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="664.3">Liveness: process is up</tspan></text>
+<rect x="520" y="636.75" width="700" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="664.3">restart the app if it is stuck</tspan></text>
+<rect x="1220" y="636.75" width="680" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="664.3">must NOT check the DB, or a DB blip restarts every pod</tspan></text>
+<rect x="0" y="682.75" width="520" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="710.3">Readiness: can reach DB (SELECT 1 / ping)</tspan></text>
+<rect x="520" y="682.75" width="700" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="710.3">stop sending traffic to this instance</tspan></text>
+<rect x="1220" y="682.75" width="680" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="710.3">keep it cheap and with a short timeout</tspan></text>
+<rect x="0" y="728.75" width="520" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="756.3">DB metrics: connections, replication lag, disk</tspan></text>
+<rect x="520" y="728.75" width="700" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="756.3">trouble before the outage</tspan></text>
+<rect x="1220" y="728.75" width="680" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="756.3">alert on trends (disk 85%), not only on &#x27;down&#x27;</tspan></text>
+<rect x="0" y="774.75" width="520" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="802.3">Synthetic check of a real flow</tspan></text>
+<rect x="520" y="774.75" width="700" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="802.3">users can actually log in / order</tspan></text>
+<rect x="1220" y="774.75" width="680" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="802.3">catches &#x27;DB up but app broken&#x27;</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="911.1">3. Failover: Postgres vs MongoDB</tspan></text>
+<rect x="0" y="940.75" width="920" height="260.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="980.6">PostgreSQL</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1016.7">Streaming replicas copy the WAL.</tspan><tspan x="22" y="1036.7">Failover is NOT built in: managed services (RDS / Cloud</tspan><tspan x="22" y="1056.7">SQL, Multi-AZ) or tools like Patroni promote a replica</tspan><tspan x="22" y="1076.7">and move the endpoint.</tspan><tspan x="22" y="1096.7"></tspan><tspan x="22" y="1116.7">App: connect through the managed endpoint / proxy</tspan><tspan x="22" y="1136.7">(PgBouncer, RDS Proxy), keep retries on connect.</tspan></text>
+<rect x="980" y="940.75" width="920" height="260.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="980.6">MongoDB</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1016.7">Replica set elects a new primary by itself, typically</tspan><tspan x="1002" y="1036.7">in about 12 s or less.</tspan><tspan x="1002" y="1056.7"></tspan><tspan x="1002" y="1076.7">App: the driver discovers the new primary; retryable</tspan><tspan x="1002" y="1096.7">writes retry once.</tspan><tspan x="1002" y="1116.7"></tspan><tspan x="1002" y="1136.7">Both: acknowledged writes survive only if they reached</tspan><tspan x="1002" y="1156.7">a majority / synchronous replica (w: majority,</tspan><tspan x="1002" y="1176.7">synchronous_commit). Otherwise they can be lost.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1291.9">4. Contain: keep the app alive while the DB is away</tspan></text>
+<rect x="0" y="1321.5" width="460" height="155.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1361.3">Timeouts</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1396.5">Short connect / query timeouts</tspan><tspan x="22" y="1415.2">so requests fail in seconds,</tspan><tspan x="22" y="1434.0">not hang until the load</tspan><tspan x="22" y="1452.8">balancer kills them.</tspan></text>
+<rect x="480" y="1321.5" width="460" height="155.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1361.3">Queue writes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1396.5">Accept orders / events into a</tspan><tspan x="502" y="1415.2">durable queue and write them</tspan><tspan x="502" y="1434.0">when the DB is back (if the</tspan><tspan x="502" y="1452.8">flow allows &#x27;pending&#x27;).</tspan></text>
+<rect x="960" y="1321.5" width="460" height="155.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1361.3">Read from cache</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1396.5">Serve product pages and</tspan><tspan x="982" y="1415.2">settings from Redis / CDN in</tspan><tspan x="982" y="1434.0">read-only mode; show &#x27;some</tspan><tspan x="982" y="1452.8">features unavailable&#x27;.</tspan></text>
+<rect x="1440" y="1321.5" width="460" height="155.75" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1361.3">No retry storms</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1396.5">Backoff + circuit breaker on</tspan><tspan x="1462" y="1415.2">the DB client. Thousands of</tspan><tspan x="1462" y="1434.0">reconnects at once can keep</tspan><tspan x="1462" y="1452.8">a recovering DB down.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1567.7">5. Recover: backups that actually restore</tspan></text>
+<rect x="0" y="1597.25" width="520" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="1624.1">Need</tspan></text>
+<rect x="520" y="1597.25" width="680" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="860.0" y="1624.1">Postgres</tspan></text>
+<rect x="1200" y="1597.25" width="700" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1624.1">MongoDB</tspan></text>
+<rect x="0" y="1641.25" width="520" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="1667.8">Point-in-time restore</tspan></text>
+<rect x="520" y="1641.25" width="680" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="860.0" y="1667.8">base backup + WAL archiving (pgBackRest, managed PITR)</tspan></text>
+<rect x="1200" y="1641.25" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1667.8">Atlas continuous backup / Ops Manager</tspan></text>
+<rect x="0" y="1685.25" width="520" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="1711.8">Small logical export</tspan></text>
+<rect x="520" y="1685.25" width="680" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="859.9999999999999" y="1711.8">pg_dump</tspan></text>
+<rect x="1200" y="1685.25" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1711.8">mongodump</tspan></text>
+<rect x="0" y="1729.25" width="520" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="1755.8">RPO (data you can lose)</tspan></text>
+<rect x="520" y="1729.25" width="680" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="860.0" y="1755.8">seconds with WAL archiving</tspan></text>
+<rect x="1200" y="1729.25" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1755.8">seconds with continuous backup</tspan></text>
+<rect x="0" y="1773.25" width="520" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="1799.8">RTO (time to be back)</tspan></text>
+<rect x="520" y="1773.25" width="680" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="860.0" y="1799.8">measured in restore drills</tspan></text>
+<rect x="1200" y="1773.25" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1799.8">measured in restore drills</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1850.3">Runbook before the incident: who decides failover vs restore, the exact commands, how to switch the connection string, how to verify data after.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1930.4">6. Trade-offs</tspan></text>
+<rect x="0" y="1960.0" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="1997.8">⚖ Trade-off: Synchronous replication</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2038.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2065.1">No acknowledged write is lost on failover</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2101.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2128.6">Every write waits for a replica: higher latency</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2165.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2192.1">Sync / majority for money and orders; async acceptable for</tspan><tspan x="40" y="2214.6">analytics or events you can rebuild</tspan></text>
+<rect x="980" y="1960.0" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="1997.8">⚖ Trade-off: Queueing writes during an outage</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2038.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2065.1">Users keep placing orders</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2101.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2128.6">&#x27;Pending&#x27; state, later failures to handle, more code</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2165.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2192.1">Only for flows that tolerate delay; fail clearly for</tspan><tspan x="1020" y="2214.6">anything that needs an immediate confirmed answer</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2328.4">7. Test yourself</tspan></text>
+<rect x="0" y="2358.0" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2397.8">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2436.8">Q: Replicas or backups for &#x27;someone ran DROP TABLE&#x27;?</tspan><tspan x="22" y="2460.6">A: Backups (point-in-time); replicas copied the drop.</tspan><tspan x="22" y="2484.3"></tspan><tspan x="22" y="2508.1">Q: Why must liveness probes not check the database?</tspan><tspan x="22" y="2531.8">A: A DB blip would restart every pod and make it worse.</tspan><tspan x="22" y="2555.6"></tspan><tspan x="22" y="2579.3">Q: Is Postgres failover automatic?</tspan><tspan x="22" y="2603.1">A: Not built in: managed services or tools like Patroni do it.</tspan><tspan x="22" y="2626.8"></tspan><tspan x="22" y="2650.6">Q: Which writes can be lost on failover?</tspan><tspan x="22" y="2674.3">A: Writes acknowledged before reaching a majority / sync replica.</tspan><tspan x="22" y="2698.1"></tspan><tspan x="22" y="2721.8">Q: How do you know your RTO?</tspan><tspan x="22" y="2745.6">A: Time a restore drill.</tspan></text>
+<ellipse cx="-361.9632" cy="1011.42" rx="271.9632" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-361.9632" y="994.3">WAL</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-361.9632" y="1020.9">Write-ahead log: Postgres records every</tspan><tspan x="-361.9632" y="1040.9">change there before applying it.</tspan></text>
+<polyline points="-88.0,1011.42 12.0,1011.42" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

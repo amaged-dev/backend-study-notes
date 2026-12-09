@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-624 -30 3122 3817" width="3122" height="3817">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-624.3935999999999" y="-30" width="3122.432" height="3817.25" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">CDN &amp; HTTP Caching — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Serving content from close to the user, and letting browsers and proxies cache it safely with HTTP headers.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. The problem a CDN solves</tspan></text>
+<rect x="0" y="230" width="920" height="310" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="266.9">Without CDN: every user reaches your origin</tspan></text>
+<rect x="40" y="300" width="200" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="140.0" y="330.5">Cairo</tspan></text>
+<polyline points="244,325 586,380" fill="none" stroke="#e03131" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="300" y="316.2">~120 ms RTT</tspan></text>
+<rect x="40" y="362" width="200" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="140.0" y="392.5">Riyadh</tspan></text>
+<polyline points="244,387 586,380" fill="none" stroke="#e03131" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="300" y="378.2">~150 ms</tspan></text>
+<rect x="40" y="424" width="200" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="140.0" y="454.5">Jakarta</tspan></text>
+<polyline points="244,449 586,380" fill="none" stroke="#e03131" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="300" y="440.2">~230 ms</tspan></text>
+<rect x="590" y="340" width="280" height="80" rx="12" fill="#ffffff" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="730.0" y="374.6">Origin</tspan><tspan x="730.0" y="397.1">(us-east-1)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="516.1">Every image, JS file and page crosses the ocean; origin carries all traffic.</tspan></text>
+<rect x="980" y="230" width="920" height="310" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="266.9">With CDN: users hit a nearby edge</tspan></text>
+<rect x="1010" y="300" width="170" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1095.0" y="330.5">Cairo</tspan></text>
+<rect x="1300" y="300" width="200" height="50" rx="12" fill="#ffffff" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1400.0" y="330.2">edge: Cairo</tspan></text>
+<polyline points="1184,325 1296,325" fill="none" stroke="#2f9e44" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1190" y="315.3">~10 ms</tspan></text>
+<polyline points="1504,325 1636,380" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1010" y="362" width="170" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1095.0" y="392.5">Riyadh</tspan></text>
+<rect x="1300" y="362" width="200" height="50" rx="12" fill="#ffffff" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1400.0" y="392.2">edge: Riyadh</tspan></text>
+<polyline points="1184,387 1296,387" fill="none" stroke="#2f9e44" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1190" y="377.3">~10 ms</tspan></text>
+<polyline points="1504,387 1636,380" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1010" y="424" width="170" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1095.0" y="454.5">Jakarta</tspan></text>
+<rect x="1300" y="424" width="200" height="50" rx="12" fill="#ffffff" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1400.0" y="454.2">edge: Jakarta</tspan></text>
+<polyline points="1184,449 1296,449" fill="none" stroke="#2f9e44" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1190" y="439.3">~10 ms</tspan></text>
+<polyline points="1504,449 1636,380" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1640" y="340" width="230" height="80" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1755.0" y="374.9">Origin</tspan><tspan x="1755.0" y="396.1">(only on miss)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="516.1">Cached files come from ~10 ms away; origin sees a fraction of traffic.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="578.0">Two wins: latency (shorter round trips, and TLS handshakes end at the nearby edge → 03) and offload (origin serves only cache misses).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="658.1">2. How a CDN request works</tspan></text>
+<rect x="0" y="687.75" width="430" height="100" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="215.0" y="732.4">① DNS sends the user to the</tspan><tspan x="215.0" y="754.9">nearest edge (PoP: CDN location)</tspan></text>
+<polyline points="434,737.75 476,737.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="480" y="687.75" width="430" height="100" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="695.0" y="732.4">② Edge has it? HIT (in cache)</tspan><tspan x="695.0" y="754.9">→ return it</tspan></text>
+<polyline points="914,737.75 956,737.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="960" y="687.75" width="430" height="100" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1175.0" y="732.4">③ MISS (not in cache) →</tspan><tspan x="1175.0" y="754.9">edge fetches from origin</tspan></text>
+<polyline points="1394,737.75 1436,737.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1440" y="687.75" width="430" height="100" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1655.0" y="732.4">④ Edge stores it for</tspan><tspan x="1655.0" y="754.9">its TTL, returns it</tspan></text>
+<rect x="0" y="817.75" width="920" height="193.25" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="857.6">What to put behind a CDN</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="895.6">✓ Static files: JS, CSS, fonts, images, video</tspan><tspan x="22" y="918.1">✓ Public pages that are the same for everyone</tspan><tspan x="22" y="940.6">   (product page, blog post), with a short TTL</tspan><tspan x="22" y="963.1">✓ Public API responses (e.g. GET /products?category=x)</tspan><tspan x="22" y="985.6">✓ Large downloads (app builds, PDFs)</tspan></text>
+<rect x="980" y="817.75" width="920" height="193.25" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="857.6">Keep away from the CDN cache</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="895.6">✗ Anything personal: /me, cart, orders, admin pages</tspan><tspan x="1002" y="918.1">   Why: if one user&#x27;s response is cached, the NEXT</tspan><tspan x="1002" y="940.6">   user can be served it → a data leak</tspan><tspan x="1002" y="963.1">✗ POST / PUT / DELETE (they change data)</tspan><tspan x="1002" y="985.6">✗ Data that must be exact right now (stock, balance)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1101.4">3. HTTP caching headers</tspan></text>
+<rect x="0" y="1131.0" width="460" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1159.9">Header</tspan></text>
+<rect x="460" y="1131.0" width="820" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="1159.9">Means</tspan></text>
+<rect x="1280" y="1131.0" width="620" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1590.0" y="1159.9">Use for</tspan></text>
+<rect x="0" y="1179.0" width="460" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1207.5">Cache-Control: public, max-age=31536000, immutable</tspan></text>
+<rect x="460" y="1179.0" width="820" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="1207.5">anyone may cache for 1 year; never re-check</tspan></text>
+<rect x="1280" y="1179.0" width="620" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1590.0" y="1207.5">app.3f9a1c.js (name changes when content changes)</tspan></text>
+<rect x="0" y="1227.0" width="460" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1255.5">Cache-Control: public, max-age=60, s-maxage=300</tspan></text>
+<rect x="460" y="1227.0" width="820" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="1255.5">browser: 60 s, CDN/shared caches: 300 s</tspan></text>
+<rect x="1280" y="1227.0" width="620" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1590.0" y="1255.5">product page, public API list</tspan></text>
+<rect x="0" y="1275.0" width="460" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1303.5">Cache-Control: private, max-age=60</tspan></text>
+<rect x="460" y="1275.0" width="820" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="1303.5">only the user&#x27;s browser may cache, not the CDN</tspan></text>
+<rect x="1280" y="1275.0" width="620" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1590.0" y="1303.5">GET /me, the user&#x27;s own orders</tspan></text>
+<rect x="0" y="1323.0" width="460" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1351.5">Cache-Control: no-cache</tspan></text>
+<rect x="460" y="1323.0" width="820" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="1351.5">may store, but must re-check with the server first</tspan></text>
+<rect x="1280" y="1323.0" width="620" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1590.0" y="1351.5">HTML pages that must be fresh</tspan></text>
+<rect x="0" y="1371.0" width="460" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1399.5">Cache-Control: no-store</tspan></text>
+<rect x="460" y="1371.0" width="820" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="1399.5">never store anywhere</tspan></text>
+<rect x="1280" y="1371.0" width="620" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1590.0" y="1399.5">banking, checkout, secrets</tspan></text>
+<rect x="0" y="1419.0" width="460" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1447.5">stale-while-revalidate=30</tspan></text>
+<rect x="460" y="1419.0" width="820" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="1447.5">serve the stale copy up to 30 s while refreshing</tspan></text>
+<rect x="1280" y="1419.0" width="620" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1590.0" y="1447.5">smooth TTL expiry, no slow request</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="1500.0">max-age = seconds the browser may reuse it.  s-maxage = the same, for shared caches like the CDN.  immutable = the file will never change, so don&#x27;t even re-check it.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="0" y="1537.8">Watch the name: no-cache does NOT mean &quot;don&#x27;t cache&quot;, it means &quot;check before using&quot;. no-store means don&#x27;t cache.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1617.9">4. Revalidation with ETag — &quot;has it changed?&quot;</tspan></text>
+<rect x="0" y="1687.5" width="200" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="100.0" y="1728.7">Browser</tspan></text>
+<rect x="780" y="1687.5" width="220" height="70" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="890.0" y="1728.7">Server</tspan></text>
+<polyline points="204,1707.5 776,1707.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="490.0" y="1698.7">GET /products   If-None-Match: &quot;v42&quot;</tspan></text>
+<polyline points="776,1742.5 204,1742.5" fill="none" stroke="#2f9e44" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="300" y="1767.7">304 Not Modified (no body) → reuse the cached copy</tspan></text>
+<rect x="1080" y="1647.5" width="820" height="193.25" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1102" y="1687.3">Why it saves</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1102" y="1725.3">The server sends ETag: &quot;v42&quot; with the first response.</tspan><tspan x="1102" y="1747.8">Next time the browser asks &quot;still v42?&quot;.</tspan><tspan x="1102" y="1770.3">Unchanged → 304 with no body: the round trip still</tspan><tspan x="1102" y="1792.8">happens, but a 500 KB response becomes a few bytes.</tspan><tspan x="1102" y="1815.3">Changed → normal 200 with the new body + new ETag.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1897.9">5. Invalidation — getting new content out</tspan></text>
+<rect x="0" y="1927.5" width="620" height="187.0" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1967.3">Versioned file names (best)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2004.4">app.3f9a1c.js → content hash in the name.</tspan><tspan x="22" y="2025.7">New deploy = new name, so caches see a</tspan><tspan x="22" y="2046.9">new file; old one simply expires.</tspan><tspan x="22" y="2068.2">Why best: no purge needed, and you can</tspan><tspan x="22" y="2089.4">cache forever (immutable).</tspan></text>
+<rect x="640" y="1927.5" width="620" height="187.0" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1967.3">Short TTL</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="2004.4">Cache for 60–300 s.</tspan><tspan x="662" y="2025.7">New content appears within the TTL</tspan><tspan x="662" y="2046.9">without doing anything.</tspan><tspan x="662" y="2068.2">Cost: more requests reach origin, and</tspan><tspan x="662" y="2089.4">users see old content for up to the TTL.</tspan></text>
+<rect x="1280" y="1927.5" width="620" height="187.0" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1967.3">Purge (CDN API)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="2004.4">Tell the CDN &quot;delete /products/42&quot;.</tspan><tspan x="1302" y="2025.7">Use for urgent fixes / takedowns.</tspan><tspan x="1302" y="2046.9">Cost: takes seconds to minutes to reach</tspan><tspan x="1302" y="2068.2">every edge, and all edges miss at once</tspan><tspan x="1302" y="2089.4">→ a burst of traffic to origin.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2204.9">6. The cache key and why it matters</tspan></text>
+<rect x="0" y="2234.5" width="920" height="260.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2274.3">What makes two requests &quot;the same&quot;</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2312.3">Default cache key ≈ host + path + query string.</tspan><tspan x="22" y="2334.8"></tspan><tspan x="22" y="2357.3">?utm_source=fb and ?utm_source=ig → two separate copies</tspan><tspan x="22" y="2379.8">of the same page → lower hit ratio, more origin load.</tspan><tspan x="22" y="2402.3">Fix: strip tracking params from the key.</tspan><tspan x="22" y="2424.8"></tspan><tspan x="22" y="2447.3">Vary: Accept-Language → one copy PER language (correct).</tspan><tspan x="22" y="2469.8">Vary: Cookie → one copy per user → caching is useless.</tspan></text>
+<rect x="980" y="2234.5" width="920" height="260.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2274.3">Danger: forgetting a header in the key</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2312.3">Page content depends on a header (language, currency,</tspan><tspan x="1002" y="2334.8">logged-in state) but the cache key ignores it →</tspan><tspan x="1002" y="2357.3">the first user&#x27;s version is served to everyone.</tspan><tspan x="1002" y="2379.8"></tspan><tspan x="1002" y="2402.3">e.g. Arabic page cached, English users get Arabic;</tspan><tspan x="1002" y="2424.8">or a logged-in page cached and shown to strangers.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2585.7">7. Beyond static files</tspan></text>
+<rect x="0" y="2615.25" width="620" height="165.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2655.1">Shield / origin protection</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2692.2">Edges ask a middle cache layer instead of</tspan><tspan x="22" y="2713.4">the origin, so 100 edges missing the same</tspan><tspan x="22" y="2734.7">file = 1 origin request, not 100.</tspan></text>
+<rect x="640" y="2615.25" width="620" height="165.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="2655.1">Security at the edge</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="2692.2">CDNs absorb DDoS floods (huge capacity</tspan><tspan x="662" y="2713.4">spread over many locations), run a WAF</tspan><tspan x="662" y="2734.7">(filters malicious requests) and hide</tspan><tspan x="662" y="2755.9">the origin&#x27;s real IP.</tspan></text>
+<rect x="1280" y="2615.25" width="620" height="165.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="2655.1">Edge functions</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="2692.2">Small code at the edge: redirects, A/B</tspan><tspan x="1302" y="2713.4">splits, auth checks, image resizing.</tspan><tspan x="1302" y="2734.7">Limits: short run time, little state.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2871.4">8. Trade-offs</tspan></text>
+<rect x="0" y="2901.0" width="920" height="323.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2938.8">⚖ Trade-off: Long vs short cache TTL</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2979.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="3006.1">Long: high hit ratio, fast for users, cheap for origin</tspan><tspan x="40" y="3028.6">Short: changes show up quickly</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="3065.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="3092.1">Long: users can see stale content until it expires or you purge</tspan><tspan x="40" y="3114.6">Short: more misses → more origin load and slower first requests</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="3151.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="3178.1">Static assets: versioned names + 1 year immutable</tspan><tspan x="40" y="3200.6">HTML / public API: short TTL + stale-while-revalidate</tspan></text>
+<rect x="980" y="2901.0" width="920" height="323.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2938.8">⚖ Trade-off: Caching dynamic pages at the edge</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2979.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="3006.1">Huge offload; pages load fast worldwide</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="3042.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="3069.6">Risk of serving one user&#x27;s data to another</tspan><tspan x="1020" y="3092.1">Personalized parts can&#x27;t be cached</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="3128.5">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="3155.6">Cache only responses identical for everyone; mark the rest</tspan><tspan x="1020" y="3178.1">private / no-store; load personal parts with a separate</tspan><tspan x="1020" y="3200.6">API call</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="3314.4">9. Test yourself</tspan></text>
+<rect x="0" y="3344.0" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3383.8">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3422.8">Q: What two problems does a CDN solve?</tspan><tspan x="22" y="3446.6">A: Latency (content served from near the user) and load (origin serves only misses).</tspan><tspan x="22" y="3470.3"></tspan><tspan x="22" y="3494.1">Q: no-cache vs no-store?</tspan><tspan x="22" y="3517.8">A: no-cache: may store but must revalidate first. no-store: never store.</tspan><tspan x="22" y="3541.6"></tspan><tspan x="22" y="3565.3">Q: How do you ship a new JS bundle without purging the CDN?</tspan><tspan x="22" y="3589.1">A: Put a content hash in the file name; new content gets a new URL.</tspan><tspan x="22" y="3612.8"></tspan><tspan x="22" y="3636.6">Q: Why must GET /me never be cached by the CDN?</tspan><tspan x="22" y="3660.3">A: It&#x27;s personal; a shared cache could serve one user&#x27;s data to the next user. Use private or no-store.</tspan><tspan x="22" y="3684.1"></tspan><tspan x="22" y="3707.8">Q: What does a 304 response save?</tspan><tspan x="22" y="3731.6">A: The response body: the server confirms the cached copy is still valid via ETag.</tspan></text>
+<ellipse cx="-335.60799999999995" cy="571.78" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="554.6">Origin</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="581.2">Your own server that holds the real</tspan><tspan x="-335.60799999999995" y="601.2">content the CDN copies.</tspan></text>
+<polyline points="-88.0,571.78 -10.0,571.78" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-342.19679999999994" cy="2305.2749999999996" rx="252.19679999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-342.1967999999999" y="2288.1">Cache key</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-342.19679999999994" y="2314.7">What the cache uses to decide if two</tspan><tspan x="-342.19679999999994" y="2334.7">requests can share one copy.</tspan></text>
+<polyline points="-87.99999999999994,2305.2749999999996 12.0,2306.41" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-335.60799999999995" cy="2442.545" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="2425.4">Vary</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="2452.0">Header listing request headers that</tspan><tspan x="-335.60799999999995" y="2472.0">must be part of the cache key.</tspan></text>
+<polyline points="-88.0,2442.545 12.0,2441.41" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2229.0192" cy="1719.41" rx="239.01919999999998" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2229.0192" y="1702.3">ETag</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2229.0191999999997" y="1728.9">A version tag for a response; used</tspan><tspan x="2229.0191999999997" y="1748.9">to ask &quot;has it changed?&quot;</tspan></text>
+<polyline points="1988,1719.41 1667.32,1719.41" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

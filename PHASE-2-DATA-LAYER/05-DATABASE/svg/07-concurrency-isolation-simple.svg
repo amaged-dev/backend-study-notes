@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 1960 840" width="1960" height="840">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="1960" height="839.5" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="44" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="41.8">Concurrency &amp; Isolation — the simple version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="128.5">The problem: two requests at the same time</tspan></text>
+<rect x="0" y="160" width="300" height="70" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="201.8">Request A</tspan></text>
+<rect x="0" y="290" width="300" height="70" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="331.8">Request B</tspan></text>
+<rect x="820" y="225" width="300" height="70" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="970.0" y="254.0">Coupon #42</tspan><tspan x="970.0" y="279.0">used: false</tspan></text>
+<polyline points="304,195 816,250" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="560.0" y="185.9">is it used?  → no ✓</tspan></text>
+<polyline points="304,325 816,272" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="560.0" y="262.9">is it used?  → no ✓</tspan></text>
+<rect x="1300" y="220" width="600" height="80" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="253.7">Both use the coupon ✗</tspan><tspan x="1600.0" y="279.9">(one coupon, two orders)</tspan></text>
+<polyline points="1124,260 1296,260" fill="none" stroke="#e03131" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="458.5">The fix: check + update in ONE atomic step</tspan></text>
+<rect x="0" y="490" width="600" height="159.5" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="529.9">1. Atomic update</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="570.7">&quot;Set used = true</tspan><tspan x="22" y="597.0">ONLY IF used is false&quot;</tspan><tspan x="22" y="623.2">→ only one request wins.</tspan></text>
+<rect x="650" y="490" width="600" height="159.5" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="529.9">2. Unique index</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="570.7">The DB itself refuses</tspan><tspan x="672" y="597.0">a second redemption.</tspan></text>
+<rect x="1300" y="490" width="600" height="159.5" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="529.9">3. Locking</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="570.7">Optimistic: version check + retry</tspan><tspan x="1322" y="597.0">Pessimistic: lock, others wait</tspan></text>
+<rect x="0" y="699.5" width="1900" height="80" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="733.2">Isolation level = how much one transaction can see of another&#x27;s unfinished work.</tspan><tspan x="950.0" y="759.5">Higher = safer, but slower (transactions wait for each other more).</tspan></text>
+</svg>

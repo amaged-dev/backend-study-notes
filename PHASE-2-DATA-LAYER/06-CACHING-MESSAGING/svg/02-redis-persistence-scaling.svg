@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-611 -30 3109 2681" width="3109" height="2681">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-611.2159999999999" y="-30" width="3109.2544" height="2680.75" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Redis Persistence &amp; Scaling — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">How Redis survives restarts (RDB, AOF), what replication and failover can lose, and how Redis Cluster splits data across nodes.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Persistence options</tspan></text>
+<rect x="0" y="230" width="260" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="263.9">Mode</tspan></text>
+<rect x="260" y="230" width="640" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="263.9">How</tspan></text>
+<rect x="900" y="230" width="460" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1130.0" y="263.9">Can lose</tspan></text>
+<rect x="1360" y="230" width="540" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1630.0" y="263.9">Cost</tspan></text>
+<rect x="0" y="288" width="260" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="321.6">None</tspan></text>
+<rect x="260" y="288" width="640" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="321.6">memory only</tspan></text>
+<rect x="900" y="288" width="460" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1130.0" y="321.6">everything on restart</tspan></text>
+<rect x="1360" y="288" width="540" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1630.0" y="321.6">fastest; fine for pure cache</tspan></text>
+<rect x="0" y="346" width="260" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="379.6">RDB snapshots</tspan></text>
+<rect x="260" y="346" width="640" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="379.6">fork() + write the whole dataset every N min</tspan></text>
+<rect x="900" y="346" width="460" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1130.0" y="379.6">minutes of writes</tspan></text>
+<rect x="1360" y="346" width="540" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1630.0" y="370.8">fork copies memory pages that change</tspan><tspan x="1630.0" y="388.3">(copy-on-write) → RAM spikes</tspan></text>
+<rect x="0" y="404" width="260" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="437.6">AOF everysec</tspan></text>
+<rect x="260" y="404" width="640" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="437.6">append every write to a log, fsync each second</tspan></text>
+<rect x="900" y="404" width="460" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1130.0" y="437.6">about 1 second</tspan></text>
+<rect x="1360" y="404" width="540" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1630.0" y="437.6">bigger files, periodic rewrite</tspan></text>
+<rect x="0" y="462" width="260" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="495.6">AOF always</tspan></text>
+<rect x="260" y="462" width="640" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="495.6">fsync on every write</tspan></text>
+<rect x="900" y="462" width="460" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1130.0" y="495.6">almost nothing</tspan></text>
+<rect x="1360" y="462" width="540" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1630.0" y="495.6">much slower writes</tspan></text>
+<rect x="0" y="520" width="260" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="553.5">RDB + AOF</tspan></text>
+<rect x="260" y="520" width="640" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="553.5">fast restarts from RDB + AOF for recent writes</tspan></text>
+<rect x="900" y="520" width="460" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1130.0" y="553.5">~1 second</tspan></text>
+<rect x="1360" y="520" width="540" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1630.0" y="553.5">common choice for queues / sessions</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="0" y="610.1">Leave memory headroom (often ~30-50%) on write-heavy instances with RDB: the fork can temporarily need a lot of extra RAM, and the OOM killer ends Redis.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="689.9">2. Replication and failover</tspan></text>
+<rect x="0" y="779.5" width="300" height="90" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="819.1">Primary</tspan><tspan x="150.0" y="841.6">(writes)</tspan></text>
+<rect x="500" y="719.5" width="300" height="80" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="650.0" y="765.4">Replica 1</tspan></text>
+<rect x="500" y="849.5" width="300" height="80" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="650.0" y="895.4">Replica 2</tspan></text>
+<polyline points="304,809.5 496,759.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="400.0" y="751.0">async copy</tspan></text>
+<polyline points="304,839.5 496,889.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="950" y="779.5" width="340" height="90" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1120.0" y="819.4">Sentinel ×3</tspan><tspan x="1120.0" y="840.6">(watch + promote)</tspan></text>
+<polyline points="946,824.5 304,824.5" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1360" y="719.5" width="540" height="250.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1382" y="759.4">What can go wrong</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1382" y="796.4">Replication is ASYNC: the primary</tspan><tspan x="1382" y="817.6">acks a write before replicas have it.</tspan><tspan x="1382" y="838.9">Primary dies → replica promoted →</tspan><tspan x="1382" y="860.1">the last writes are gone.</tspan><tspan x="1382" y="881.4"></tspan><tspan x="1382" y="902.6">WAIT 1 100 reduces it (blocks until</tspan><tspan x="1382" y="923.9">1 replica has the write) but is still</tspan><tspan x="1382" y="945.1">not a full guarantee.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="996.6">Clients must follow the failover: ioredis supports Sentinel (sentinels: […], name: &#x27;mymaster&#x27;); managed services (ElastiCache, Memorystore, Upstash) give you one endpoint.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1076.4">3. Redis Cluster: sharding by hash slot</tspan></text>
+<rect x="0" y="1106.0" width="920" height="260.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1145.8">How keys are spread</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1182.0">16,384 hash slots. slot = CRC16(key) mod 16384.</tspan><tspan x="22" y="1202.0">Each primary owns a range of slots (+ its replicas):</tspan><tspan x="22" y="1222.0">  node A: 0-5460   node B: 5461-10922   node C: 10923-16383</tspan><tspan x="22" y="1242.0"></tspan><tspan x="22" y="1262.0">Client asks the wrong node → MOVED reply → smart clients</tspan><tspan x="22" y="1282.0">(ioredis Cluster) cache the slot map and go direct.</tspan><tspan x="22" y="1302.0">Resharding moves slots between nodes online.</tspan></text>
+<rect x="980" y="1106.0" width="920" height="260.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1145.8">The catch: multi-key commands</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1182.0">MGET a b, SUNION, MULTI, Lua scripts touching several</tspan><tspan x="1002" y="1202.0">keys → ALL keys must be in the same slot, or you get</tspan><tspan x="1002" y="1222.0">CROSSSLOT errors.</tspan><tspan x="1002" y="1242.0"></tspan><tspan x="1002" y="1262.0">Hash tags force keys together: only the part inside {}</tspan><tspan x="1002" y="1282.0">is hashed:  cart:{user42}  and  orders:{user42}  → same slot.</tspan><tspan x="1002" y="1302.0">Don&#x27;t put everything in one tag: that&#x27;s one hot shard.</tspan><tspan x="1002" y="1322.0">BullMQ on Cluster: use a {prefix} so a queue&#x27;s keys stay</tspan><tspan x="1002" y="1342.0">together.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1457.2">4. Choosing a setup</tspan></text>
+<rect x="0" y="1486.75" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="1515.0">Need</tspan></text>
+<rect x="760" y="1486.75" width="1140" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1330.0" y="1515.0">Setup</tspan></text>
+<rect x="0" y="1532.75" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="1560.6">Cache only, can rebuild</tspan></text>
+<rect x="760" y="1532.75" width="1140" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1330.0" y="1560.6">single instance or replica for reads; no persistence; allkeys-lru</tspan></text>
+<rect x="0" y="1578.75" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="1606.6">Sessions, rate limits, BullMQ jobs</tspan></text>
+<rect x="760" y="1578.75" width="1140" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1330.0" y="1606.6">primary + replica + automatic failover; AOF everysec; noeviction</tspan></text>
+<rect x="0" y="1624.75" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="1652.6">Data or throughput beyond one machine</tspan></text>
+<rect x="760" y="1624.75" width="1140" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1330.0" y="1652.6">Cluster (more primaries = more RAM and write CPU), hash tags planned</tspan></text>
+<rect x="0" y="1670.75" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="1698.6">Must never lose an acknowledged write</tspan></text>
+<rect x="760" y="1670.75" width="1140" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1330.0" y="1698.6">not Redis alone: write to the DB first (or use a store built for it)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="1748.8">Licensing note: Redis changed its license in 2024; Valkey is the compatible open-source fork offered by AWS and Google Cloud. Commands and clients are the same.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1828.7">5. Trade-offs</tspan></text>
+<rect x="0" y="1858.25" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="1896.0">⚖ Trade-off: AOF always (fsync per write)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="1936.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1963.3">Almost no data loss on crash</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="1999.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2026.8">Each write waits for the disk; throughput drops a lot</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2063.2">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2090.3">everysec for nearly all cases; truly critical data belongs</tspan><tspan x="40" y="2112.8">in your database</tspan></text>
+<rect x="980" y="1858.25" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="1896.0">⚖ Trade-off: Redis Cluster</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="1936.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1963.3">Scales memory and writes horizontally; built-in failover</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="1999.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2026.8">CROSSSLOT limits on multi-key ops / Lua / transactions;</tspan><tspan x="1020" y="2049.3">more complex clients and ops</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2085.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2112.8">Stay on one primary + replicas while it fits; plan hash tags</tspan><tspan x="1020" y="2135.3">before moving to Cluster</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2249.2">6. Test yourself</tspan></text>
+<rect x="0" y="2278.75" width="1900" height="342.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2318.6">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2357.6">Q: RDB vs AOF?</tspan><tspan x="22" y="2381.3">A: RDB: periodic snapshots (lose minutes). AOF: log of writes (everysec loses ~1 s).</tspan><tspan x="22" y="2405.1"></tspan><tspan x="22" y="2428.8">Q: Can a Redis failover lose acknowledged writes?</tspan><tspan x="22" y="2452.6">A: Yes, replication is async; the promoted replica may miss the last writes.</tspan><tspan x="22" y="2476.3"></tspan><tspan x="22" y="2500.1">Q: What is a hash slot and a hash tag?</tspan><tspan x="22" y="2523.8">A: Cluster maps keys to 16,384 slots; {tag} makes related keys share a slot.</tspan><tspan x="22" y="2547.6"></tspan><tspan x="22" y="2571.3">Q: Why can RDB snapshots crash a busy Redis?</tspan><tspan x="22" y="2595.1">A: fork + copy-on-write can need lots of extra RAM; the OOM killer stops it.</tspan></text>
+<ellipse cx="-335.60799999999995" cy="1256.67" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="1239.5">MOVED</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="1266.1">Redirect reply: &quot;this slot lives on</tspan><tspan x="-335.60799999999995" y="1286.1">node X&quot;.</tspan></text>
+<polyline points="-88.0,1256.67 12.0,1256.67" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2229.0192" cy="812.04" rx="239.01919999999998" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2229.0191999999997" y="794.9">Async replication</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2229.0191999999997" y="821.5">Primary confirms writes before the</tspan><tspan x="2229.0191999999997" y="841.5">replicas have copied them.</tspan></text>
+<polyline points="1988,812.04 1758.82,812.04" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

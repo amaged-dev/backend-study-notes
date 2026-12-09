@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-624 -30 3188 3148" width="3188" height="3148">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-624.3935999999999" y="-30" width="3188.3199999999997" height="3148.25" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Memory, GC &amp; Leaks — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">How V8 manages memory, why a Node process keeps growing until it&#x27;s killed, and how to find the leak.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Where a Node process&#x27;s memory goes</tspan></text>
+<rect x="0" y="230" width="380" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="259.5">process.memoryUsage()</tspan></text>
+<rect x="380" y="230" width="820" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="790.0" y="259.5">What it is</tspan></text>
+<rect x="1200" y="230" width="700" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="259.5">Grows because of</tspan></text>
+<rect x="0" y="278" width="380" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="307.2">rss</tspan></text>
+<rect x="380" y="278" width="820" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="790.0" y="307.2">everything the OS gave the process (what the container limit counts)</tspan></text>
+<rect x="1200" y="278" width="700" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="307.2">all of the below + native code</tspan></text>
+<rect x="0" y="326" width="380" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="355.2">heapTotal / heapUsed</tspan></text>
+<rect x="380" y="326" width="820" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="790.0" y="355.2">V8 heap: your JS objects, strings, closures</tspan></text>
+<rect x="1200" y="326" width="700" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="355.2">objects you keep references to</tspan></text>
+<rect x="0" y="374" width="380" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="403.2">external / arrayBuffers</tspan></text>
+<rect x="380" y="374" width="820" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="790.0" y="403.2">memory outside the heap: Buffers, native addons</tspan></text>
+<rect x="1200" y="374" width="700" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="403.2">big file buffers, image data</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="455.1">A container killed with &quot;OOMKilled&quot; (exit code 137) hit its memory limit on rss, not necessarily the V8 heap limit.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="535.1">2. How V8&#x27;s garbage collector works</tspan></text>
+<rect x="0" y="564.75" width="920" height="280" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="600.6">Young generation (new space)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="641.9">New objects are created here. It&#x27;s small (a few MB).</tspan><tspan x="22" y="664.4">Scavenge GC: frequent and fast (~1 ms). Most objects die</tspan><tspan x="22" y="686.9">young (request-scoped data) and are freed here.</tspan><tspan x="22" y="709.4">Objects that survive 2 scavenges are promoted →</tspan></text>
+<rect x="980" y="564.75" width="920" height="280" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="600.6">Old generation (old space)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="641.9">Long-lived objects: caches, module state, connections.</tspan><tspan x="1002" y="664.4">Mark-sweep-compact GC: finds everything still reachable</tspan><tspan x="1002" y="686.9">from the roots (globals, stack) and frees the rest.</tspan><tspan x="1002" y="709.4">Bigger and slower; parts run in parallel/concurrently,</tspan><tspan x="1002" y="731.9">but it can still pause your JS for tens of ms on big heaps.</tspan></text>
+<polyline points="924,704.75 976,704.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="0" y="864.75" width="1900" height="128.25" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="904.6">The key idea: reachability</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="943.5">The GC frees an object only when NOTHING reachable points to it any more. A leak in JS is never &quot;forgot to free&quot;: it&#x27;s &quot;something still holds a reference&quot;</tspan><tspan x="22" y="967.3">(a global Map, a listener, a closure, a timer). Find what holds it and you&#x27;ve found the leak.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1083.4">3. Leak or normal? Read the graph</tspan></text>
+<rect x="0" y="1113.0" width="920" height="230" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1148.0">✓ Healthy: sawtooth</tspan></text>
+<polyline points="60,1273.0 180,1193.0" fill="none" stroke="#2f9e44" stroke-width="3" opacity="1.0"/>
+<polyline points="180,1193.0 200,1273.0" fill="none" stroke="#2f9e44" stroke-width="3" opacity="1.0"/>
+<polyline points="200,1273.0 320,1188.0" fill="none" stroke="#2f9e44" stroke-width="3" opacity="1.0"/>
+<polyline points="320,1188.0 340,1271.0" fill="none" stroke="#2f9e44" stroke-width="3" opacity="1.0"/>
+<polyline points="340,1271.0 460,1195.0" fill="none" stroke="#2f9e44" stroke-width="3" opacity="1.0"/>
+<polyline points="460,1195.0 480,1273.0" fill="none" stroke="#2f9e44" stroke-width="3" opacity="1.0"/>
+<polyline points="480,1273.0 600,1191.0" fill="none" stroke="#2f9e44" stroke-width="3" opacity="1.0"/>
+<polyline points="600,1191.0 620,1272.0" fill="none" stroke="#2f9e44" stroke-width="3" opacity="1.0"/>
+<polyline points="620,1272.0 740,1193.0" fill="none" stroke="#2f9e44" stroke-width="3" opacity="1.0"/>
+<polyline points="740,1193.0 760,1273.0" fill="none" stroke="#2f9e44" stroke-width="3" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="780" y="1237.2">rises,</tspan><tspan x="780" y="1256.0">GC drops it</tspan><tspan x="780" y="1274.8">back to the</tspan><tspan x="780" y="1293.5">same floor</tspan></text>
+<rect x="980" y="1113.0" width="920" height="230" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1148.0">✗ Leak: the floor keeps rising</tspan></text>
+<polyline points="1040,1293.0 1160,1223.0" fill="none" stroke="#e03131" stroke-width="3" opacity="1.0"/>
+<polyline points="1160,1223.0 1180,1273.0" fill="none" stroke="#e03131" stroke-width="3" opacity="1.0"/>
+<polyline points="1180,1273.0 1300,1203.0" fill="none" stroke="#e03131" stroke-width="3" opacity="1.0"/>
+<polyline points="1300,1203.0 1320,1253.0" fill="none" stroke="#e03131" stroke-width="3" opacity="1.0"/>
+<polyline points="1320,1253.0 1440,1183.0" fill="none" stroke="#e03131" stroke-width="3" opacity="1.0"/>
+<polyline points="1440,1183.0 1460,1233.0" fill="none" stroke="#e03131" stroke-width="3" opacity="1.0"/>
+<polyline points="1460,1233.0 1580,1163.0" fill="none" stroke="#e03131" stroke-width="3" opacity="1.0"/>
+<polyline points="1580,1163.0 1600,1213.0" fill="none" stroke="#e03131" stroke-width="3" opacity="1.0"/>
+<polyline points="1600,1213.0 1720,1148.0" fill="none" stroke="#e03131" stroke-width="3" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1760" y="1237.2">after each GC</tspan><tspan x="1760" y="1256.0">more is left</tspan><tspan x="1760" y="1274.8">→ OOM in hours</tspan><tspan x="1760" y="1293.5">or days</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1381.0">Watch heapUsed AFTER GC over hours, not one snapshot. A big heap that stays flat is just a big heap; a slowly climbing floor is a leak.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1461.2">4. The usual leaks in backend code</tspan></text>
+<rect x="0" y="1490.75" width="460" height="220.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1530.6">Unbounded cache</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1566.7">const cache = new Map();</tspan><tspan x="22" y="1586.7">cache.set(userId, data);</tspan><tspan x="22" y="1606.7">Never evicted → grows with</tspan><tspan x="22" y="1626.7">every new user forever.</tspan><tspan x="22" y="1646.7">Fix: LRU with a max size</tspan><tspan x="22" y="1666.7">(lru-cache) or TTL, or Redis.</tspan></text>
+<rect x="480" y="1490.75" width="460" height="220.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1530.6">Listeners never removed</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1566.7">emitter.on(&#x27;msg&#x27;, handler)</tspan><tspan x="502" y="1586.7">inside a request handler →</tspan><tspan x="502" y="1606.7">one more listener per request,</tspan><tspan x="502" y="1626.7">each holding its closure.</tspan><tspan x="502" y="1646.7">Node warns: MaxListeners-</tspan><tspan x="502" y="1666.7">ExceededWarning. Use once()</tspan><tspan x="502" y="1686.7">or off() / removeListener.</tspan></text>
+<rect x="960" y="1490.75" width="460" height="220.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1530.6">Timers &amp; intervals</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1566.7">setInterval(() =&gt; poll(conn))</tspan><tspan x="982" y="1586.7">started per connection and</tspan><tspan x="982" y="1606.7">never cleared → the closure</tspan><tspan x="982" y="1626.7">keeps conn alive.</tspan><tspan x="982" y="1646.7">Fix: clearInterval on close;</tspan><tspan x="982" y="1666.7">AbortSignal for timers.</tspan></text>
+<rect x="1440" y="1490.75" width="460" height="220.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1530.6">Closures &amp; arrays that grow</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1566.7">Pushing every request into a</tspan><tspan x="1462" y="1586.7">module-level array &quot;for debug&quot;;</tspan><tspan x="1462" y="1606.7">a closure capturing a huge</tspan><tspan x="1462" y="1626.7">object it only needs one field</tspan><tspan x="1462" y="1646.7">from. Keep only what you need.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1801.9">5. Finding a leak step by step</tspan></text>
+<rect x="0" y="1831.5" width="290" height="120" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="145.0" y="1866.7">1. Confirm</tspan><tspan x="145.0" y="1886.7">rising floor in</tspan><tspan x="145.0" y="1906.7">heapUsed / rss</tspan><tspan x="145.0" y="1926.7">over hours</tspan></text>
+<polyline points="293,1891.5 318,1891.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="320" y="1831.5" width="290" height="120" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="465.0" y="1866.7">2. Reproduce</tspan><tspan x="465.0" y="1886.7">load test the</tspan><tspan x="465.0" y="1906.7">suspect endpoint</tspan><tspan x="465.0" y="1926.7">(autocannon)</tspan></text>
+<polyline points="613,1891.5 638,1891.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="640" y="1831.5" width="290" height="120" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="785.0" y="1876.7">3. Snapshot A</tspan><tspan x="785.0" y="1896.7">heap snapshot</tspan><tspan x="785.0" y="1916.7">after warm-up</tspan></text>
+<polyline points="933,1891.5 958,1891.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="960" y="1831.5" width="290" height="120" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1105.0" y="1876.7">4. Snapshot B</tspan><tspan x="1105.0" y="1896.7">after N thousand</tspan><tspan x="1105.0" y="1916.7">more requests</tspan></text>
+<polyline points="1253,1891.5 1278,1891.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1280" y="1831.5" width="290" height="120" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1425.0" y="1866.7">5. Compare</tspan><tspan x="1425.0" y="1886.7">DevTools</tspan><tspan x="1425.0" y="1906.7">&quot;Comparison&quot; view:</tspan><tspan x="1425.0" y="1926.7">what grew?</tspan></text>
+<polyline points="1573,1891.5 1598,1891.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1600" y="1831.5" width="290" height="120" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1745.0" y="1866.7">6. Retainers</tspan><tspan x="1745.0" y="1886.7">follow the</tspan><tspan x="1745.0" y="1906.7">retainer chain to</tspan><tspan x="1745.0" y="1926.7">who holds it</tspan></text>
+<rect x="0" y="1971.5" width="1900" height="118.0" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2004.7">node --inspect app.js          # then chrome://inspect → Memory tab → Take heap snapshot</tspan><tspan x="22" y="2024.7">v8.writeHeapSnapshot()         # write a .heapsnapshot file from inside the app (careful: pauses the process, big file)</tspan><tspan x="22" y="2044.7">kill -USR2 &lt;pid&gt; with --heapsnapshot-signal=SIGUSR2   # take a snapshot on demand in a running server</tspan><tspan x="22" y="2064.7">node --max-old-space-size=1536 app.js   # heap limit in MB: keep it below the container memory limit (leave room for buffers)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2179.9">6. Trade-offs</tspan></text>
+<rect x="0" y="2209.5" width="920" height="345.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2247.3">⚖ Trade-off: In-process cache vs Redis</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2287.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2314.6">In-process: fastest possible reads, no network</tspan><tspan x="40" y="2337.1">Redis: shared by all instances, survives restarts</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2373.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2400.6">In-process: memory per instance × N, leaks if unbounded,</tspan><tspan x="40" y="2423.1">different data on each instance</tspan><tspan x="40" y="2445.6">Redis: network round trip, one more system</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2482.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2509.1">Small, hot, rebuildable data → bounded LRU in process;</tspan><tspan x="40" y="2531.6">anything shared or large → Redis (→ 05-DATABASE 12)</tspan></text>
+<rect x="980" y="2209.5" width="920" height="345.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2247.3">⚖ Trade-off: Bigger heap limit</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2287.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2314.6">Fewer &quot;heap out of memory&quot; crashes for big workloads</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2351.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2378.1">Longer GC pauses on a bigger old space; hides leaks for longer;</tspan><tspan x="1020" y="2400.6">can exceed the container limit → OOMKilled instead</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2437.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2464.1">Fix leaks first; set --max-old-space-size to ~75% of the</tspan><tspan x="1020" y="2486.6">container memory, leaving room for buffers and native memory</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2645.4">7. Test yourself</tspan></text>
+<rect x="0" y="2675.0" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2714.8">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2753.8">Q: What is a memory leak in a garbage-collected language?</tspan><tspan x="22" y="2777.6">A: Objects that are no longer needed but are still referenced, so the GC can&#x27;t free them.</tspan><tspan x="22" y="2801.3"></tspan><tspan x="22" y="2825.1">Q: How do you tell a leak from normal memory use?</tspan><tspan x="22" y="2848.8">A: Look at memory after GC over time: a rising floor is a leak; a flat sawtooth is normal.</tspan><tspan x="22" y="2872.6"></tspan><tspan x="22" y="2896.3">Q: Name three common Node leak sources.</tspan><tspan x="22" y="2920.1">A: Unbounded caches/Maps, event listeners never removed, intervals never cleared.</tspan><tspan x="22" y="2943.8"></tspan><tspan x="22" y="2967.6">Q: How do you find what is leaking?</tspan><tspan x="22" y="2991.3">A: Compare two heap snapshots taken under load and follow the retainers of objects that grew.</tspan><tspan x="22" y="3015.1"></tspan><tspan x="22" y="3038.8">Q: Why can a container be OOMKilled although the heap is fine?</tspan><tspan x="22" y="3062.6">A: The limit counts rss: buffers and native memory outside the V8 heap count too.</tspan></text>
+<ellipse cx="-329.01919999999996" cy="301.92" rx="239.01919999999998" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-329.0191999999999" y="284.8">RSS</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-329.01919999999996" y="311.4">Resident Set Size: physical memory</tspan><tspan x="-329.01919999999996" y="331.4">the process is using right now.</tspan></text>
+<polyline points="-87.99999999999994,301.92 166.08,301.92" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-322.43039999999996" cy="448.78" rx="232.43039999999996" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-322.43039999999996" y="431.6">OOMKilled</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-322.43039999999996" y="458.2">The kernel killed the process for</tspan><tspan x="-322.43039999999996" y="478.2">exceeding its memory limit.</tspan></text>
+<polyline points="-88.0,448.78 -10.0,448.78" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-342.19679999999994" cy="658.41" rx="252.19679999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-342.19679999999994" y="641.3">Scavenge</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-342.19679999999994" y="667.9">Fast GC that copies survivors out of</tspan><tspan x="-342.19679999999994" y="687.9">the young generation.</tspan></text>
+<polyline points="-87.99999999999994,658.41 12.0,658.41" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2261.9632" cy="680.91" rx="271.9632" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2261.9632" y="663.8">GC roots</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2261.9632" y="690.4">Starting points the GC treats as alive:</tspan><tspan x="2261.9632" y="710.4">globals, the stack, active handles.</tspan></text>
+<polyline points="1988,680.91 1546.44,680.91" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2235.608" cy="1901.42" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2235.608" y="1884.3">Retainer</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2235.608" y="1910.9">The object holding a reference that</tspan><tspan x="2235.608" y="1930.9">keeps another object alive.</tspan></text>
+<polyline points="1988,1901.42 1835.8799999999999,1901.42" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

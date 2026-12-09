@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-664 -30 3188 3194" width="3188" height="3194">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-663.9264" y="-30" width="3188.3199999999997" height="3194.0" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">RabbitMQ — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Exchanges and bindings, acks and prefetch, dead-lettering and retries, quorum queues, and RabbitMQ vs Kafka.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Producers publish to EXCHANGES, not to queues</tspan></text>
+<rect x="0" y="320" width="240" height="80" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="120.0" y="365.9">Producer</tspan></text>
+<rect x="360" y="310" width="300" height="100" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="510.0" y="354.6">Exchange</tspan><tspan x="510.0" y="377.1">orders (topic)</tspan></text>
+<rect x="840" y="230" width="320" height="90" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1000.0" y="270.2">queue: email</tspan><tspan x="1000.0" y="290.2">binding order.*</tspan></text>
+<polyline points="664,360 836,275" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="840" y="345" width="320" height="90" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1000.0" y="385.2">queue: payouts</tspan><tspan x="1000.0" y="405.2">binding order.paid</tspan></text>
+<polyline points="664,360 836,390" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="840" y="460" width="320" height="90" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1000.0" y="500.2">queue: audit</tspan><tspan x="1000.0" y="520.2">binding #</tspan></text>
+<polyline points="664,360 836,505" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<polyline points="244,360 356,360" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="300.0" y="351.8">routing key</tspan><tspan x="300.0" y="369.3">order.paid</tspan></text>
+<rect x="1300" y="240" width="240" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1420.0" y="279.9">consumers (email)</tspan></text>
+<polyline points="1164,275 1296,275" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1300" y="355" width="240" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1420.0" y="394.9">consumers (payouts)</tspan></text>
+<polyline points="1164,390 1296,390" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1300" y="470" width="240" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1420.0" y="509.9">consumers (audit)</tspan></text>
+<polyline points="1164,505 1296,505" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="0" y="580" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="608.2">Exchange type</tspan></text>
+<rect x="300" y="580" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="680.0" y="608.2">Routes by</tspan></text>
+<rect x="1060" y="580" width="840" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1480.0" y="608.2">Example</tspan></text>
+<rect x="0" y="626" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="653.9">direct</tspan></text>
+<rect x="300" y="626" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="680.0" y="653.9">exact routing key match</tspan></text>
+<rect x="1060" y="626" width="840" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1480.0" y="653.9">key &#x27;pdf&#x27; → queue for PDF jobs</tspan></text>
+<rect x="0" y="672" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="699.9">topic</tspan></text>
+<rect x="300" y="672" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="680.0" y="699.9">pattern: * = one word, # = zero or more words</tspan></text>
+<rect x="1060" y="672" width="840" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1480.0" y="699.9">order.* gets order.paid and order.created</tspan></text>
+<rect x="0" y="718" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="745.9">fanout</tspan></text>
+<rect x="300" y="718" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="680.0" y="745.9">ignores the key, copies to every bound queue</tspan></text>
+<rect x="1060" y="718" width="840" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1480.0" y="745.9">broadcast cache invalidation</tspan></text>
+<rect x="0" y="764" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="791.9">headers</tspan></text>
+<rect x="300" y="764" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="680.0" y="791.9">message header values</tspan></text>
+<rect x="1060" y="764" width="840" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1480.0" y="791.9">rarely needed</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="900.4">2. Acks and prefetch: how work is handed out</tspan></text>
+<rect x="0" y="930" width="920" height="260.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="969.9">Consumer code (amqplib)</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1006.0">await ch.prefetch(10);          // max 10 unacked per consumer</tspan><tspan x="22" y="1026.0">await ch.consume(&#x27;payouts&#x27;, async (msg) =&gt; {</tspan><tspan x="22" y="1046.0">  try {</tspan><tspan x="22" y="1066.0">    await handle(JSON.parse(msg.content.toString()));</tspan><tspan x="22" y="1086.0">    ch.ack(msg);                 // done: broker deletes it</tspan><tspan x="22" y="1106.0">  } catch (e) {</tspan><tspan x="22" y="1126.0">    ch.nack(msg, false, false);  // don&#x27;t requeue → DLX</tspan><tspan x="22" y="1146.0">  }</tspan><tspan x="22" y="1166.0">});</tspan></text>
+<rect x="980" y="930" width="920" height="260.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="969.9">Why it matters</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1006.0">No ack yet = the broker keeps the message. If the</tspan><tspan x="1002" y="1026.0">consumer&#x27;s connection dies, unacked messages go back to</tspan><tspan x="1002" y="1046.0">the queue for another consumer → at-least-once, so</tspan><tspan x="1002" y="1066.0">handlers must be idempotent.</tspan><tspan x="1002" y="1086.0"></tspan><tspan x="1002" y="1106.0">prefetch limits how many unacked messages one consumer</tspan><tspan x="1002" y="1126.0">holds. Without it, one consumer can grab thousands and</tspan><tspan x="1002" y="1146.0">the others sit idle (and a crash re-delivers them all).</tspan><tspan x="1002" y="1166.0">Start around 10-50 and tune.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1281.2">3. Failures: dead-lettering and delayed retries</tspan></text>
+<rect x="0" y="1310.75" width="920" height="187.0" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1350.6">Dead-letter exchange (DLX)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1387.7">Declare the queue with x-dead-letter-exchange. Messages</tspan><tspan x="22" y="1408.9">that are rejected (requeue=false), expire (TTL), or exceed</tspan><tspan x="22" y="1430.2">the queue length go there instead of vanishing.</tspan><tspan x="22" y="1451.4">Quorum queues can also cap redeliveries (delivery-limit).</tspan></text>
+<rect x="980" y="1310.75" width="920" height="187.0" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1350.6">Retry with backoff</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1387.7">Rejected → retry queue with a TTL (e.g. 30 s) whose DLX</tspan><tspan x="1002" y="1408.9">points back to the main exchange → message returns after</tspan><tspan x="1002" y="1430.2">30 s. Several retry queues (30 s, 5 min, 1 h) = backoff.</tspan><tspan x="1002" y="1451.4">After N attempts (count in a header) → parking queue +</tspan><tspan x="1002" y="1472.7">alert. Never requeue instantly in a tight loop.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1588.2">4. Durability</tspan></text>
+<rect x="0" y="1617.75" width="620" height="165.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1657.6">Quorum queues</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1694.7">Replicated with Raft across 3+ nodes;</tspan><tspan x="22" y="1715.9">survive a node loss. The recommended</tspan><tspan x="22" y="1737.2">type for data you care about (classic</tspan><tspan x="22" y="1758.4">mirrored queues were removed in 4.0).</tspan></text>
+<rect x="640" y="1617.75" width="620" height="165.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1657.6">Persistent messages + confirms</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1694.7">Durable queue + persistent message +</tspan><tspan x="662" y="1715.9">publisher confirms (confirmSelect):</tspan><tspan x="662" y="1737.2">the producer knows the broker has</tspan><tspan x="662" y="1758.4">safely stored it.</tspan></text>
+<rect x="1280" y="1617.75" width="620" height="165.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1657.6">Keep queues short</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1694.7">RabbitMQ is happiest when queues are</tspan><tspan x="1302" y="1715.9">near empty. Millions of backed-up</tspan><tspan x="1302" y="1737.2">messages = memory pressure and flow</tspan><tspan x="1302" y="1758.4">control. Alert on queue depth.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1873.9">5. RabbitMQ vs Kafka vs BullMQ</tspan></text>
+<rect x="0" y="1903.5" width="300" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1937.4"></tspan></text>
+<rect x="300" y="1903.5" width="540" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="570.0" y="1937.4">RabbitMQ</tspan></text>
+<rect x="840" y="1903.5" width="540" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1110.0" y="1937.4">Kafka</tspan></text>
+<rect x="1380" y="1903.5" width="520" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1640.0" y="1937.4">BullMQ (Redis)</tspan></text>
+<rect x="0" y="1961.5" width="300" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1995.0">Model</tspan></text>
+<rect x="300" y="1961.5" width="540" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="570.0" y="1995.0">smart broker routes to queues</tspan></text>
+<rect x="840" y="1961.5" width="540" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1110.0" y="1995.0">dumb broker, consumers track offsets</tspan></text>
+<rect x="1380" y="1961.5" width="520" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1640.0" y="1995.0">job queue library on Redis</tspan></text>
+<rect x="0" y="2019.5" width="300" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="2053.1">After consume</tspan></text>
+<rect x="300" y="2019.5" width="540" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="570.0" y="2053.1">message deleted on ack</tspan></text>
+<rect x="840" y="2019.5" width="540" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1110.0" y="2053.1">kept for retention; replayable</tspan></text>
+<rect x="1380" y="2019.5" width="520" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1640.0" y="2053.1">kept as completed / failed (configurable)</tspan></text>
+<rect x="0" y="2077.5" width="300" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="2111.1">Routing</tspan></text>
+<rect x="300" y="2077.5" width="540" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="570.0" y="2111.1">rich (topic, fanout, headers)</tspan></text>
+<rect x="840" y="2077.5" width="540" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1110.0000000000002" y="2111.1">by topic + key only</tspan></text>
+<rect x="1380" y="2077.5" width="520" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1640.0" y="2111.1">by queue name</tspan></text>
+<rect x="0" y="2135.5" width="300" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="2169.1">Per-message features</tspan></text>
+<rect x="300" y="2135.5" width="540" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="570.0" y="2169.1">TTL, priority, DLX, delays (plugin)</tspan></text>
+<rect x="840" y="2135.5" width="540" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1110.0" y="2169.1">none (do it yourself)</tspan></text>
+<rect x="1380" y="2135.5" width="520" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1640.0" y="2169.1">delay, priority, retries, repeat, flows</tspan></text>
+<rect x="0" y="2193.5" width="300" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="2227.1">Best for</tspan></text>
+<rect x="300" y="2193.5" width="540" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="570.0" y="2218.3">task / command queues across</tspan><tspan x="570.0" y="2235.8">services and languages</tspan></text>
+<rect x="840" y="2193.5" width="540" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1110.0" y="2218.3">event streams, many consumers,</tspan><tspan x="1110.0" y="2235.8">replay, analytics</tspan></text>
+<rect x="1380" y="2193.5" width="520" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1640.0" y="2218.3">background jobs inside a</tspan><tspan x="1640.0" y="2235.8">Node system</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2341.9">6. Trade-offs</tspan></text>
+<rect x="0" y="2371.5" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2409.3">⚖ Trade-off: Broker-side routing</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2449.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2476.6">Producers stay simple; add a consumer by adding a binding</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2513.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2540.1">Routing logic hidden in broker config; must be versioned</tspan><tspan x="40" y="2562.6">and deployed like code</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2599.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2626.1">Declare exchanges / queues / bindings in code or IaC on</tspan><tspan x="40" y="2648.6">startup, not by clicking in the UI</tspan></text>
+<rect x="980" y="2371.5" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2409.3">⚖ Trade-off: High prefetch</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2449.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2476.6">Higher throughput, fewer network round trips</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2513.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2540.1">Uneven load; more redelivered on crash; more memory per</tspan><tspan x="1020" y="2562.6">consumer</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2599.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2626.1">Low prefetch for slow, heavy jobs; higher for tiny fast</tspan><tspan x="1020" y="2648.6">messages; measure</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2762.4">7. Test yourself</tspan></text>
+<rect x="0" y="2792.0" width="1900" height="342.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2831.8">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2870.8">Q: Where does a producer publish in RabbitMQ?</tspan><tspan x="22" y="2894.6">A: To an exchange; bindings route copies to queues.</tspan><tspan x="22" y="2918.3"></tspan><tspan x="22" y="2942.1">Q: What happens to an unacked message if the consumer dies?</tspan><tspan x="22" y="2965.8">A: It goes back to the queue and is delivered again (at-least-once).</tspan><tspan x="22" y="2989.6"></tspan><tspan x="22" y="3013.3">Q: What does prefetch control?</tspan><tspan x="22" y="3037.1">A: How many unacked messages a consumer may hold at once.</tspan><tspan x="22" y="3060.8"></tspan><tspan x="22" y="3084.6">Q: How do you implement delayed retries without a plugin?</tspan><tspan x="22" y="3108.3">A: Retry queue with TTL whose dead-letter exchange routes back to the main queue.</tspan></text>
+<ellipse cx="-361.9632" cy="1382.04" rx="271.9632" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-361.9632" y="1364.9">DLX</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-361.9632" y="1391.5">Dead-letter exchange: where rejected or</tspan><tspan x="-361.9632" y="1411.5">expired messages are re-routed.</tspan></text>
+<polyline points="-88.0,1382.04 12.0,1382.04" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2242.1968" cy="1100.67" rx="252.19679999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2242.1967999999997" y="1083.5">Prefetch (QoS)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2242.1967999999997" y="1110.1">Max messages delivered to a consumer</tspan><tspan x="2242.1967999999997" y="1130.1">but not yet acked.</tspan></text>
+<polyline points="1988,1100.67 1515.12,1100.67" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

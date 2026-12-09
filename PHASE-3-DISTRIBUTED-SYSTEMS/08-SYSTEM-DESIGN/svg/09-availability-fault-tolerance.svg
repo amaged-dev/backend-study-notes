@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-638 -30 3201 3580" width="3201" height="3580">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-637.5711999999999" y="-30" width="3201.4975999999997" height="3580.5" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Availability &amp; Fault Tolerance — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Things WILL fail. How to define &quot;up&quot;, remove single points of failure, and stop one slow dependency from taking everything down.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Measuring availability: SLI, SLO, SLA, error budget</tspan></text>
+<rect x="0" y="230" width="460" height="187.0" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.9">SLI — what you measure</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="306.9">e.g. % of requests that return</tspan><tspan x="22" y="328.1">non-5xx within 300 ms,</tspan><tspan x="22" y="349.4">measured at the load balancer.</tspan></text>
+<rect x="480" y="230" width="460" height="187.0" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="269.9">SLO — your target</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="306.9">e.g. 99.9% of requests good,</tspan><tspan x="502" y="328.1">over a rolling 30 days.</tspan><tspan x="502" y="349.4">Internal goal the team owns.</tspan></text>
+<rect x="960" y="230" width="460" height="187.0" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="269.9">SLA — a promise with a penalty</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="306.9">Contract with customers: below</tspan><tspan x="982" y="328.1">99.5% → refunds / credits.</tspan><tspan x="982" y="349.4">Set LOWER than the SLO so you</tspan><tspan x="982" y="370.6">notice problems before paying.</tspan></text>
+<rect x="1440" y="230" width="460" height="187.0" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="269.9">Error budget</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="306.9">100% − SLO = allowed failure.</tspan><tspan x="1462" y="328.1">99.9% of 10M requests/month</tspan><tspan x="1462" y="349.4">= 10,000 may fail.</tspan><tspan x="1462" y="370.6">Budget left → ship faster.</tspan><tspan x="1462" y="391.9">Budget gone → freeze risky work.</tspan></text>
+<rect x="0" y="447.0" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="475.5">Availability</tspan></text>
+<rect x="300" y="447.0" width="360" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="480.0" y="475.5">Downtime / year</tspan></text>
+<rect x="660" y="447.0" width="360" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="475.5">Downtime / month</tspan></text>
+<rect x="1020" y="447.0" width="880" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1460.0" y="475.5">What it usually takes</tspan></text>
+<rect x="0" y="493.0" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="521.2">99%</tspan></text>
+<rect x="300" y="493.0" width="360" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="480.0" y="521.2">~3.7 days</tspan></text>
+<rect x="660" y="493.0" width="360" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="521.2">~7.3 hours</tspan></text>
+<rect x="1020" y="493.0" width="880" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1459.9999999999998" y="521.2">one server, manual fixes</tspan></text>
+<rect x="0" y="539.0" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="567.2">99.9%</tspan></text>
+<rect x="300" y="539.0" width="360" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="480.0" y="567.2">~8.8 hours</tspan></text>
+<rect x="660" y="539.0" width="360" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="567.2">~44 minutes</tspan></text>
+<rect x="1020" y="539.0" width="880" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1460.0" y="567.2">redundant servers, automated deploys, on-call</tspan></text>
+<rect x="0" y="585.0" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="613.2">99.99%</tspan></text>
+<rect x="300" y="585.0" width="360" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="480.00000000000006" y="613.2">~53 minutes</tspan></text>
+<rect x="660" y="585.0" width="360" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="613.2">~4.4 minutes</tspan></text>
+<rect x="1020" y="585.0" width="880" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1460.0" y="613.2">automatic failover everywhere, no human in the loop</tspan></text>
+<rect x="0" y="631.0" width="300" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="659.2">99.999%</tspan></text>
+<rect x="300" y="631.0" width="360" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="480.0" y="659.2">~5 minutes</tspan></text>
+<rect x="660" y="631.0" width="360" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="659.2">~26 seconds</tspan></text>
+<rect x="1020" y="631.0" width="880" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1460.0" y="659.2">multi-region + heavy automation; very expensive, rarely needed</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="0" y="710.0">Why chained dependencies hurt: if a request needs 3 services each at 99.9%, it works only when all 3 do → 0.999³ ≈ 99.7%. Every hard dependency lowers YOUR availability.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="790.1">2. Remove single points of failure (redundancy)</tspan></text>
+<rect x="0" y="819.75" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="847.0">Component</tspan></text>
+<rect x="340" y="819.75" width="700" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="690.0" y="847.0">Single point of failure when…</tspan></text>
+<rect x="1040" y="819.75" width="860" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1470.0" y="847.0">Make it redundant with</tspan></text>
+<rect x="0" y="863.75" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="890.6">App servers</tspan></text>
+<rect x="340" y="863.75" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="690.0" y="890.6">only one instance</tspan></text>
+<rect x="1040" y="863.75" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1470.0" y="890.6">N stateless instances behind a LB (→ 04, 05)</tspan></text>
+<rect x="0" y="907.75" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="934.6">Load balancer</tspan></text>
+<rect x="340" y="907.75" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="690.0" y="934.6">one LB machine</tspan></text>
+<rect x="1040" y="907.75" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1470.0" y="934.6">active-passive pair or a managed multi-AZ LB (→ 04)</tspan></text>
+<rect x="0" y="951.75" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="978.6">Database</tspan></text>
+<rect x="340" y="951.75" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="690.0" y="978.6">one primary, no replica</tspan></text>
+<rect x="1040" y="951.75" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1470.0" y="978.6">replica set / standby + automatic failover (→ DATABASE 09)</tspan></text>
+<rect x="0" y="995.75" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="1022.6">Cache</tspan></text>
+<rect x="340" y="995.75" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="690.0" y="1022.6">app can&#x27;t work without Redis</tspan></text>
+<rect x="1040" y="995.75" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1470.0" y="1022.6">Redis replicas + app falls back to the DB (section 4)</tspan></text>
+<rect x="0" y="1039.75" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="1066.6">Availability zone</tspan></text>
+<rect x="340" y="1039.75" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="690.0" y="1066.6">everything in one data center</tspan></text>
+<rect x="1040" y="1039.75" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1470.0" y="1066.6">spread instances over 2–3 zones</tspan></text>
+<rect x="0" y="1083.75" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="1110.6">Region</tspan></text>
+<rect x="340" y="1083.75" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="690.0" y="1110.6">the whole cloud region is down</tspan></text>
+<rect x="1040" y="1083.75" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1470.0" y="1110.6">multi-region (costly; only if the SLO needs it)</tspan></text>
+<rect x="0" y="1127.75" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="1154.6">People / config</tspan></text>
+<rect x="340" y="1127.75" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="690.0" y="1154.6">one person knows how to deploy</tspan></text>
+<rect x="1040" y="1127.75" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1470.0" y="1154.6">runbooks, automation, infrastructure as code</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1262.2">3. Cascading failure: how one slow service takes everything down</tspan></text>
+<rect x="0" y="1291.75" width="350" height="110" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="175.0" y="1342.0">Payment API gets slow</tspan><tspan x="175.0" y="1362.0">(5 s instead of 200 ms)</tspan></text>
+<polyline points="353,1346.75 382,1346.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="385" y="1291.75" width="350" height="110" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="560.0" y="1332.0">Your requests wait</tspan><tspan x="560.0" y="1352.0">5 s each, holding</tspan><tspan x="560.0" y="1372.0">threads / connections</tspan></text>
+<polyline points="738,1346.75 767,1346.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="770" y="1291.75" width="350" height="110" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="945.0" y="1342.0">Pools fill up; new</tspan><tspan x="945.0" y="1362.0">requests queue</tspan></text>
+<polyline points="1123,1346.75 1152,1346.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1155" y="1291.75" width="350" height="110" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1330.0" y="1332.0">Your service stops</tspan><tspan x="1330.0" y="1352.0">answering EVERYTHING,</tspan><tspan x="1330.0" y="1372.0">even unrelated pages</tspan></text>
+<polyline points="1508,1346.75 1537,1346.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1540" y="1291.75" width="350" height="110" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1715.0" y="1342.0">Callers of your service</tspan><tspan x="1715.0" y="1362.0">now wait too → spread</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1439.8">The dependency didn&#x27;t even fail, it only got slow. Slow is often worse than down: a fast failure frees resources, a slow one holds them.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1519.9">4. The defenses</tspan></text>
+<rect x="0" y="1549.5" width="620" height="208.25" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1589.3">① Timeouts (always)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1626.4">Every network call gets a deadline</tspan><tspan x="22" y="1647.7">(e.g. 2 s), so a slow dependency can hold</tspan><tspan x="22" y="1668.9">resources only that long.</tspan><tspan x="22" y="1690.2">Default in many HTTP clients = no timeout</tspan><tspan x="22" y="1711.4">→ a request can hang forever.</tspan><tspan x="22" y="1732.7">Set timeout &lt; caller&#x27;s timeout.</tspan></text>
+<rect x="640" y="1549.5" width="620" height="208.25" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1589.3">② Retries with backoff + jitter</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1626.4">Retry only idempotent / safe calls (→ 08),</tspan><tspan x="662" y="1647.7">and only on errors that may pass</tspan><tspan x="662" y="1668.9">(timeout, 503), not on 400.</tspan><tspan x="662" y="1690.2">Limit attempts (e.g. 3).</tspan><tspan x="662" y="1711.4">Danger (retry storm): 3 layers × 3 retries</tspan><tspan x="662" y="1732.7">= 27× load on a struggling service.</tspan></text>
+<rect x="1280" y="1549.5" width="620" height="208.25" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1589.3">③ Circuit breaker</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1626.4">After many failures, stop calling the</tspan><tspan x="1302" y="1647.7">dependency for a while and fail fast.</tspan><tspan x="1302" y="1668.9">Why: frees your resources AND gives</tspan><tspan x="1302" y="1690.2">the dependency room to recover instead</tspan><tspan x="1302" y="1711.4">of being hammered.</tspan></text>
+<rect x="60" y="1777.75" width="360" height="90" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="240.0" y="1817.3">CLOSED</tspan><tspan x="240.0" y="1839.8">calls go through</tspan></text>
+<rect x="620" y="1777.75" width="360" height="90" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="800.0" y="1817.3">OPEN</tspan><tspan x="800.0" y="1839.8">fail fast, no calls</tspan></text>
+<rect x="1180" y="1777.75" width="360" height="90" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1360.0" y="1817.3">HALF-OPEN</tspan><tspan x="1360.0" y="1839.8">let 1 test call through</tspan></text>
+<polyline points="424,1807.75 616,1807.75" fill="none" stroke="#e03131" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#e03131" text-anchor="middle" opacity="1.0"><tspan x="520.0" y="1799.2">failures &gt; threshold</tspan></text>
+<polyline points="984,1807.75 1176,1807.75" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="1080.0" y="1799.2">after cooldown (e.g. 30 s)</tspan></text>
+<polyline points="1176,1847.75 984,1847.75" fill="none" stroke="#e03131" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1000" y="1870.0">test fails → OPEN</tspan></text>
+<polyline points="1300,1871.75 1300,1907.75" fill="none" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<polyline points="1300,1907.75 240,1907.75" fill="none" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<polyline points="240,1907.75 240,1871.75" fill="none" stroke="#2f9e44" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="620" y="1928.0">test succeeds → CLOSED</tspan></text>
+<rect x="0" y="1957.75" width="620" height="187.0" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1997.6">④ Bulkheads</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2034.7">Separate pools per dependency: payment</tspan><tspan x="22" y="2055.9">calls get max 20 connections, search</tspan><tspan x="22" y="2077.2">gets its own 20.</tspan><tspan x="22" y="2098.4">Why: if payment hangs, it can only use</tspan><tspan x="22" y="2119.7">up ITS pool, not the whole service.</tspan></text>
+<rect x="640" y="1957.75" width="620" height="187.0" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1997.6">⑤ Graceful degradation / fallbacks</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="2034.7">Recommendations down → show bestsellers.</tspan><tspan x="662" y="2055.9">Redis down → read from the DB (slower).</tspan><tspan x="662" y="2077.2">Reviews down → page loads without them.</tspan><tspan x="662" y="2098.4">Decide per feature: what is the</tspan><tspan x="662" y="2119.7">&quot;good enough&quot; answer?</tspan></text>
+<rect x="1280" y="1957.75" width="620" height="187.0" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1997.6">⑥ Load shedding</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="2034.7">When overloaded, reject some requests</tspan><tspan x="1302" y="2055.9">fast (503 / 429) instead of serving all</tspan><tspan x="1302" y="2077.2">slowly. Drop low-priority traffic first</tspan><tspan x="1302" y="2098.4">(analytics) to keep checkout working.</tspan><tspan x="1302" y="2119.7">A fast &quot;no&quot; beats a timeout.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2235.2">5. Deploys and testing failure</tspan></text>
+<rect x="0" y="2264.75" width="620" height="208.25" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2304.6">Safe deploys</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2341.7">Most outages follow a change.</tspan><tspan x="22" y="2362.9">• Rolling: replace instances a few at a time</tspan><tspan x="22" y="2384.2">• Blue-green: switch traffic to a full new</tspan><tspan x="22" y="2405.4">   copy; switch back instantly if bad</tspan><tspan x="22" y="2426.7">• Canary: 5% of traffic first, watch errors,</tspan><tspan x="22" y="2447.9">   then 100%</tspan></text>
+<rect x="640" y="2264.75" width="620" height="208.25" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="2304.6">Health of the DB connection</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="2341.7">Retry the connection on startup with</tspan><tspan x="662" y="2362.9">backoff; don&#x27;t crash-loop.</tspan><tspan x="662" y="2384.2">On failover the driver reconnects</tspan><tspan x="662" y="2405.4">(→ DATABASE 09): make sure your</tspan><tspan x="662" y="2426.7">timeouts allow those few seconds.</tspan></text>
+<rect x="1280" y="2264.75" width="620" height="208.25" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="2304.6">Practice failure</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="2341.7">Kill an instance on purpose in staging.</tspan><tspan x="1302" y="2362.9">Cut the network to Redis. Watch what</tspan><tspan x="1302" y="2384.2">users see. Chaos engineering does this</tspan><tspan x="1302" y="2405.4">continuously, so recovery paths are</tspan><tspan x="1302" y="2426.7">tested before a real incident.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2563.4">6. Trade-offs</tspan></text>
+<rect x="0" y="2593.0" width="920" height="323.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2630.8">⚖ Trade-off: Higher availability target</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2671.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2698.1">Fewer and shorter outages; happier users and customers</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2734.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2761.6">Each extra 9 needs more redundancy, automation, on-call</tspan><tspan x="40" y="2784.1">and often multi-region → cost grows much faster than uptime</tspan><tspan x="40" y="2806.6">Stricter SLO = less room to ship changes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2843.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2870.1">Set the SLO from what users actually need (an admin panel</tspan><tspan x="40" y="2892.6">isn&#x27;t checkout); spend the error budget on shipping</tspan></text>
+<rect x="980" y="2593.0" width="920" height="323.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2630.8">⚖ Trade-off: Retries</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2671.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2698.1">Hide short blips (a dropped connection, a failover)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2734.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2761.6">Multiply load during real outages (retry storms)</tspan><tspan x="1020" y="2784.1">Retrying non-idempotent calls → duplicates (double charge)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2820.5">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2847.6">Retry at ONE layer, idempotent calls only, max ~3 with</tspan><tspan x="1020" y="2870.1">backoff + jitter, and stop when the circuit breaker is open</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="3006.4">7. Test yourself</tspan></text>
+<rect x="0" y="3036.0" width="1900" height="484.5" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3075.8">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3114.8">Q: SLO vs SLA?</tspan><tspan x="22" y="3138.6">A: SLO is the internal target; SLA is the contract with a penalty, set lower than the SLO.</tspan><tspan x="22" y="3162.3"></tspan><tspan x="22" y="3186.1">Q: Three services at 99.9% in a chain: what&#x27;s the total?</tspan><tspan x="22" y="3209.8">A: About 99.7%, because all three must work.</tspan><tspan x="22" y="3233.6"></tspan><tspan x="22" y="3257.3">Q: Why can a slow dependency be worse than a dead one?</tspan><tspan x="22" y="3281.1">A: Slow calls hold threads and connections until pools run out; a fast failure frees them.</tspan><tspan x="22" y="3304.8"></tspan><tspan x="22" y="3328.6">Q: What does a circuit breaker do?</tspan><tspan x="22" y="3352.3">A: After repeated failures it fails fast without calling, then lets a test call through to see if the dependency recovered.</tspan><tspan x="22" y="3376.1"></tspan><tspan x="22" y="3399.8">Q: What is a bulkhead?</tspan><tspan x="22" y="3423.6">A: Separate resource pools per dependency, so one failing dependency can&#x27;t use up everything.</tspan><tspan x="22" y="3447.3"></tspan><tspan x="22" y="3471.1">Q: Why can retries make an outage worse?</tspan><tspan x="22" y="3494.8">A: Each layer multiplies requests to an already overloaded service (retry storm).</tspan></text>
+<ellipse cx="-348.78559999999993" cy="262.26" rx="258.78559999999993" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-348.7855999999999" y="245.1">SLI / SLO / SLA</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-348.78559999999993" y="271.7">Service Level Indicator / Objective /</tspan><tspan x="-348.78559999999993" y="291.7">Agreement.</tspan></text>
+<polyline points="-88.0,262.26 12.0,262.26" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-342.19679999999994" cy="2421.04" rx="252.19679999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-342.1967999999999" y="2403.9">Canary</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-342.19679999999994" y="2430.5">Release to a small slice of traffic</tspan><tspan x="-342.19679999999994" y="2450.5">first, like a canary in a coal mine.</tspan></text>
+<polyline points="-87.99999999999994,2421.04 12.0,2421.04" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2248.7856" cy="365.04" rx="258.78559999999993" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2248.7855999999997" y="347.9">Error budget</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2248.7855999999997" y="374.5">The amount of failure the SLO allows;</tspan><tspan x="2248.7855999999997" y="394.5">spent by incidents and risky changes.</tspan></text>
+<polyline points="1988,365.04 1730.36,365.04" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2261.9632" cy="1149.675" rx="271.9632" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2261.9632" y="1132.5">Runbook / IaC</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2261.9632" y="1159.1">Runbook: step-by-step fix guide.</tspan><tspan x="2261.9632" y="1179.1">IaC: infra defined in code (Terraform).</tspan></text>
+<polyline points="1988,1149.675 1673.3999999999999,1149.675" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2235.608" cy="1705.79" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2235.608" y="1688.6">Fail fast</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2235.608" y="1715.2">Return an error immediately instead</tspan><tspan x="2235.608" y="1735.2">of waiting for a timeout.</tspan></text>
+<polyline points="1988,1705.79 1491.48,1705.79" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2248.7856" cy="2357.29" rx="258.78559999999993" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2248.7855999999997" y="2340.1">Chaos engineering</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2248.7855999999997" y="2366.7">Injecting failures on purpose to test</tspan><tspan x="2248.7855999999997" y="2386.7">that the system recovers.</tspan></text>
+<polyline points="1988,2357.29 1668.96,2357.29" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

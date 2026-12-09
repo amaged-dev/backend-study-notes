@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2594 3133" width="2594" height="3133">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2593.9264" height="3132.75" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Transactions, Consistency &amp; MongoDB in Production — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">When you really need multi-document transactions, read / write concerns, change streams, Mongoose gotchas, and the tools that find slow queries.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Do you even need a transaction?</tspan></text>
+<rect x="0" y="230" width="920" height="193.25" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.9">Usually NOT</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="305.0">One document = atomic already:</tspan><tspan x="22" y="323.8">• stock decrement with a condition ($inc + filter)</tspan><tspan x="22" y="342.5">• order with embedded items + totals</tspan><tspan x="22" y="361.2">• findOneAndUpdate to claim / reserve</tspan><tspan x="22" y="380.0"></tspan><tspan x="22" y="398.8">Good modeling removes most transaction needs.</tspan></text>
+<rect x="980" y="230" width="920" height="193.25" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="269.9">Yes, when several docs must change together</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="305.0">await session.withTransaction(async () =&gt; {</tspan><tspan x="1002" y="323.8">  await Wallets.updateOne({ _id: from, balance: { $gte: amt } },</tspan><tspan x="1002" y="342.5">    { $inc: { balance: -amt } }, { session });</tspan><tspan x="1002" y="361.2">  await Wallets.updateOne({ _id: to }, { $inc: { balance: amt } }, { session });</tspan><tspan x="1002" y="380.0">  await Ledger.insertOne({ from, to, amt }, { session });</tspan><tspan x="1002" y="398.8">});   // retries TransientTransactionError for you</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="513.6">2. Transaction rules from the docs</tspan></text>
+<rect x="0" y="543.25" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="571.1">Rule</tspan></text>
+<rect x="760" y="543.25" width="1140" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1330.0" y="571.1">Why it matters</tspan></text>
+<rect x="0" y="589.25" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="616.8">Default max lifetime: 60 seconds</tspan></text>
+<rect x="760" y="589.25" width="1140" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1330.0" y="616.8">longer ones are aborted; keep them short (no HTTP calls inside)</tspan></text>
+<rect x="0" y="635.25" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="662.8">Lock wait default: 5 ms, then abort</tspan></text>
+<rect x="760" y="635.25" width="1140" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1330.0" y="662.8">contention aborts transactions → you must retry the whole thing</tspan></text>
+<rect x="0" y="681.25" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="708.8">Write conflict with another write → abort</tspan></text>
+<rect x="760" y="681.25" width="1140" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1330.0" y="708.8">retry; hot documents in transactions = many aborts</tspan></text>
+<rect x="0" y="727.25" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="754.8">Reads use a snapshot</tspan></text>
+<rect x="760" y="727.25" width="1140" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1330.0" y="754.8">you may not see writes committed after the transaction started</tspan></text>
+<rect x="0" y="773.25" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="800.8">Big transactions pressure the WiredTiger cache</tspan></text>
+<rect x="760" y="773.25" width="1140" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1330.0000000000002" y="800.8">TransactionTooLargeForCache; split into smaller units</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="0" y="852.3">Never call external APIs (payments, email) inside a transaction: on retry they&#x27;d run twice. Use the outbox pattern (→ 05-DATABASE 08).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="932.4">3. Write concern and read concern / preference</tspan></text>
+<rect x="0" y="962.0" width="420" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="989.9">Setting</tspan></text>
+<rect x="420" y="962.0" width="560" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="700.0" y="989.9">Value</tspan></text>
+<rect x="980" y="962.0" width="920" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1440.0" y="989.9">Effect</tspan></text>
+<rect x="0" y="1008.0" width="420" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="1035.5">writeConcern</tspan></text>
+<rect x="420" y="1008.0" width="560" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="700.0" y="1035.5">w: &#x27;majority&#x27; (default in recent versions)</tspan></text>
+<rect x="980" y="1008.0" width="920" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1440.0" y="1035.5">acknowledged after most replica set members have it → survives failover</tspan></text>
+<rect x="0" y="1054.0" width="420" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="1081.5">writeConcern</tspan></text>
+<rect x="420" y="1054.0" width="560" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="700.0" y="1081.5">w: 1</tspan></text>
+<rect x="980" y="1054.0" width="920" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1440.0" y="1081.5">faster, but a failover can roll the write back</tspan></text>
+<rect x="0" y="1100.0" width="420" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="1127.5">readConcern</tspan></text>
+<rect x="420" y="1100.0" width="560" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="700.0" y="1127.5">&#x27;majority&#x27;</tspan></text>
+<rect x="980" y="1100.0" width="920" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1440.0" y="1127.5">only data that can&#x27;t be rolled back</tspan></text>
+<rect x="0" y="1146.0" width="420" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="1173.5">readPreference</tspan></text>
+<rect x="420" y="1146.0" width="560" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="700.0" y="1173.5">primary (default)</tspan></text>
+<rect x="980" y="1146.0" width="920" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1440.0" y="1173.5">read-your-writes; all load on the primary</tspan></text>
+<rect x="0" y="1192.0" width="420" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="1219.5">readPreference</tspan></text>
+<rect x="420" y="1192.0" width="560" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="700.0000000000001" y="1219.5">secondaryPreferred</tspan></text>
+<rect x="980" y="1192.0" width="920" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1440.0" y="1219.5">offload reports / analytics; data can lag (seconds)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1328.4">4. Mongoose gotchas</tspan></text>
+<rect x="0" y="1358.0" width="460" height="180.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1397.8">Update validators</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1434.0">updateOne / findOneAndUpdate</tspan><tspan x="22" y="1454.0">don&#x27;t run schema validators</tspan><tspan x="22" y="1474.0">unless runValidators: true.</tspan><tspan x="22" y="1494.0">Document middleware (save)</tspan><tspan x="22" y="1514.0">doesn&#x27;t run on updateMany.</tspan></text>
+<rect x="480" y="1358.0" width="460" height="180.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1397.8">No casting in aggregate</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1434.0">&#x27;6650a1…&#x27; string ≠ ObjectId in</tspan><tspan x="502" y="1454.0">$match. Cast with</tspan><tspan x="502" y="1474.0">new Types.ObjectId(id) and</tspan><tspan x="502" y="1494.0">real Date objects.</tspan></text>
+<rect x="960" y="1358.0" width="460" height="180.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1397.8">lean() for reads</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1434.0">Full documents are heavy</tspan><tspan x="982" y="1454.0">(change tracking, getters).</tspan><tspan x="982" y="1474.0">Use .lean() for read-only</tspan><tspan x="982" y="1494.0">endpoints; no save() then.</tspan></text>
+<rect x="1440" y="1358.0" width="460" height="180.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1397.8">populate costs</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1434.0">One extra query per populated</tspan><tspan x="1462" y="1454.0">path (with $in). Nested</tspan><tspan x="1462" y="1474.0">populate = more queries.</tspan><tspan x="1462" y="1494.0">Select only needed fields.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1629.2">5. Change streams</tspan></text>
+<rect x="0" y="1658.75" width="920" height="174.5" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1698.6">Watch changes in real time</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1733.8">const cs = Orders.watch(</tspan><tspan x="22" y="1752.5">  [{ $match: { operationType: { $in: [&#x27;insert&#x27;, &#x27;update&#x27;] } } }],</tspan><tspan x="22" y="1771.2">  { fullDocument: &#x27;updateLookup&#x27;, resumeAfter: savedToken });</tspan><tspan x="22" y="1790.0">for await (const ch of cs) { await handle(ch); await saveToken(ch._id); }</tspan></text>
+<rect x="980" y="1658.75" width="920" height="174.5" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1698.6">Use for</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1733.8">• syncing a search index (→ 07-SEARCH 05)</tspan><tspan x="1002" y="1752.5">• cache invalidation, notifications, audit</tspan><tspan x="1002" y="1771.2"></tspan><tspan x="1002" y="1790.0">Needs a replica set. Resume tokens work only while the</tspan><tspan x="1002" y="1808.8">oplog still has that point; handlers must be idempotent.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1923.7">6. Finding slow queries</tspan></text>
+<rect x="0" y="1953.25" width="620" height="165.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1993.1">Slow query log / profiler</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2030.2">Queries above slowms (100 ms by default)</tspan><tspan x="22" y="2051.4">are logged; the profiler (level 1) stores</tspan><tspan x="22" y="2072.7">them in system.profile. Look at</tspan><tspan x="22" y="2093.9">planSummary: COLLSCAN, SORT.</tspan></text>
+<rect x="640" y="1953.25" width="620" height="165.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1993.1">Atlas tools</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="2030.2">Query Profiler and Performance Advisor</tspan><tspan x="662" y="2051.4">suggest indexes from real slow queries;</tspan><tspan x="662" y="2072.7">review them against your ESR design</tspan><tspan x="662" y="2093.9">before creating.</tspan></text>
+<rect x="1280" y="1953.25" width="620" height="165.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1993.1">Metrics to watch</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="2030.2">Query targeting (scanned / returned),</tspan><tspan x="1302" y="2051.4">cache usage, replication lag, connections,</tspan><tspan x="1302" y="2072.7">operation latency p95 / p99.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2209.4">7. Trade-offs</tspan></text>
+<rect x="0" y="2239.0" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2276.8">⚖ Trade-off: Multi-document transactions</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2317.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2344.1">All-or-nothing across documents and collections</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2380.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2407.6">Slower, can abort on conflicts (must retry), 60 s limit, more</tspan><tspan x="40" y="2430.1">cache pressure</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2466.5">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2493.6">Model for single-document atomicity first; use transactions for</tspan><tspan x="40" y="2516.1">the few flows that truly span documents (money)</tspan></text>
+<rect x="980" y="2239.0" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2276.8">⚖ Trade-off: Reading from secondaries</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2317.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2344.1">Offloads the primary</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2380.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2407.6">Stale reads; user may not see their own write</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2444.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2471.1">Secondaries for reports / analytics; primary for anything</tspan><tspan x="1020" y="2493.6">the user just changed</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2629.9">8. Test yourself</tspan></text>
+<rect x="0" y="2659.5" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2699.3">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2738.3">Q: When don&#x27;t you need a transaction in MongoDB?</tspan><tspan x="22" y="2762.1">A: When the change fits in one document: single-document writes are atomic.</tspan><tspan x="22" y="2785.8"></tspan><tspan x="22" y="2809.6">Q: Default transaction lifetime limit?</tspan><tspan x="22" y="2833.3">A: 60 seconds.</tspan><tspan x="22" y="2857.1"></tspan><tspan x="22" y="2880.8">Q: Why no payment API calls inside a transaction?</tspan><tspan x="22" y="2904.6">A: Transactions retry; the external call would run twice. Use the outbox.</tspan><tspan x="22" y="2928.3"></tspan><tspan x="22" y="2952.1">Q: Does updateOne run Mongoose validators by default?</tspan><tspan x="22" y="2975.8">A: No, only with runValidators: true.</tspan><tspan x="22" y="2999.6"></tspan><tspan x="22" y="3023.3">Q: Where do you find slow queries?</tspan><tspan x="22" y="3047.1">A: Slow query log / profiler (slowms), Atlas Query Profiler and Performance Advisor.</tspan></text>
+<ellipse cx="2261.9632" cy="1785.05" rx="271.9632" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2261.9632" y="1767.9">Oplog</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2261.9632" y="1794.5">The replica set&#x27;s log of recent writes;</tspan><tspan x="2261.9632" y="1814.5">change streams read it.</tspan></text>
+<polyline points="1988,1785.05 1483.8,1785.05" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2554 2418" width="2554" height="2418">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2554.3936" height="2418.0" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Code Review — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">What to look for (in order of importance), how to write comments people act on, how to make your own PRs easy to review, and keeping reviews fast.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Review in this order</tspan></text>
+<rect x="0" y="230" width="90" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="45.0" y="260.9">#</tspan></text>
+<rect x="90" y="230" width="520" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="350.0" y="260.9">Look at</tspan></text>
+<rect x="610" y="230" width="1290" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1255.0" y="260.9">Questions</tspan></text>
+<rect x="0" y="282" width="90" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="45.0" y="312.6">1</tspan></text>
+<rect x="90" y="282" width="520" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="350.0" y="312.6">Correctness &amp; data</tspan></text>
+<rect x="610" y="282" width="1290" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1255.0" y="303.8">does it do what the ticket says? edge cases, nulls, time zones, money rounding,</tspan><tspan x="1255.0" y="321.3">concurrency (two requests at once), idempotency on retries</tspan></text>
+<rect x="0" y="334" width="90" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="45.0" y="364.6">2</tspan></text>
+<rect x="90" y="334" width="520" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="350.0" y="364.6">Security</tspan></text>
+<rect x="610" y="334" width="1290" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1255.0" y="364.6">auth + ownership checks, input validation, secrets, PII in logs (→ 04-SECURITY 06 checklist)</tspan></text>
+<rect x="0" y="386" width="90" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="45.0" y="416.6">3</tspan></text>
+<rect x="90" y="386" width="520" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="350.0" y="416.6">Failure behaviour</tspan></text>
+<rect x="610" y="386" width="1290" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1255.0" y="416.6">timeouts, retries, partial failures, what the user sees, can it be rolled back?</tspan></text>
+<rect x="0" y="438" width="90" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="45.0" y="468.6">4</tspan></text>
+<rect x="90" y="438" width="520" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="350.0" y="468.6">Data &amp; performance</tspan></text>
+<rect x="610" y="438" width="1290" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1255.0" y="468.6">queries use indexes? N+1? unbounded lists? migrations safe with old code running?</tspan></text>
+<rect x="0" y="490" width="90" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="45.0" y="520.5">5</tspan></text>
+<rect x="90" y="490" width="520" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="349.99999999999994" y="520.5">Design &amp; tests</tspan></text>
+<rect x="610" y="490" width="1290" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1255.0" y="520.5">right layer / module? tests that would fail if the logic broke? readable names?</tspan></text>
+<rect x="0" y="542" width="90" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="45.0" y="572.5">6</tspan></text>
+<rect x="90" y="542" width="520" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="350.0" y="572.5">Style</tspan></text>
+<rect x="610" y="542" width="1290" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1255.0" y="572.5">formatter / linter should catch this, not humans</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="0" y="627.0">Most review time goes to style because it&#x27;s easy to see. The expensive bugs are in rows 1-4.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="707.1">2. Comments people act on</tspan></text>
+<rect x="0" y="736.75" width="920" height="200.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="776.6">Unhelpful</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="812.7">&quot;This is wrong.&quot;</tspan><tspan x="22" y="832.7">&quot;Why did you do it like this??&quot;</tspan><tspan x="22" y="852.7">&quot;I would have used a different approach.&quot;</tspan><tspan x="22" y="872.7">&quot;nit&quot; × 40 on a 50-line PR</tspan></text>
+<rect x="980" y="736.75" width="920" height="200.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="776.6">Helpful</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="812.7">&quot;blocking: two concurrent requests can both pass the stock</tspan><tspan x="1002" y="832.7"> check; can we use findOneAndUpdate with stock: { $gte: qty }</tspan><tspan x="1002" y="852.7"> (or SELECT … FOR UPDATE)?&quot;</tspan><tspan x="1002" y="872.7">&quot;question: is this endpoint also called by the mobile app?</tspan><tspan x="1002" y="892.7"> If so the field rename breaks old versions.&quot;</tspan><tspan x="1002" y="912.7">&quot;nit (non-blocking): could be a Map lookup.&quot;</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="970.5">Label severity (blocking / question / nit), explain the risk, suggest a fix, and praise good things specifically. Review the code, not the person.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1050.7">3. Making your own PRs easy to review</tspan></text>
+<rect x="0" y="1080.25" width="460" height="160.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1120.1">Small</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1156.2">&lt; ~400 lines of real change.</tspan><tspan x="22" y="1176.2">Split refactor and behaviour</tspan><tspan x="22" y="1196.2">change into separate PRs.</tspan><tspan x="22" y="1216.2">Big PRs get rubber-stamped.</tspan></text>
+<rect x="480" y="1080.25" width="460" height="160.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1120.1">Describe it</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1156.2">What and WHY, how you tested,</tspan><tspan x="502" y="1176.2">screenshots / curl output,</tspan><tspan x="502" y="1196.2">risks, rollout and rollback.</tspan><tspan x="502" y="1216.2">Link the ticket / design doc.</tspan></text>
+<rect x="960" y="1080.25" width="460" height="160.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1120.1">Self-review first</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1156.2">Read your own diff in the PR UI</tspan><tspan x="982" y="1176.2">before requesting review:</tspan><tspan x="982" y="1196.2">debug logs, TODOs, commented</tspan><tspan x="982" y="1216.2">code, missing tests.</tspan></text>
+<rect x="1440" y="1080.25" width="460" height="160.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1120.1">Guide the reviewer</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1156.2">Comment on your own PR:</tspan><tspan x="1462" y="1176.2">&quot;start with orders.service.ts&quot;,</tspan><tspan x="1462" y="1196.2">&quot;this part I&#x27;m unsure about&quot;.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1331.4">4. Keeping reviews fast</tspan></text>
+<rect x="0" y="1361.0" width="920" height="208.25" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1400.8">Team habits</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1437.9">• first response within a few working hours</tspan><tspan x="22" y="1459.2">• two review slots per day instead of constant</tspan><tspan x="22" y="1480.4">   interruptions</tspan><tspan x="22" y="1501.7">• author owns the PR: chases reviewers, resolves threads</tspan><tspan x="22" y="1522.9">• disagreements &gt; 2 rounds → short call, then write the</tspan><tspan x="22" y="1544.2">   outcome in the PR</tspan></text>
+<rect x="980" y="1361.0" width="920" height="208.25" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1400.8">Automate the boring parts</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1437.9">• prettier + eslint in CI (no style debates)</tspan><tspan x="1002" y="1459.2">• tsc, tests, coverage diff, secret scanning</tspan><tspan x="1002" y="1480.4">• CODEOWNERS for areas that need specific reviewers</tspan><tspan x="1002" y="1501.7">   (payments, auth, migrations)</tspan><tspan x="1002" y="1522.9">• PR template with the checklist</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1659.7">5. Trade-offs</tspan></text>
+<rect x="0" y="1689.25" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="1727.0">⚖ Trade-off: Strict reviews</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="1767.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1794.3">Fewer bugs reach production; knowledge sharing</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="1830.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1857.8">Slow merges, frustrated authors, huge batched PRs</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="1894.2">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1921.3">Strict on correctness / security / data; relaxed on style</tspan><tspan x="40" y="1943.8">and taste; fast turnaround</tspan></text>
+<rect x="980" y="1689.25" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="1727.0">⚖ Trade-off: Approve with comments</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="1767.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1794.3">Unblocks the author; trust</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="1830.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1857.8">Comments may be ignored</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="1894.2">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1921.3">OK for nits and questions; block only on real risk, and</tspan><tspan x="1020" y="1943.8">say which comments are blocking</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2057.7">6. Interview check</tspan></text>
+<rect x="0" y="2087.25" width="1900" height="270.75" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2127.1">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2166.1">Q: What do you look for first in a code review?</tspan><tspan x="22" y="2189.8">A: Correctness, security, failure behaviour and data / performance before style.</tspan><tspan x="22" y="2213.6"></tspan><tspan x="22" y="2237.3">Q: How do you give critical feedback?</tspan><tspan x="22" y="2261.1">A: Label severity, explain the risk, suggest an alternative, keep it about the code.</tspan><tspan x="22" y="2284.8"></tspan><tspan x="22" y="2308.6">Q: How do you make your PRs easy to review?</tspan><tspan x="22" y="2332.3">A: Small, well-described, self-reviewed, with tests and a rollback note.</tspan></text>
+<ellipse cx="2242.1968" cy="1474.79" rx="252.19679999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2242.1967999999997" y="1457.6">CODEOWNERS</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2242.1967999999997" y="1484.2">File that auto-requests reviews from</tspan><tspan x="2242.1967999999997" y="1504.2">owners of certain paths.</tspan></text>
+<polyline points="1988,1474.79 1516.86,1474.79" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

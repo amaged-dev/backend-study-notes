@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2568 3069" width="2568" height="3069">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2567.5712" height="3068.75" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Real-time: Polling, SSE &amp; WebSockets — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Four ways for the server to push updates, how WebSockets work, and how to run them on more than one server.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. The four options</tspan></text>
+<rect x="0" y="230" width="260" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="263.9"></tspan></text>
+<rect x="260" y="230" width="400" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="460.0" y="263.9">Short polling</tspan></text>
+<rect x="660" y="230" width="400" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="860.0" y="263.9">Long polling</tspan></text>
+<rect x="1060" y="230" width="420" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1270.0" y="263.9">SSE</tspan></text>
+<rect x="1480" y="230" width="420" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0" y="263.9">WebSocket</tspan></text>
+<rect x="0" y="288" width="260" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="321.6">How</tspan></text>
+<rect x="260" y="288" width="400" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="460.0" y="321.6">GET every N s</tspan></text>
+<rect x="660" y="288" width="400" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="860.0" y="312.8">GET held open until</tspan><tspan x="860.0" y="330.3">there&#x27;s news (or timeout)</tspan></text>
+<rect x="1060" y="288" width="420" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1270.0" y="312.8">one GET, server streams</tspan><tspan x="1270.0" y="330.3">events (text/event-stream)</tspan></text>
+<rect x="1480" y="288" width="420" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0" y="312.8">HTTP upgrade → two-way</tspan><tspan x="1690.0" y="330.3">frames on one TCP conn</tspan></text>
+<rect x="0" y="346" width="260" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="379.6">Direction</tspan></text>
+<rect x="260" y="346" width="400" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="460.0" y="379.6">client asks</tspan></text>
+<rect x="660" y="346" width="400" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="860.0" y="379.6">client asks</tspan></text>
+<rect x="1060" y="346" width="420" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1270.0" y="379.6">server → client</tspan></text>
+<rect x="1480" y="346" width="420" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0" y="379.6">both ways</tspan></text>
+<rect x="0" y="404" width="260" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="437.6">Latency</tspan></text>
+<rect x="260" y="404" width="400" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="460.00000000000006" y="437.6">up to N s</tspan></text>
+<rect x="660" y="404" width="400" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="860.0" y="437.6">near real-time</tspan></text>
+<rect x="1060" y="404" width="420" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1270.0" y="437.6">real-time</tspan></text>
+<rect x="1480" y="404" width="420" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0" y="437.6">real-time</tspan></text>
+<rect x="0" y="462" width="260" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="495.6">Server cost</tspan></text>
+<rect x="260" y="462" width="400" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="460.0" y="495.6">many useless requests</tspan></text>
+<rect x="660" y="462" width="400" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="860.0" y="486.8">one open request</tspan><tspan x="860.0" y="504.3">per client</tspan></text>
+<rect x="1060" y="462" width="420" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1270.0000000000002" y="486.8">one open connection</tspan><tspan x="1270.0000000000002" y="504.3">per client</tspan></text>
+<rect x="1480" y="462" width="420" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0000000000002" y="486.8">one open connection</tspan><tspan x="1690.0000000000002" y="504.3">per client</tspan></text>
+<rect x="0" y="520" width="260" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="553.5">Reconnect / resume</tspan></text>
+<rect x="260" y="520" width="400" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="460.0" y="553.5">n/a</tspan></text>
+<rect x="660" y="520" width="400" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="860.0" y="553.5">client loops</tspan></text>
+<rect x="1060" y="520" width="420" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1270.0" y="553.5">built in (Last-Event-ID)</tspan></text>
+<rect x="1480" y="520" width="420" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0" y="553.5">you build it</tspan></text>
+<rect x="0" y="578" width="260" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="130.0" y="611.5">Good for</tspan></text>
+<rect x="260" y="578" width="400" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="460.0" y="611.5">rare updates, simplest</tspan></text>
+<rect x="660" y="578" width="400" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="860.0" y="611.5">fallback, old infra</tspan></text>
+<rect x="1060" y="578" width="420" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1270.0" y="602.8">notifications, AI token</tspan><tspan x="1270.0" y="620.3">streaming, live feeds</tspan></text>
+<rect x="1480" y="578" width="420" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0" y="602.8">chat, collaboration,</tspan><tspan x="1690.0" y="620.3">games, presence</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="669.0">If the client only LISTENS, start with SSE: plain HTTP, reconnect + resume built in. (Browser EventSource can&#x27;t set an Authorization header: use cookies or a fetch-based client.)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="749.1">2. How a WebSocket starts</tspan></text>
+<rect x="0" y="778.75" width="220" height="60" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="110.0" y="815.2">Client</tspan></text>
+<rect x="900" y="778.75" width="220" height="60" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1010.0" y="815.2">Server</tspan></text>
+<polyline points="110,848.75 110,1042.75" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<polyline points="1010,848.75 1010,1042.75" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<polyline points="112,878.75 1008,898.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="560.0" y="870.0">GET /ws  Upgrade: websocket  Sec-WebSocket-Key: …</tspan></text>
+<polyline points="1008,936.75 112,956.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="560.0" y="928.0">101 Switching Protocols  Sec-WebSocket-Accept: …</tspan></text>
+<polyline points="112,994.75 1008,1014.75" fill="none" stroke="#2f9e44" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#2f9e44" text-anchor="middle" opacity="1.0"><tspan x="560.0" y="986.0">frames both ways on the same TCP connection (ws:// over TLS = wss://)</tspan></text>
+<rect x="1250" y="778.75" width="650" height="229.5" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1272" y="818.6">Consequences</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1272" y="855.6">• Starts as HTTP, so it passes through</tspan><tspan x="1272" y="876.9">   LBs that support the Upgrade header</tspan><tspan x="1272" y="898.1">   (ALB, Nginx with proxy_set_header</tspan><tspan x="1272" y="919.4">   Upgrade / Connection).</tspan><tspan x="1272" y="940.6">• After that it&#x27;s ONE long connection</tspan><tspan x="1272" y="961.9">   pinned to ONE Node instance until it</tspan><tspan x="1272" y="983.1">   closes.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1149.2">3. Running on more than one server</tspan></text>
+<rect x="0" y="1238.75" width="230" height="70" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="115.0" y="1279.6">User A</tspan></text>
+<rect x="0" y="1378.75" width="230" height="70" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="115.0" y="1419.6">User B</tspan></text>
+<rect x="380" y="1238.75" width="280" height="70" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="520.0" y="1279.3">Node 1 (A&#x27;s socket)</tspan></text>
+<rect x="380" y="1378.75" width="280" height="70" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="520.0" y="1419.3">Node 2 (B&#x27;s socket)</tspan></text>
+<rect x="820" y="1303.75" width="300" height="80" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="970.0" y="1338.7">Redis pub/sub</tspan><tspan x="970.0" y="1359.9">(or NATS / Kafka)</tspan></text>
+<polyline points="234,1273.75 376,1273.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" marker-start="url(#ah)" opacity="1.0"/>
+<polyline points="234,1413.75 376,1413.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" marker-start="url(#ah)" opacity="1.0"/>
+<polyline points="664,1273.75 816,1328.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="740.0" y="1265.2">publish &#x27;room:42&#x27;</tspan></text>
+<polyline points="816,1358.75 664,1413.75" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="740.0" y="1350.2">deliver</tspan></text>
+<rect x="1200" y="1178.75" width="700" height="293.25" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1222" y="1218.6">Why you need a broker</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1222" y="1255.7">A sends a chat message to room 42 over its</tspan><tspan x="1222" y="1276.9">socket on Node 1. B is connected to Node 2.</tspan><tspan x="1222" y="1298.2">Node 1 can&#x27;t write to a socket it doesn&#x27;t</tspan><tspan x="1222" y="1319.4">own, so it PUBLISHES; every instance</tspan><tspan x="1222" y="1340.7">subscribed to room:42 pushes to its local</tspan><tspan x="1222" y="1361.9">sockets. (Socket.IO: the Redis adapter.)</tspan><tspan x="1222" y="1383.2"></tspan><tspan x="1222" y="1404.4">Pub/sub is fire-and-forget: users offline at</tspan><tspan x="1222" y="1425.7">that moment miss it → store messages in the</tspan><tspan x="1222" y="1446.9">DB first, push second.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1569.2">4. Production rules</tspan></text>
+<rect x="0" y="1598.75" width="460" height="200.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1638.6">Heartbeats</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1674.7">Proxies kill idle connections</tspan><tspan x="22" y="1694.7">(ALB default 60 s). Ping every</tspan><tspan x="22" y="1714.7">~25-30 s; drop sockets that</tspan><tspan x="22" y="1734.7">miss pongs, or you leak</tspan><tspan x="22" y="1754.7">&quot;zombie&quot; connections.</tspan></text>
+<rect x="480" y="1598.75" width="460" height="200.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1638.6">Reconnect + catch up</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1674.7">Connections WILL drop (deploys,</tspan><tspan x="502" y="1694.7">mobile). Client reconnects with</tspan><tspan x="502" y="1714.7">backoff + jitter, sends its last</tspan><tspan x="502" y="1734.7">seen message id, server sends</tspan><tspan x="502" y="1754.7">what was missed.</tspan></text>
+<rect x="960" y="1598.75" width="460" height="200.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1638.6">Auth</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1674.7">Authenticate on connect (cookie</tspan><tspan x="982" y="1694.7">or short-lived ticket). Avoid long-</tspan><tspan x="982" y="1714.7">lived tokens in the URL: they end</tspan><tspan x="982" y="1734.7">up in logs. Re-check permissions</tspan><tspan x="982" y="1754.7">per room, and when tokens expire.</tspan></text>
+<rect x="1440" y="1598.75" width="460" height="200.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1638.6">Deploys &amp; backpressure</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1674.7">A restart drops every socket at</tspan><tspan x="1462" y="1694.7">once → thundering herd of</tspan><tspan x="1462" y="1714.7">reconnects (jitter helps). Slow</tspan><tspan x="1462" y="1734.7">clients: watch ws.bufferedAmount</tspan><tspan x="1462" y="1754.7">and drop them instead of</tspan><tspan x="1462" y="1774.7">buffering in memory.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1889.9">5. SSE in Node (the simplest push)</tspan></text>
+<rect x="0" y="1919.5" width="1900" height="206.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1951.8">app.get(&#x27;/events&#x27;, (req, res) =&gt; {</tspan><tspan x="22" y="1970.5">  res.writeHead(200, { &#x27;Content-Type&#x27;: &#x27;text/event-stream&#x27;, &#x27;Cache-Control&#x27;: &#x27;no-cache&#x27;, Connection: &#x27;keep-alive&#x27; });</tspan><tspan x="22" y="1989.2">  const send = (id, data) =&gt; res.write(`id: ${id}\ndata: ${JSON.stringify(data)}\n\n`);</tspan><tspan x="22" y="2008.0">  const lastId = req.headers[&#x27;last-event-id&#x27;];          // sent automatically by the browser after a reconnect</tspan><tspan x="22" y="2026.8">  replayMissedSince(lastId, send);</tspan><tspan x="22" y="2045.5">  const unsub = bus.subscribe(req.user.id, send);</tspan><tspan x="22" y="2064.2">  const ping = setInterval(() =&gt; res.write(&#x27;: ping\n\n&#x27;), 25_000);   // comment line = heartbeat</tspan><tspan x="22" y="2083.0">  req.on(&#x27;close&#x27;, () =&gt; { clearInterval(ping); unsub(); });       // always clean up, or you leak listeners</tspan><tspan x="22" y="2101.8">});</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2216.7">6. Trade-offs</tspan></text>
+<rect x="0" y="2246.25" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2284.1">⚖ Trade-off: WebSockets</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2324.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2351.3">Two-way, low overhead per message, true real-time</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2387.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2414.8">Stateful connections: sticky to one instance, harder deploys</tspan><tspan x="40" y="2437.3">and scaling, custom reconnect / auth / resume logic</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2473.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2500.8">Use when the client SENDS often (chat, collaboration);</tspan><tspan x="40" y="2523.3">managed services (Pusher, Ably, API Gateway WS) to offload</tspan></text>
+<rect x="980" y="2246.25" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2284.1">⚖ Trade-off: Polling</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2324.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2351.3">Stateless, cacheable, works everywhere, trivial to scale</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2387.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2414.8">Wasted requests; latency up to the interval; many clients</tspan><tspan x="1020" y="2437.3">polling fast = real load</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2473.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2500.8">Fine for slow-changing data (order status every 10-30 s)</tspan><tspan x="1020" y="2523.3">or as a fallback</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2637.2">7. Test yourself</tspan></text>
+<rect x="0" y="2666.75" width="1900" height="342.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2706.6">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2745.6">Q: Client only needs to receive updates. WebSocket or SSE?</tspan><tspan x="22" y="2769.3">A: SSE: plain HTTP, built-in reconnect and resume with Last-Event-ID.</tspan><tspan x="22" y="2793.1"></tspan><tspan x="22" y="2816.8">Q: Two users on different Node instances in one chat room. How do messages reach both?</tspan><tspan x="22" y="2840.6">A: Publish via a broker (Redis pub/sub); each instance pushes to its own sockets.</tspan><tspan x="22" y="2864.3"></tspan><tspan x="22" y="2888.1">Q: Why send heartbeats?</tspan><tspan x="22" y="2911.8">A: Proxies close idle connections, and to detect dead clients and free their resources.</tspan><tspan x="22" y="2935.6"></tspan><tspan x="22" y="2959.3">Q: A deploy restarts all servers. What happens to sockets, and how do you soften it?</tspan><tspan x="22" y="2983.1">A: All drop and reconnect at once; jittered backoff, gradual rollout.</tspan></text>
+<ellipse cx="2248.7856" cy="1250.04" rx="258.78559999999993" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2248.7855999999997" y="1232.9">Pub/sub</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2248.7855999999997" y="1259.5">Publish/subscribe: senders publish to</tspan><tspan x="2248.7855999999997" y="1279.5">a channel, all subscribers get it.</tspan></text>
+<polyline points="1988,1250.04 1648.12,1250.04" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2235.608" cy="1709.42" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2235.608" y="1692.3">Jitter</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2235.608" y="1718.9">A random delay so clients don&#x27;t all</tspan><tspan x="2235.608" y="1738.9">retry at the same moment.</tspan></text>
+<polyline points="1988,1709.42 1761.68,1709.42" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

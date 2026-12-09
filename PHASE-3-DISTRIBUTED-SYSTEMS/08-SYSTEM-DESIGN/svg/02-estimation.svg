@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-690 -30 3215 3921" width="3215" height="3921">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-690.2815999999999" y="-30" width="3214.6751999999997" height="3921.25" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Back-of-the-Envelope Estimation — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Rough numbers in 3 minutes that decide the architecture: one server or fifty, RAM or disk, database or object storage.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Why estimate at all</tspan></text>
+<rect x="0" y="230" width="620" height="148.25" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.9">Numbers pick the design</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="307.9">40 writes/s → one database, no question.</tspan><tspan x="22" y="330.4">40,000 writes/s → sharding or a queue.</tspan><tspan x="22" y="352.9">Same app, different architecture.</tspan></text>
+<rect x="640" y="230" width="620" height="148.25" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="269.9">They find the bottleneck</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="307.9">Is the limit CPU, RAM, disk, or network?</tspan><tspan x="662" y="330.4">You can only answer that with numbers,</tspan><tspan x="662" y="352.9">not with opinions.</tspan></text>
+<rect x="1280" y="230" width="620" height="148.25" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="269.9">Precision is NOT the goal</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="307.9">Right order of magnitude is enough:</tspan><tspan x="1302" y="330.4">40 vs 4,000 vs 400,000 matters;</tspan><tspan x="1302" y="352.9">38.6 vs 41 doesn&#x27;t.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="468.6">2. Numbers to keep in your head</tspan></text>
+<rect x="0" y="498.25" width="220" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="110.0" y="525.8">Unit</tspan></text>
+<rect x="220" y="498.25" width="240" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="340.0" y="525.8">Bytes</tspan></text>
+<rect x="460" y="498.25" width="220" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="570.0" y="525.8">≈ Power of 10</tspan></text>
+<rect x="0" y="542.25" width="220" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="110.0" y="569.5">1 KB</tspan></text>
+<rect x="220" y="542.25" width="240" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="340.0" y="569.5">1,024</tspan></text>
+<rect x="460" y="542.25" width="220" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="570.0" y="569.5">10³ (thousand)</tspan></text>
+<rect x="0" y="586.25" width="220" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="110.0" y="613.5">1 MB</tspan></text>
+<rect x="220" y="586.25" width="240" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="340.0" y="613.5">~1 million</tspan></text>
+<rect x="460" y="586.25" width="220" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="570.0" y="613.5">10⁶</tspan></text>
+<rect x="0" y="630.25" width="220" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="110.0" y="657.5">1 GB</tspan></text>
+<rect x="220" y="630.25" width="240" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="340.0" y="657.5">~1 billion</tspan></text>
+<rect x="460" y="630.25" width="220" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="570.0" y="657.5">10⁹</tspan></text>
+<rect x="0" y="674.25" width="220" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="110.0" y="701.5">1 TB</tspan></text>
+<rect x="220" y="674.25" width="240" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="340.00000000000006" y="701.5">~1 trillion</tspan></text>
+<rect x="460" y="674.25" width="220" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="570.0" y="701.5">10¹²</tspan></text>
+<rect x="0" y="718.25" width="220" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="110.0" y="745.5">1 PB</tspan></text>
+<rect x="220" y="718.25" width="240" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="340.0" y="745.5">~1,000 TB</tspan></text>
+<rect x="460" y="718.25" width="220" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="570.0" y="745.5">10¹⁵</tspan></text>
+<rect x="740" y="498.25" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="890.0" y="525.8">Time</tspan></text>
+<rect x="1040" y="498.25" width="280" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1180.0" y="525.8">Value</tspan></text>
+<rect x="1320" y="498.25" width="580" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1610.0" y="525.8">Use it as</tspan></text>
+<rect x="740" y="542.25" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="890.0" y="569.5">1 day</tspan></text>
+<rect x="1040" y="542.25" width="280" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1180.0" y="569.5">86,400 s</tspan></text>
+<rect x="1320" y="542.25" width="580" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1610.0" y="569.5">≈ 100,000 s (10⁵) for quick math</tspan></text>
+<rect x="740" y="586.25" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="890.0" y="613.5">1 month</tspan></text>
+<rect x="1040" y="586.25" width="280" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1180.0" y="613.5">~2.6 million s</tspan></text>
+<rect x="1320" y="586.25" width="580" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1610.0" y="613.5">≈ 2.5 × 10⁶ s</tspan></text>
+<rect x="740" y="630.25" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="890.0" y="657.5">1 year</tspan></text>
+<rect x="1040" y="630.25" width="280" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1180.0" y="657.5">~31.5 million s</tspan></text>
+<rect x="1320" y="630.25" width="580" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1610.0" y="657.5">≈ 3 × 10⁷ s</tspan></text>
+<rect x="740" y="674.25" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="890.0" y="701.5">1 million per day</tspan></text>
+<rect x="1040" y="674.25" width="280" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1180.0" y="701.5">≈ 12 per second</tspan></text>
+<rect x="1320" y="674.25" width="580" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1610.0" y="701.5">1M / 86,400</tspan></text>
+<rect x="740" y="718.25" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="890.0" y="745.5">1 billion per month</tspan></text>
+<rect x="1040" y="718.25" width="280" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1180.0" y="745.5">≈ 400 per second</tspan></text>
+<rect x="1320" y="718.25" width="580" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1610.0" y="745.5">1B / 2.6M</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="800.3">Rounding a day to 100,000 s instead of 86,400 makes the result ~15% too low. That error never changes an architecture decision, and it makes the math doable in your head.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="880.4">3. Latency: what is fast and what is slow (orders of magnitude)</tspan></text>
+<rect x="0" y="910.0" width="520" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="939.5">Read from RAM</tspan></text>
+<rect x="520" y="910.0" width="200" height="48" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="620.0" y="939.9">~100 ns</tspan></text>
+<rect x="720" y="910.0" width="260" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="850.0" y="939.5">baseline</tspan></text>
+<rect x="0" y="966.0" width="520" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="995.5">Read 1 random block from SSD</tspan></text>
+<rect x="520" y="966.0" width="200" height="48" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="620.0" y="995.9">~100 µs</tspan></text>
+<rect x="720" y="966.0" width="260" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="850.0" y="995.5">~1,000× RAM</tspan></text>
+<rect x="0" y="1022.0" width="520" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="1051.5">Round trip inside one data center</tspan></text>
+<rect x="520" y="1022.0" width="200" height="48" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="620.0" y="1051.8">~0.5 ms</tspan></text>
+<rect x="720" y="1022.0" width="260" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="850.0" y="1051.5">~5,000× RAM</tspan></text>
+<rect x="0" y="1078.0" width="520" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="1107.5">Disk seek on a spinning HDD</tspan></text>
+<rect x="520" y="1078.0" width="200" height="48" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="620.0000000000001" y="1107.8">~10 ms</tspan></text>
+<rect x="720" y="1078.0" width="260" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="850.0" y="1107.5">~100,000× RAM</tspan></text>
+<rect x="0" y="1134.0" width="520" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="1163.5">Round trip Cairo ↔ US East</tspan></text>
+<rect x="520" y="1134.0" width="200" height="48" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="620.0" y="1163.8">~100–150 ms</tspan></text>
+<rect x="720" y="1134.0" width="260" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="850.0" y="1163.5">~1,000,000× RAM</tspan></text>
+<rect x="1040" y="910.0" width="860" height="272" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1062" y="949.9">Why the gaps are so big</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1062" y="986.9">RAM: electrical signals inside the machine.</tspan><tspan x="1062" y="1008.1">SSD: a separate chip behind a controller and a bus.</tspan><tspan x="1062" y="1029.4">HDD: a mechanical arm must physically move over</tspan><tspan x="1062" y="1050.7">   the disk and wait for it to spin.</tspan><tspan x="1062" y="1071.9">Cross-continent: light in fiber moves ~200,000 km/s.</tspan><tspan x="1062" y="1093.2">   Cairo → Virginia ≈ 9,000 km, there and back ≈ 18,000 km</tspan><tspan x="1062" y="1114.4">   → ≥ 90 ms even with perfect cables. Physics, not code.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1223.0">Takeaways: keep hot data in RAM (cache), read the disk sequentially where you can (logs), avoid chatty calls between distant regions (put data near users → CDN, 06).</tspan><tspan x="0" y="1246.8">These are rough, hardware-dependent orders of magnitude: use them to compare options, not as exact figures.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1326.9">4. The four formulas</tspan></text>
+<rect x="0" y="1356.5" width="460" height="187.0" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1396.3">Requests per second</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1433.4">QPS = daily active users ×</tspan><tspan x="22" y="1454.7">  actions per user per day</tspan><tspan x="22" y="1475.9">  ÷ 86,400</tspan><tspan x="22" y="1497.2"></tspan><tspan x="22" y="1518.4">Peak QPS ≈ 2–3× average</tspan></text>
+<rect x="480" y="1356.5" width="460" height="187.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1396.3">Storage</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1433.4">Storage = new items per day</tspan><tspan x="502" y="1454.7">  × size per item</tspan><tspan x="502" y="1475.9">  × days kept</tspan><tspan x="502" y="1497.2">  × copies kept (replicas, often 3)</tspan></text>
+<rect x="960" y="1356.5" width="460" height="187.0" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1396.3">Bandwidth</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1433.4">Bandwidth = QPS × size of</tspan><tspan x="982" y="1454.7">  each request / response</tspan><tspan x="982" y="1475.9"></tspan><tspan x="982" y="1497.2">(in bytes/s; ×8 for bits/s)</tspan></text>
+<rect x="1440" y="1356.5" width="460" height="187.0" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1396.3">Servers</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1433.4">Servers = peak QPS ÷ what one</tspan><tspan x="1462" y="1454.7">  server handles (measure it!)</tspan><tspan x="1462" y="1475.9">  + spare for failures and</tspan><tspan x="1462" y="1497.2">  deploys (e.g. +30%)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="1576.5">Why peak ≠ average: traffic isn&#x27;t spread evenly. Evenings, weekends, a campaign or Ramadan nights concentrate it, and the system must survive the busiest minute, not the average one.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1656.7">5. Worked example A — URL shortener</tspan></text>
+<rect x="0" y="1686.25" width="920" height="215.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1726.1">Assumptions (say them out loud)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1764.1">• 100 million new links per month</tspan><tspan x="22" y="1786.6">• Reads : writes = 100 : 1</tspan><tspan x="22" y="1809.1">• One link record ≈ 500 bytes</tspan><tspan x="22" y="1831.6">• Keep links for 10 years</tspan><tspan x="22" y="1854.1">• 20% of links get 80% of the clicks</tspan></text>
+<rect x="980" y="1686.25" width="920" height="215.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1726.1">Math</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1764.1">Writes: 100M ÷ 2.6M s ≈ 40 writes/s</tspan><tspan x="1002" y="1786.6">Reads: 40 × 100 ≈ 4,000 reads/s  (peak ~10,000)</tspan><tspan x="1002" y="1809.1">Storage/month: 100M × 500 B = 50 GB</tspan><tspan x="1002" y="1831.6">Storage/10 years: 50 GB × 120 = 6 TB  (×3 replicas = 18 TB)</tspan><tspan x="1002" y="1854.1">Cache: 4,000/s × 86,400 ≈ 350M reads/day;</tspan><tspan x="1002" y="1876.6">   cache the hot 20%: 70M × 500 B ≈ 35 GB of RAM</tspan></text>
+<rect x="0" y="1917.0" width="1900" height="152.0" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1956.8">What the numbers tell you</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1995.8">• 40 writes/s is nothing: one database primary handles it easily → no write sharding needed.</tspan><tspan x="22" y="2019.5">• 10,000 reads/s at peak is the real load → a cache in front of the DB (35 GB fits in RAM on one or two Redis nodes).</tspan><tspan x="22" y="2043.3">• 6 TB over 10 years fits one database for the first years → plan sharding later, not on day one (→ DATABASE 11).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2159.4">6. Worked example B — photo sharing app</tspan></text>
+<rect x="0" y="2189.0" width="920" height="215.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2228.8">Assumptions</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2266.8">• 10 million daily active users</tspan><tspan x="22" y="2289.3">• Each uploads 2 photos per day</tspan><tspan x="22" y="2311.8">• Each photo ≈ 2 MB</tspan><tspan x="22" y="2334.3">• Each user views ~50 photos per day</tspan></text>
+<rect x="980" y="2189.0" width="920" height="215.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2228.8">Math</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2266.8">Uploads: 10M × 2 = 20M/day ÷ 86,400 ≈ 230/s</tspan><tspan x="1002" y="2289.3">Upload bandwidth: 230 × 2 MB ≈ 460 MB/s</tspan><tspan x="1002" y="2311.8">New storage: 20M × 2 MB = 40 TB per DAY</tspan><tspan x="1002" y="2334.3">  → ~15 PB per year (before replication)</tspan><tspan x="1002" y="2356.8">Views: 10M × 50 ÷ 86,400 ≈ 5,800/s → × 2 MB</tspan><tspan x="1002" y="2379.3">  ≈ 11.6 GB/s of outgoing image traffic</tspan></text>
+<rect x="0" y="2419.75" width="1900" height="152.0" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2459.6">What the numbers tell you</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2498.6">• 40 TB/day of images can&#x27;t go in a database → object storage (e.g. S3); the DB keeps only metadata (owner, url, caption).</tspan><tspan x="22" y="2522.3">• 11.6 GB/s of downloads can&#x27;t come from your servers → a CDN serves images from locations near users (→ 06).</tspan><tspan x="22" y="2546.1">• Serve smaller resized versions (thumbnails): a 200 KB thumbnail instead of 2 MB cuts that traffic ~10×.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2662.2">7. How to do it well</tspan></text>
+<rect x="0" y="2691.75" width="920" height="193.25" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2731.6">Do</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2769.6">✓ Write assumptions first, so others can correct them</tspan><tspan x="22" y="2792.1">✓ Round hard: 86,400 → 100,000, 2.6M → 2.5M</tspan><tspan x="22" y="2814.6">✓ Keep units on every number (GB vs Gb, /s vs /day)</tspan><tspan x="22" y="2837.1">✓ After each result ask: &quot;so what does this change?&quot;</tspan><tspan x="22" y="2859.6">✓ Sanity-check against something known</tspan></text>
+<rect x="980" y="2691.75" width="920" height="193.25" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2731.6">Avoid</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2769.6">✗ Calculating to 4 decimals while the clock runs</tspan><tspan x="1002" y="2792.1">✗ Numbers that don&#x27;t lead to any decision</tspan><tspan x="1002" y="2814.6">✗ Forgetting replication (×3) and peak (×2–3)</tspan><tspan x="1002" y="2837.1">✗ Mixing bits and bytes (network speeds are in bits)</tspan><tspan x="1002" y="2859.6">✗ Guessing one server&#x27;s capacity instead of measuring</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2975.4">8. Trade-offs</tspan></text>
+<rect x="0" y="3005.0" width="920" height="323.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="3042.8">⚖ Trade-off: Provision for peak vs for average</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="3083.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="3110.1">Peak: survives the busiest minute without degrading</tspan><tspan x="40" y="3132.6">Average: much cheaper most of the day</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="3169.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="3196.1">Peak: you pay for idle servers most of the time</tspan><tspan x="40" y="3218.6">Average: slow or failing exactly when traffic matters most</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="3255.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="3282.1">Run for average + headroom, autoscale for peaks (→ 05),</tspan><tspan x="40" y="3304.6">and put a queue in front of work that can wait (→ 07)</tspan></text>
+<rect x="980" y="3005.0" width="920" height="323.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="3042.8">⚖ Trade-off: Rough vs precise estimates</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="3083.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="3110.1">Rough: fast, good enough to choose an architecture</tspan><tspan x="1020" y="3132.6">Precise: needed for budgets and capacity plans</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="3169.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="3196.1">Rough: can be off by 2×</tspan><tspan x="1020" y="3218.6">Precise: slow, and built on assumptions that are guesses anyway</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="3255.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="3282.1">Rough in design discussions and interviews;</tspan><tspan x="1020" y="3304.6">load-test and measure before buying hardware</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="3418.4">9. Test yourself</tspan></text>
+<rect x="0" y="3448.0" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3487.8">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3526.8">Q: 1 million requests per day is roughly how many per second?</tspan><tspan x="22" y="3550.6">A: About 12 (1,000,000 ÷ 86,400).</tspan><tspan x="22" y="3574.3"></tspan><tspan x="22" y="3598.1">Q: Why multiply average QPS by 2–3?</tspan><tspan x="22" y="3621.8">A: Traffic is uneven; the system must handle the peak, not the average.</tspan><tspan x="22" y="3645.6"></tspan><tspan x="22" y="3669.3">Q: Why are photos stored in object storage and not the database?</tspan><tspan x="22" y="3693.1">A: Tens of TB per day: object storage is built and priced for large files; the DB keeps only metadata.</tspan><tspan x="22" y="3716.8"></tspan><tspan x="22" y="3740.6">Q: Why can&#x27;t a request from Cairo to Virginia take 10 ms?</tspan><tspan x="22" y="3764.3">A: Light in fiber needs ≥ 90 ms for the ~18,000 km round trip.</tspan><tspan x="22" y="3788.1"></tspan><tspan x="22" y="3811.8">Q: Your estimate says 40 writes/s. What does that tell you?</tspan><tspan x="22" y="3835.6">A: Writes are not a concern; one primary is plenty, so focus on reads.</tspan></text>
+<ellipse cx="-329.01919999999996" cy="949.28" rx="239.01919999999998" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-329.01919999999996" y="932.1">SSD / HDD</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-329.01919999999996" y="958.7">SSD: flash chips, no moving parts.</tspan><tspan x="-329.01919999999996" y="978.7">HDD: spinning disk + moving arm.</tspan></text>
+<polyline points="-87.99999999999994,949.28 111.96000000000001,989.915" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-302.664" cy="1086.55" rx="212.664" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-302.664" y="1069.4">Round trip (RTT)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-302.664" y="1096.0">Time for a message to go there</tspan><tspan x="-302.664" y="1116.0">and the answer to come back.</tspan></text>
+<polyline points="-88.0,1086.55 87.31,1045.915" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-335.60799999999995" cy="1848.16" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="1831.0">80/20 rule</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="1857.6">A small share of items gets most of</tspan><tspan x="-335.60799999999995" y="1877.6">the traffic → cache that share.</tspan></text>
+<polyline points="-88.0,1848.16 12.0,1848.16" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-375.14079999999996" cy="2435.5200000000004" rx="285.14079999999996" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-375.14079999999996" y="2418.4">Object storage</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-375.1407999999999" y="2445.0">Stores files as objects by key (S3, GCS).</tspan><tspan x="-375.1407999999999" y="2465.0">Cheap at huge scale, no queries.</tspan></text>
+<polyline points="-88.0,2435.5200000000004 12.0,2492.28" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-335.60799999999995" cy="2572.79" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-335.6079999999999" y="2555.6">CDN</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="2582.2">Servers around the world that cache</tspan><tspan x="-335.60799999999995" y="2602.2">content close to users (→ 06).</tspan></text>
+<polyline points="-88.0,2572.79 12.0,2516.03" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-361.9632" cy="3276.16" rx="271.9632" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-361.9632" y="3259.0">Autoscaling</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-361.9632" y="3285.6">Adding / removing servers automatically</tspan><tspan x="-361.9632" y="3305.6">based on load (→ 05).</tspan></text>
+<polyline points="-88.0,3276.16 30.0,3276.16" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2242.1968" cy="1427.79" rx="252.19679999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2242.1968" y="1410.6">Headroom</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2242.1967999999997" y="1437.2">Spare capacity kept free for spikes,</tspan><tspan x="2242.1967999999997" y="1457.2">failures and deploys.</tspan></text>
+<polyline points="1988,1427.79 1759.94,1427.79" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2202.6639999999998" cy="2831.16" rx="212.664" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2202.664" y="2814.0">Bits vs bytes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2202.6639999999998" y="2840.6">1 byte = 8 bits. &quot;1 Gbps&quot; link</tspan><tspan x="2202.6639999999998" y="2860.6">≈ 125 MB/s of data.</tspan></text>
+<polyline points="1988,2831.16 1556.88,2831.16" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

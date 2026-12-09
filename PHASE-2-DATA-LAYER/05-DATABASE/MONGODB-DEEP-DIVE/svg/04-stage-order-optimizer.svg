@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-664 -30 2642 3224" width="2642" height="3224">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-663.9264" y="-30" width="2642.1264" height="3224.5" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Stage Order &amp; the Optimizer — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Which stages must come first or last, which ones can use indexes, what the optimizer reorders for you, and the orders that silently kill performance.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Rules that are enforced (errors if you break them)</tspan></text>
+<rect x="0" y="230" width="420" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="259.9">Stage</tspan></text>
+<rect x="420" y="230" width="560" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="700.0" y="259.9">Rule</tspan></text>
+<rect x="980" y="230" width="920" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1440.0" y="259.9">Why</tspan></text>
+<rect x="0" y="280" width="420" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="309.6">$search / $searchMeta / $vectorSearch</tspan></text>
+<rect x="420" y="280" width="560" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="700.0" y="309.6">must be FIRST</tspan></text>
+<rect x="980" y="280" width="920" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1440.0" y="309.6">they run in the search engine (mongot), not on the stream</tspan></text>
+<rect x="0" y="330" width="420" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="359.6">$geoNear</tspan></text>
+<rect x="420" y="330" width="560" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="700.0" y="359.6">must be FIRST</tspan></text>
+<rect x="980" y="330" width="920" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1440.0" y="359.6">needs a geospatial index on the collection itself</tspan></text>
+<rect x="0" y="380" width="420" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="409.6">$collStats / $indexStats / $changeStream</tspan></text>
+<rect x="420" y="380" width="560" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="700.0" y="409.6">must be FIRST</tspan></text>
+<rect x="980" y="380" width="920" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1440.0" y="409.6">they read metadata / the oplog, not documents</tspan></text>
+<rect x="0" y="430" width="420" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="459.6">$out / $merge</tspan></text>
+<rect x="420" y="430" width="560" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="700.0" y="459.6">must be LAST</tspan></text>
+<rect x="980" y="430" width="920" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1440.0" y="459.6">they write the final result to a collection</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="570.4">2. Only the START of a pipeline can use the collection&#x27;s indexes</tspan></text>
+<rect x="0" y="600" width="920" height="249.5" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="639.9">Uses indexes</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="675.0">[ { $match: { sellerId, status: &#x27;paid&#x27; } },</tspan><tspan x="22" y="693.8">  { $sort: { createdAt: -1 } },</tspan><tspan x="22" y="712.5">  { $limit: 20 }, … ]</tspan><tspan x="22" y="731.2"></tspan><tspan x="22" y="750.0">$match first → IXSCAN.</tspan><tspan x="22" y="768.8">$sort uses an index only if nothing but $match comes</tspan><tspan x="22" y="787.5">before it (not $project, $unwind, $group).</tspan><tspan x="22" y="806.2">Leading $match + $sort = one indexed query with a sort.</tspan></text>
+<rect x="980" y="600" width="920" height="249.5" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="639.9">Cannot use indexes</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="675.0">[ { $group: … }, { $match: { revenue: { $gt: 1000 } } } ]</tspan><tspan x="1002" y="693.8">→ revenue doesn&#x27;t exist in the collection; every doc is</tspan><tspan x="1002" y="712.5">  grouped first, then filtered.</tspan><tspan x="1002" y="731.2"></tspan><tspan x="1002" y="750.0">[ { $unwind: &#x27;$items&#x27; }, { $sort: { &#x27;items.price&#x27;: -1 } } ]</tspan><tspan x="1002" y="768.8">→ sorting unwound docs = in-memory sort.</tspan><tspan x="1002" y="787.5"></tspan><tspan x="1002" y="806.2">Anything after $group / $unwind / $project works on the</tspan><tspan x="1002" y="825.0">stream, not the collection.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="882.5">Later $lookup / $graphLookup / $unionWith can use indexes on the OTHER collection they read (index the foreignField!).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="962.6">3. What the optimizer fixes for you (check with explain)</tspan></text>
+<rect x="0" y="992.25" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="1020.1">You write</tspan></text>
+<rect x="760" y="992.25" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1140.0" y="1020.1">Optimizer runs</tspan></text>
+<rect x="1520" y="992.25" width="380" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1710.0" y="1020.1">Effect</tspan></text>
+<rect x="0" y="1038.25" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="1065.8">$sort → $match</tspan></text>
+<rect x="760" y="1038.25" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1140.0" y="1065.8">$match → $sort</tspan></text>
+<rect x="1520" y="1038.25" width="380" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1710.0" y="1065.8">sort fewer docs</tspan></text>
+<rect x="0" y="1084.25" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="1111.8">$set / $project → $match on an ORIGINAL field</tspan></text>
+<rect x="760" y="1084.25" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1140.0" y="1111.8">$match moved before the projection</tspan></text>
+<rect x="1520" y="1084.25" width="380" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1710.0" y="1111.8">can use an index</tspan></text>
+<rect x="0" y="1130.25" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="1157.8">$sort → $limit (nothing in between that changes count)</tspan></text>
+<rect x="760" y="1130.25" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1140.0" y="1157.8">one sort that keeps only the top N</tspan></text>
+<rect x="1520" y="1130.25" width="380" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1710.0" y="1157.8">tiny memory</tspan></text>
+<rect x="0" y="1176.25" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="1203.8">$sort → $skip 10 → $limit 5</tspan></text>
+<rect x="760" y="1176.25" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1140.0" y="1203.8">sort keeps top 15, then skip 10</tspan></text>
+<rect x="1520" y="1176.25" width="380" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1710.0" y="1203.8">bounded memory</tspan></text>
+<rect x="0" y="1222.25" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="1249.8">$match → $match</tspan></text>
+<rect x="760" y="1222.25" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1140.0" y="1249.8">one $match with $and</tspan></text>
+<rect x="1520" y="1222.25" width="380" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1710.0" y="1249.8"></tspan></text>
+<rect x="0" y="1268.25" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="1295.8">$lookup → $unwind on the &#x27;as&#x27; field (→ $match)</tspan></text>
+<rect x="760" y="1268.25" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1140.0" y="1295.8">unwind / match done inside the lookup</tspan></text>
+<rect x="1520" y="1268.25" width="380" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1710.0" y="1295.8">no huge arrays</tspan></text>
+<rect x="0" y="1314.25" width="760" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="1341.8">$project → $skip</tspan></text>
+<rect x="760" y="1314.25" width="760" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1140.0" y="1341.8">$skip before $project</tspan></text>
+<rect x="1520" y="1314.25" width="380" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1710.0" y="1341.8">project fewer docs</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="1392.3">Optimizations change between versions and only apply when it&#x27;s SAFE. Don&#x27;t rely on them: write the pipeline in the good order yourself.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1472.2">4. What the optimizer can NOT fix</tspan></text>
+<rect x="0" y="1501.75" width="460" height="180.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1541.6">$match on a computed field</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1577.7">$set: { net: total − fee }</tspan><tspan x="22" y="1597.7">then $match: { net: { $gt: 0 } }</tspan><tspan x="22" y="1617.7">→ needs the computation for</tspan><tspan x="22" y="1637.7">every doc first. Filter on raw</tspan><tspan x="22" y="1657.7">fields first if you can.</tspan></text>
+<rect x="480" y="1501.75" width="460" height="180.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1541.6">$unwind before $match</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1577.7">Unwinding 1M orders into 20M</tspan><tspan x="502" y="1597.7">items, then filtering by</tspan><tspan x="502" y="1617.7">order status. Match the</tspan><tspan x="502" y="1637.7">orders FIRST, unwind the</tspan><tspan x="502" y="1657.7">few that remain.</tspan></text>
+<rect x="960" y="1501.75" width="460" height="180.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1541.6">$lookup before $match / $limit</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1577.7">Joining 1M docs then keeping</tspan><tspan x="982" y="1597.7">20 = 1M lookups. Filter, sort,</tspan><tspan x="982" y="1617.7">limit, THEN $lookup the 20.</tspan><tspan x="982" y="1637.7">(Unless the filter needs the</tspan><tspan x="982" y="1657.7">joined data.)</tspan></text>
+<rect x="1440" y="1501.75" width="460" height="180.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1541.6">$group before $match</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1577.7">Grouping the whole collection</tspan><tspan x="1462" y="1597.7">then filtering one seller.</tspan><tspan x="1462" y="1617.7">Filter by seller first so</tspan><tspan x="1462" y="1637.7">$group sees only their docs.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1772.9">5. The default order (memorise this)</tspan></text>
+<rect x="0" y="1802.5" width="245" height="110" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="122.5" y="1853.0">1 $match</tspan><tspan x="122.5" y="1871.8">(indexed fields)</tspan></text>
+<polyline points="248,1857.5 272,1857.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="275" y="1802.5" width="245" height="110" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="397.5" y="1853.0">2 $sort</tspan><tspan x="397.5" y="1871.8">(indexed)</tspan></text>
+<polyline points="523,1857.5 547,1857.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="550" y="1802.5" width="245" height="110" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="672.5" y="1853.0">3 $limit / $skip</tspan><tspan x="672.5" y="1871.8">(if paging)</tspan></text>
+<polyline points="798,1857.5 822,1857.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="825" y="1802.5" width="245" height="110" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="947.5" y="1853.0">4 $unwind / $group</tspan><tspan x="947.5" y="1871.8">$lookup / $set</tspan></text>
+<polyline points="1073,1857.5 1097,1857.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1100" y="1802.5" width="245" height="110" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1222.5" y="1853.0">5 $match on</tspan><tspan x="1222.5" y="1871.8">computed fields</tspan></text>
+<polyline points="1348,1857.5 1372,1857.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1375" y="1802.5" width="245" height="110" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1497.5" y="1853.0">6 $project</tspan><tspan x="1497.5" y="1871.8">(output shape)</tspan></text>
+<polyline points="1623,1857.5 1647,1857.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1650" y="1802.5" width="245" height="110" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1772.5" y="1862.4">7 $merge / $out</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1950.5">Principle: make the stream SMALL as early as possible, do expensive work on as few documents as possible, shape the output at the end.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2030.7">6. Seeing what really ran</tspan></text>
+<rect x="0" y="2060.25" width="1900" height="150.5" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2092.5">db.orders.explain(&#x27;executionStats&#x27;).aggregate(pipeline)</tspan><tspan x="22" y="2111.2">// look for: the first stage&#x27;s winningPlan → IXSCAN (good) vs COLLSCAN</tspan><tspan x="22" y="2130.0">//           a SORT stage (in-memory sort) and its usedDisk flag</tspan><tspan x="22" y="2148.8">//           $sort with &#x27;limit&#x27; inside it (coalesced top-N)</tspan><tspan x="22" y="2167.5">//           $lookup showing &#x27;unwinding&#x27; (lookup + unwind merged)</tspan><tspan x="22" y="2186.2">//           per-stage nReturned and executionTimeMillisEstimate: where the time goes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2301.2">7. Trade-offs</tspan></text>
+<rect x="0" y="2330.75" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2368.6">⚖ Trade-off: $lookup early vs late</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2408.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2435.8">Early: you can filter on joined fields</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2472.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2499.3">Joins every document before filtering → one foreign query per</tspan><tspan x="40" y="2521.8">input doc</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2558.2">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2585.3">Filter + limit on local fields first; $lookup after; if you</tspan><tspan x="40" y="2607.8">constantly filter on joined fields, denormalise them</tspan></text>
+<rect x="980" y="2330.75" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2368.6">⚖ Trade-off: Trusting the optimizer</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2408.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2435.8">Some bad orders get fixed automatically</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2472.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2499.3">Rules are version-specific and only apply when safe</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2535.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2562.8">Write the good order yourself and confirm with explain()</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2721.7">8. Test yourself</tspan></text>
+<rect x="0" y="2751.25" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2791.1">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2830.1">Q: Which stages must be first? Which must be last?</tspan><tspan x="22" y="2853.8">A: First: $search, $geoNear, $collStats / $indexStats / $changeStream. Last: $out, $merge.</tspan><tspan x="22" y="2877.6"></tspan><tspan x="22" y="2901.3">Q: When can $sort use an index?</tspan><tspan x="22" y="2925.1">A: When it&#x27;s first or preceded only by $match.</tspan><tspan x="22" y="2948.8"></tspan><tspan x="22" y="2972.6">Q: Why put $match before $unwind and $group?</tspan><tspan x="22" y="2996.3">A: Only a leading $match uses indexes, and it shrinks the data every later stage processes.</tspan><tspan x="22" y="3020.1"></tspan><tspan x="22" y="3043.8">Q: $sort then $limit: 5 — how much is kept in memory?</tspan><tspan x="22" y="3067.6">A: Only the top 5 (coalesced top-N sort).</tspan><tspan x="22" y="3091.3"></tspan><tspan x="22" y="3115.1">Q: Can $match after $group use an index?</tspan><tspan x="22" y="3138.8">A: No: it filters the stream of group results, not the collection.</tspan></text>
+<ellipse cx="-329.01919999999996" cy="760.78" rx="239.01919999999998" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-329.01919999999996" y="743.6">Blocking stage</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-329.01919999999996" y="770.2">Must see ALL input before emitting</tspan><tspan x="-329.01919999999996" y="790.2">output ($sort, $group) → memory.</tspan></text>
+<polyline points="-87.99999999999994,760.78 12.0,782.55" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-361.9632" cy="898.05" rx="271.9632" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-361.9632" y="880.9">foreignField</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-361.9632" y="907.5">The field in the joined collection that</tspan><tspan x="-361.9632" y="927.5">$lookup matches against.</tspan></text>
+<polyline points="-88.0,898.05 -10.0,876.28" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

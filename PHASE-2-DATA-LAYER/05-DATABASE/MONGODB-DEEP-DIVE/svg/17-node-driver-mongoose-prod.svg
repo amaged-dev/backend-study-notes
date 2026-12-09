@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-651 -30 2629 3328" width="2629" height="3328">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-650.7488" y="-30" width="2628.9488" height="3327.5" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Node.js Driver &amp; Mongoose in Production — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Connection pools, timeouts, retries, shutdown and the Mongoose settings that behave differently in production than on your laptop.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. One client per process</tspan></text>
+<rect x="0" y="230" width="920" height="220.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.9">Do</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="305.9">// db.ts: created once at startup</tspan><tspan x="22" y="325.9">export const client = new MongoClient(uri, {</tspan><tspan x="22" y="345.9">  maxPoolSize: 50,</tspan><tspan x="22" y="365.9">  serverSelectionTimeoutMS: 5000,</tspan><tspan x="22" y="385.9">  appName: &#x27;orders-api&#x27;,</tspan><tspan x="22" y="405.9">})</tspan><tspan x="22" y="425.9">await client.connect()</tspan></text>
+<rect x="980" y="230" width="920" height="220.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="269.9">Why</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="305.9">MongoClient holds a connection POOL and monitors the</tspan><tspan x="1002" y="325.9">replica set. Creating one per request opens new TCP + TLS</tspan><tspan x="1002" y="345.9">+ auth handshakes every time and can exhaust the</tspan><tspan x="1002" y="365.9">server&#x27;s connection limit in minutes.</tspan><tspan x="1002" y="385.9"></tspan><tspan x="1002" y="405.9">appName shows up in server logs and currentOp, so you</tspan><tspan x="1002" y="425.9">can tell which service sent a slow query.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="541.1">2. Pool and timeout defaults (Node driver)</tspan></text>
+<rect x="0" y="570.75" width="460" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="596.6">Option</tspan></text>
+<rect x="460" y="570.75" width="360" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="640.0" y="596.6">Default</tspan></text>
+<rect x="820" y="570.75" width="1080" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1360.0" y="596.6">What to do</tspan></text>
+<rect x="0" y="612.75" width="460" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="638.3">maxPoolSize</tspan></text>
+<rect x="460" y="612.75" width="360" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="639.9999999999999" y="638.3">100</tspan></text>
+<rect x="820" y="612.75" width="1080" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1360.0" y="638.3">size it: pods × processes × maxPoolSize must fit the server&#x27;s limit</tspan></text>
+<rect x="0" y="654.75" width="460" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="680.3">minPoolSize</tspan></text>
+<rect x="460" y="654.75" width="360" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="640.0" y="680.3">0</tspan></text>
+<rect x="820" y="654.75" width="1080" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1360.0" y="680.3">raise a little to avoid cold connections after idle periods</tspan></text>
+<rect x="0" y="696.75" width="460" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="722.3">maxConnecting</tspan></text>
+<rect x="460" y="696.75" width="360" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="640.0" y="722.3">2</tspan></text>
+<rect x="820" y="696.75" width="1080" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1360.0" y="722.3">limits connection storms when the pool grows</tspan></text>
+<rect x="0" y="738.75" width="460" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="764.3">serverSelectionTimeoutMS</tspan></text>
+<rect x="460" y="738.75" width="360" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="640.0" y="764.3">30000</tspan></text>
+<rect x="820" y="738.75" width="1080" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1360.0" y="764.3">lower (e.g. 5 s): fail fast when no primary instead of hanging 30 s</tspan></text>
+<rect x="0" y="780.75" width="460" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="806.3">connectTimeoutMS</tspan></text>
+<rect x="460" y="780.75" width="360" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="640.0" y="806.3">30000</tspan></text>
+<rect x="820" y="780.75" width="1080" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1360.0" y="806.3">time for one TCP connect</tspan></text>
+<rect x="0" y="822.75" width="460" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="848.3">socketTimeoutMS</tspan></text>
+<rect x="460" y="822.75" width="360" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="640.0" y="848.3">0 (never)</tspan></text>
+<rect x="820" y="822.75" width="1080" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1360.0" y="848.3">docs suggest 2-3 × your slowest expected operation</tspan></text>
+<rect x="0" y="864.75" width="460" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="890.3">waitQueueTimeoutMS</tspan></text>
+<rect x="460" y="864.75" width="360" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="640.0" y="890.3">0 (wait forever)</tspan></text>
+<rect x="820" y="864.75" width="1080" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1360.0" y="890.3">requests wait for a free pooled connection; watch pool wait time</tspan></text>
+<rect x="0" y="906.75" width="460" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="932.3">retryWrites / retryReads</tspan></text>
+<rect x="460" y="906.75" width="360" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="640.0" y="932.3">true</tspan></text>
+<rect x="820" y="906.75" width="1080" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1359.9999999999998" y="932.3">keep on: one automatic retry on failover / network blips</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1039.2">3. Pool size math</tspan></text>
+<rect x="0" y="1068.75" width="920" height="220.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1108.6">Example</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1144.7">10 pods × 2 Node processes × maxPoolSize 100</tspan><tspan x="22" y="1164.7">  = up to 2,000 connections to the primary</tspan><tspan x="22" y="1184.7"></tspan><tspan x="22" y="1204.7">Each connection uses memory on the server (~1 MB).</tspan><tspan x="22" y="1224.7">Atlas tiers have hard connection limits.</tspan></text>
+<rect x="980" y="1068.75" width="920" height="220.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1108.6">Why a smaller pool is often faster</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1144.7">Node runs your JS on one thread; a few dozen</tspan><tspan x="1002" y="1164.7">connections already keep the event loop busy. A huge</tspan><tspan x="1002" y="1184.7">pool lets one slow endpoint open 100 concurrent slow</tspan><tspan x="1002" y="1204.7">queries and drown the database.</tspan><tspan x="1002" y="1224.7"></tspan><tspan x="1002" y="1244.7">Start with 20-50 per process, watch pool wait time</tspan><tspan x="1002" y="1264.7">and server connections, and adjust.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1379.9">4. Timeouts: which one stops what</tspan></text>
+<rect x="0" y="1409.5" width="520" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="1437.4">Setting</tspan></text>
+<rect x="520" y="1409.5" width="680" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="860.0" y="1437.4">Stops</tspan></text>
+<rect x="1200" y="1409.5" width="700" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1437.4">Use</tspan></text>
+<rect x="0" y="1455.5" width="520" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="1483.0">maxTimeMS (per operation)</tspan></text>
+<rect x="520" y="1455.5" width="680" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="860.0" y="1483.0">the operation ON THE SERVER</tspan></text>
+<rect x="1200" y="1455.5" width="700" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1483.0">every user-facing query, a bit under the HTTP timeout</tspan></text>
+<rect x="0" y="1501.5" width="520" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="1529.0">timeoutMS (client-side, newer drivers)</tspan></text>
+<rect x="520" y="1501.5" width="680" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="860.0" y="1529.0">the whole operation incl. retries and pool wait</tspan></text>
+<rect x="1200" y="1501.5" width="700" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1529.0">one end-to-end budget per call; check your driver version</tspan></text>
+<rect x="0" y="1547.5" width="520" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="1575.0">socketTimeoutMS</tspan></text>
+<rect x="520" y="1547.5" width="680" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="860.0" y="1575.0">waiting on a dead socket</tspan></text>
+<rect x="1200" y="1547.5" width="700" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1575.0">safety net, not for business limits</tspan></text>
+<rect x="0" y="1593.5" width="520" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="260.0" y="1621.0">serverSelectionTimeoutMS</tspan></text>
+<rect x="520" y="1593.5" width="680" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="860.0" y="1621.0">waiting to find a usable server</tspan></text>
+<rect x="1200" y="1593.5" width="700" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1621.0">fail fast during outages</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1672.5">A client-side timeout alone leaves the query running on the server. Pair it with maxTimeMS so both sides stop.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1752.7">5. Mongoose settings that bite in production</tspan></text>
+<rect x="0" y="1782.25" width="460" height="193.25" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1822.1">autoIndex: false</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1857.2">Default true: on startup Mongoose</tspan><tspan x="22" y="1876.0">builds missing schema indexes.</tspan><tspan x="22" y="1894.8">On a big collection that is a</tspan><tspan x="22" y="1913.5">surprise index build during a</tspan><tspan x="22" y="1932.2">deploy. Create indexes in a</tspan><tspan x="22" y="1951.0">migration step instead.</tspan></text>
+<rect x="480" y="1782.25" width="460" height="193.25" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1822.1">bufferCommands</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1857.2">Default true: queries wait in</tspan><tspan x="502" y="1876.0">memory while disconnected, then</tspan><tspan x="502" y="1894.8">time out after 10 s. Requests</tspan><tspan x="502" y="1913.5">hang instead of failing fast.</tspan><tspan x="502" y="1932.2">Consider false + a readiness</tspan><tspan x="502" y="1951.0">probe tied to the connection.</tspan></text>
+<rect x="960" y="1782.25" width="460" height="193.25" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1822.1">lean + cursor()</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1857.2">lean() for read endpoints.</tspan><tspan x="982" y="1876.0">For exports, Model.find().cursor()</tspan><tspan x="982" y="1894.8">streams docs one by one instead</tspan><tspan x="982" y="1913.5">of loading 1M docs into RAM.</tspan></text>
+<rect x="1440" y="1782.25" width="460" height="193.25" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1822.1">Updates skip things</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1857.2">updateOne / updateMany skip</tspan><tspan x="1462" y="1876.0">validators unless runValidators</tspan><tspan x="1462" y="1894.8">and skip save() middleware.</tspan><tspan x="1462" y="1913.5">Aggregate doesn&#x27;t cast ids.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2065.9">6. Startup, shutdown, observability</tspan></text>
+<rect x="0" y="2095.5" width="920" height="240.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2135.3">Graceful shutdown</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2171.4">process.on(&#x27;SIGTERM&#x27;, async () =&gt; {</tspan><tspan x="22" y="2191.4">  server.close()             // stop new HTTP requests</tspan><tspan x="22" y="2211.4">  await drainInFlight()</tspan><tspan x="22" y="2231.4">  await client.close()       // or mongoose.disconnect()</tspan><tspan x="22" y="2251.4">  process.exit(0)</tspan><tspan x="22" y="2271.4">})</tspan></text>
+<rect x="980" y="2095.5" width="920" height="240.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2135.3">Why and what to watch</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2171.4">Killing the process mid-write leaves requests half done</tspan><tspan x="1002" y="2191.4">and connections open on the server until they time out.</tspan><tspan x="1002" y="2211.4"></tspan><tspan x="1002" y="2231.4">The driver emits events you can turn into metrics:</tspan><tspan x="1002" y="2251.4">commandSucceeded / commandFailed (latency per command),</tspan><tspan x="1002" y="2271.4">connectionCheckOutStarted / ...Failed (pool waits),</tspan><tspan x="1002" y="2291.4">serverHeartbeat (topology health). OpenTelemetry</tspan><tspan x="1002" y="2311.4">instrumentation for MongoDB adds spans automatically.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2426.7">7. Trade-offs</tspan></text>
+<rect x="0" y="2456.25" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2494.1">⚖ Trade-off: Mongoose vs the native driver</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2534.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2561.3">Schemas, validation, middleware, populate</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2597.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2624.8">Overhead per doc, hidden behaviour (casting, buffering)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2661.2">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2688.3">Mongoose for app models; native driver / lean for hot paths,</tspan><tspan x="40" y="2710.8">bulk jobs and aggregations</tspan></text>
+<rect x="980" y="2456.25" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2494.1">⚖ Trade-off: Retryable writes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2534.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2561.3">Transparent recovery from failover</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2597.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2624.8">One retry only; non-idempotent logic outside Mongo isn&#x27;t covered</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2661.2">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2688.3">Keep them on; still make handlers idempotent and handle</tspan><tspan x="1020" y="2710.8">errors after the retry</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2824.7">8. Test yourself</tspan></text>
+<rect x="0" y="2854.25" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2894.1">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2933.1">Q: Why not create a MongoClient per request?</tspan><tspan x="22" y="2956.8">A: Every request pays connect + TLS + auth and connections explode.</tspan><tspan x="22" y="2980.6"></tspan><tspan x="22" y="3004.3">Q: 20 pods × maxPoolSize 100: what can go wrong?</tspan><tspan x="22" y="3028.1">A: Up to 2,000 connections; hits server limits and memory.</tspan><tspan x="22" y="3051.8"></tspan><tspan x="22" y="3075.6">Q: HTTP times out at 5 s but the query keeps running. Fix?</tspan><tspan x="22" y="3099.3">A: Set maxTimeMS on the query so the server stops it.</tspan><tspan x="22" y="3123.1"></tspan><tspan x="22" y="3146.8">Q: Why autoIndex: false in production?</tspan><tspan x="22" y="3170.6">A: Avoid surprise index builds on startup; build in migrations.</tspan><tspan x="22" y="3194.3"></tspan><tspan x="22" y="3218.1">Q: Export 1M documents with Mongoose without running out of memory?</tspan><tspan x="22" y="3241.8">A: Model.find().lean().cursor() and stream.</tspan></text>
+<ellipse cx="-355.3744" cy="360.67" rx="265.3744" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-355.3744" y="343.5">Server selection</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-355.3744" y="370.1">Driver picks a suitable member</tspan><tspan x="-355.3744" y="390.1">(e.g. the primary) for each operation.</tspan></text>
+<polyline points="-88.0,360.67 31.200000000000003,360.67" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

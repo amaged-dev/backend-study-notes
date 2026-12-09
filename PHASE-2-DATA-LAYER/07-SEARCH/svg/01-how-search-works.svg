@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-598 -30 2576 2633" width="2576" height="2633">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-598.0383999999999" y="-30" width="2576.2384" height="2632.75" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">How Search Engines Work — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Why LIKE &#x27;%phone%&#x27; doesn&#x27;t scale, the inverted index, analyzers (including Arabic), and how relevance scores are computed.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Why not just a regex / LIKE?</tspan></text>
+<rect x="0" y="230" width="920" height="229.5" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.9">The slow way</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="306.9">SQL:   SELECT * FROM listings WHERE title ILIKE &#x27;%iphone%&#x27;;</tspan><tspan x="22" y="328.1">Mongo: db.listings.find({ title: /iphone/i })</tspan><tspan x="22" y="349.4"></tspan><tspan x="22" y="370.6">A leading wildcard / unanchored regex can&#x27;t use a normal</tspan><tspan x="22" y="391.9">B-tree index → scans every row. Also: no typo tolerance,</tspan><tspan x="22" y="413.1">no &quot;phones&quot; ↔ &quot;phone&quot;, no ranking by relevance, no</tspan><tspan x="22" y="434.4">Arabic normalisation (أ / إ / ا).</tspan></text>
+<rect x="980" y="230" width="920" height="229.5" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="269.9">What a search engine adds</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="306.9">• an INVERTED INDEX: word → documents containing it</tspan><tspan x="1002" y="328.1">• ANALYZERS: turn text into normalised terms</tspan><tspan x="1002" y="349.4">• SCORING: rank results by how well they match</tspan><tspan x="1002" y="370.6">• features: fuzzy matching, synonyms, autocomplete,</tspan><tspan x="1002" y="391.9">   facets (counts per category / price range),</tspan><tspan x="1002" y="413.1">   highlighting</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="549.9">2. The inverted index</tspan></text>
+<rect x="0" y="579.5" width="460" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="619.7">doc 1: &quot;Used iPhone 13 Pro&quot;</tspan></text>
+<rect x="0" y="669.5" width="460" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="709.7">doc 2: &quot;iPhone charger, new&quot;</tspan></text>
+<rect x="0" y="759.5" width="460" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="799.7">doc 3: &quot;New Samsung phone&quot;</tspan></text>
+<polyline points="464,714.5 600,714.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="532.0" y="706.0">analyze</tspan></text>
+<rect x="620" y="579.5" width="260" height="36" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="750.0" y="602.4">Term</tspan></text>
+<rect x="880" y="579.5" width="400" height="36" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1080.0" y="602.4">Postings (doc ids)</tspan></text>
+<rect x="620" y="615.5" width="260" height="36" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="750.0" y="638.0">iphone</tspan></text>
+<rect x="880" y="615.5" width="400" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1080.0" y="638.0">1, 2</tspan></text>
+<rect x="620" y="651.5" width="260" height="36" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="750.0" y="674.0">13</tspan></text>
+<rect x="880" y="651.5" width="400" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1080.0" y="674.0">1</tspan></text>
+<rect x="620" y="687.5" width="260" height="36" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="749.9999999999999" y="710.0">pro</tspan></text>
+<rect x="880" y="687.5" width="400" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1080.0" y="710.0">1</tspan></text>
+<rect x="620" y="723.5" width="260" height="36" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="750.0" y="746.0">used</tspan></text>
+<rect x="880" y="723.5" width="400" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1080.0" y="746.0">1</tspan></text>
+<rect x="620" y="759.5" width="260" height="36" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="750.0" y="782.0">charger</tspan></text>
+<rect x="880" y="759.5" width="400" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1080.0" y="782.0">2</tspan></text>
+<rect x="620" y="795.5" width="260" height="36" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="749.9999999999999" y="818.0">new</tspan></text>
+<rect x="880" y="795.5" width="400" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1080.0" y="818.0">2, 3</tspan></text>
+<rect x="620" y="831.5" width="260" height="36" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="750.0" y="854.0">samsung</tspan></text>
+<rect x="880" y="831.5" width="400" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1080.0" y="854.0">3</tspan></text>
+<rect x="620" y="867.5" width="260" height="36" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="750.0" y="890.0">phone</tspan></text>
+<rect x="880" y="867.5" width="400" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1080.0" y="890.0">3</tspan></text>
+<rect x="1340" y="579.5" width="560" height="250.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1362" y="619.4">Searching = set operations</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1362" y="656.4">Query &quot;new iphone&quot; → look up two</tspan><tspan x="1362" y="677.6">posting lists: {2,3} and {1,2}.</tspan><tspan x="1362" y="698.9">AND → {2}; OR → {1,2,3}, then rank.</tspan><tspan x="1362" y="720.1"></tspan><tspan x="1362" y="741.4">Lookup cost depends on the number</tspan><tspan x="1362" y="762.6">of matching docs, not the total</tspan><tspan x="1362" y="783.9">number of docs. That&#x27;s why it</tspan><tspan x="1362" y="805.1">scales to millions.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="993.9">3. Analyzers: text → terms (same at index AND query time)</tspan></text>
+<rect x="0" y="1023.5" width="420" height="110" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="1062.8">char filters</tspan><tspan x="210.0" y="1084.0">strip HTML,</tspan><tspan x="210.0" y="1105.3">map characters</tspan></text>
+<polyline points="423,1078.5 477,1078.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="480" y="1023.5" width="420" height="110" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="690.0" y="1073.4">tokenizer</tspan><tspan x="690.0" y="1094.7">split into words</tspan></text>
+<polyline points="903,1078.5 957,1078.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="960" y="1023.5" width="420" height="110" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1170.0" y="1062.8">token filters</tspan><tspan x="1170.0" y="1084.0">lowercase, stop words,</tspan><tspan x="1170.0" y="1105.3">stemming, synonyms</tspan></text>
+<polyline points="1383,1078.5 1437,1078.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1440" y="1023.5" width="420" height="110" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1650.0" y="1073.4">terms</tspan><tspan x="1650.0" y="1094.7">in the index</tspan></text>
+<rect x="0" y="1153.5" width="920" height="229.5" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1193.3">English example</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1230.4">&quot;Running Shoes, NEW!&quot;</tspan><tspan x="22" y="1251.7">→ tokenize: Running | Shoes | NEW</tspan><tspan x="22" y="1272.9">→ lowercase: running | shoes | new</tspan><tspan x="22" y="1294.2">→ stem: run | shoe | new</tspan><tspan x="22" y="1315.4">A search for &quot;shoe&quot; now matches.</tspan></text>
+<rect x="980" y="1153.5" width="920" height="229.5" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1193.3">Arabic needs its own analyzer</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1230.4">Normalisation: alef forms (أ إ آ) become ا, ة becomes ه,</tspan><tspan x="1002" y="1251.7">ى becomes ي, tashkeel and tatweel removed. Result: the</tspan><tspan x="1002" y="1272.9">word سيارة also matches the spelling سياره.</tspan><tspan x="1002" y="1294.2">Light stemming removes prefixes / suffixes (ال, ات, ون).</tspan><tspan x="1002" y="1315.4">Elasticsearch: arabic analyzer; Atlas Search: lucene.arabic.</tspan><tspan x="1002" y="1336.7">Mixed Arabic + English listings → index both ways</tspan><tspan x="1002" y="1357.9">(multi-fields) and query both.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1473.4">4. Relevance: BM25 in plain words</tspan></text>
+<rect x="0" y="1503.0" width="620" height="165.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1542.8">Term frequency</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1579.9">A term appearing more often in a</tspan><tspan x="22" y="1601.2">document raises its score, but with</tspan><tspan x="22" y="1622.4">diminishing returns (10× &quot;iphone&quot;</tspan><tspan x="22" y="1643.7">is not 10× better: stops spam).</tspan></text>
+<rect x="640" y="1503.0" width="620" height="165.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1542.8">Inverse document frequency</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1579.9">Rare terms matter more: matching</tspan><tspan x="662" y="1601.2">&quot;pro&quot; (in few docs) says more than</tspan><tspan x="662" y="1622.4">matching &quot;new&quot; (in half of them).</tspan></text>
+<rect x="1280" y="1503.0" width="620" height="165.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1542.8">Field length</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1579.9">A match in a short field (title: 4</tspan><tspan x="1302" y="1601.2">words) counts more than in a long</tspan><tspan x="1302" y="1622.4">one (description: 300 words).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="1700.8">BM25 is the default in Lucene, Elasticsearch / OpenSearch and Atlas Search. Business signals (boost featured, newer, nearby) are added on top (lesson 04).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1780.7">5. Trade-offs</tspan></text>
+<rect x="0" y="1810.25" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="1848.0">⚖ Trade-off: A separate search engine</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="1888.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1915.3">Fast full-text, typo tolerance, facets, relevance tuning</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="1951.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1978.8">Another system to run; data copied and slightly behind the DB</tspan><tspan x="40" y="2001.3">(lesson 05); more memory</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2037.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2064.8">Use the DB&#x27;s built-in search while it&#x27;s enough (lesson 02);</tspan><tspan x="40" y="2087.3">move when relevance / scale demands it</tspan></text>
+<rect x="980" y="1810.25" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="1848.0">⚖ Trade-off: Aggressive stemming</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="1888.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1915.3">More matches (&quot;cars&quot; finds &quot;car&quot;)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="1951.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1978.8">False matches and lower precision (&quot;university&quot; ~ &quot;universe&quot;)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2015.2">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2042.3">Light stemming + exact-match subfield boosted higher</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2201.2">6. Test yourself</tspan></text>
+<rect x="0" y="2230.75" width="1900" height="342.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2270.6">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2309.6">Q: Why is WHERE title LIKE &#x27;%x%&#x27; slow?</tspan><tspan x="22" y="2333.3">A: A leading wildcard can&#x27;t use a B-tree index, so every row is scanned.</tspan><tspan x="22" y="2357.1"></tspan><tspan x="22" y="2380.8">Q: What is an inverted index?</tspan><tspan x="22" y="2404.6">A: A map from each term to the list of documents containing it.</tspan><tspan x="22" y="2428.3"></tspan><tspan x="22" y="2452.1">Q: Why must the same analyzer run at index and query time?</tspan><tspan x="22" y="2475.8">A: Otherwise query terms won&#x27;t match the stored terms (e.g. case, stems).</tspan><tspan x="22" y="2499.6"></tspan><tspan x="22" y="2523.3">Q: What does IDF reward?</tspan><tspan x="22" y="2547.1">A: Matches on rare terms, which carry more meaning.</tspan></text>
+<ellipse cx="-296.0752" cy="1288.54" rx="206.0752" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-296.0752" y="1271.4">Stemming</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-296.0752" y="1298.0">Cutting words to a root form:</tspan><tspan x="-296.0752" y="1318.0">running → run.</tspan></text>
+<polyline points="-88.0,1288.54 12.0,1288.54" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-329.01919999999996" cy="1574.29" rx="239.01919999999998" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-329.01919999999996" y="1557.1">BM25</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-329.01919999999996" y="1583.7">The standard ranking formula built</tspan><tspan x="-329.01919999999996" y="1603.7">from these three signals.</tspan></text>
+<polyline points="-87.99999999999994,1574.29 12.0,1574.29" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

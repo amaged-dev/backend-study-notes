@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2475 2946" width="2475" height="2946">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2475.328" height="2946.25" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Performance Tuning &amp; Monitoring — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">A repeatable workflow for &#x27;the database is slow&#x27;: find the query, explain it, fix it, verify, and the server metrics that warn you before users do.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. The workflow</tspan></text>
+<rect x="0" y="230" width="460" height="160.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.9">1. Find</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="305.9">Slow query log / profiler,</tspan><tspan x="22" y="325.9">Atlas Query Profiler, APM</tspan><tspan x="22" y="345.9">traces. Sort by total time</tspan><tspan x="22" y="365.9">(count × avg), not by max.</tspan></text>
+<rect x="480" y="230" width="460" height="160.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="269.9">2. Explain</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="305.9">explain(&#x27;executionStats&#x27;):</tspan><tspan x="502" y="325.9">COLLSCAN? SORT stage?</tspan><tspan x="502" y="345.9">keysExamined / docsExamined</tspan><tspan x="502" y="365.9">vs nReturned.</tspan></text>
+<rect x="960" y="230" width="460" height="160.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="269.9">3. Fix</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="305.9">Index (ESR), rewrite the</tspan><tspan x="982" y="325.9">query, reorder the pipeline,</tspan><tspan x="982" y="345.9">project less, paginate,</tspan><tspan x="982" y="365.9">precompute.</tspan></text>
+<rect x="1440" y="230" width="460" height="160.75" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="269.9">4. Verify</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="305.9">Same explain again, p95 /</tspan><tspan x="1462" y="325.9">p99 latency in metrics.</tspan><tspan x="1462" y="345.9">Check write latency didn&#x27;t</tspan><tspan x="1462" y="365.9">get worse from new indexes.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="481.1">2. Finding slow queries</tspan></text>
+<rect x="0" y="510.75" width="920" height="260.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="550.6">Profiler</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="586.7">db.setProfilingLevel(1, { slowms: 100, sampleRate: 0.5 })</tspan><tspan x="22" y="606.7">// 0 = off, 1 = slow only, 2 = everything (never in prod)</tspan><tspan x="22" y="626.7"></tspan><tspan x="22" y="646.7">db.system.profile.find({ millis: { $gt: 100 } })</tspan><tspan x="22" y="666.7">  .sort({ ts: -1 }).limit(20)</tspan><tspan x="22" y="686.7"></tspan><tspan x="22" y="706.7">db.currentOp({ secs_running: { $gt: 5 } })   // running now</tspan><tspan x="22" y="726.7">db.killOp(opid)                               // stop one</tspan></text>
+<rect x="980" y="510.75" width="920" height="260.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="550.6">Why each matters</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="586.7">Ops slower than slowms (default 100 ms) are written to</tspan><tspan x="1002" y="606.7">the log; level 1 also stores them in system.profile with</tspan><tspan x="1002" y="626.7">planSummary, keysExamined, docsExamined.</tspan><tspan x="1002" y="646.7"></tspan><tspan x="1002" y="666.7">Level 2 profiles every op: big overhead, short debugging</tspan><tspan x="1002" y="686.7">only.</tspan><tspan x="1002" y="706.7"></tspan><tspan x="1002" y="726.7">currentOp shows what is running RIGHT NOW: the query</tspan><tspan x="1002" y="746.7">that is locking up the server during an incident.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="861.9">3. Protect the server from your own queries</tspan></text>
+<rect x="0" y="891.5" width="920" height="200.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="931.4">maxTimeMS</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="967.5">await orders.find(filter).maxTimeMS(2000).toArray()</tspan><tspan x="22" y="987.5">await orders.aggregate(pipeline, { maxTimeMS: 5000 })</tspan><tspan x="22" y="1007.5"></tspan><tspan x="22" y="1027.5">// Mongoose</tspan><tspan x="22" y="1047.5">Order.find(filter).maxTimeMS(2000)</tspan></text>
+<rect x="980" y="891.5" width="920" height="200.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="931.4">Why</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="967.5">Without a limit, a bad query keeps running on the server</tspan><tspan x="1002" y="987.5">even after the HTTP request timed out and the user left.</tspan><tspan x="1002" y="1007.5">Ten of those = CPU at 100% for everyone.</tspan><tspan x="1002" y="1027.5"></tspan><tspan x="1002" y="1047.5">maxTimeMS makes the SERVER stop the operation. Set it</tspan><tspan x="1002" y="1067.5">a bit below your HTTP timeout on every user-facing query.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1182.7">4. Server metrics to watch</tspan></text>
+<rect x="0" y="1212.25" width="560" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1238.1">Metric</tspan></text>
+<rect x="560" y="1212.25" width="560" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="1238.1">Healthy</tspan></text>
+<rect x="1120" y="1212.25" width="780" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1510.0" y="1238.1">Problem means</tspan></text>
+<rect x="0" y="1254.25" width="560" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1279.8">scanned objects / returned</tspan></text>
+<rect x="560" y="1254.25" width="560" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="1279.8">close to 1</tspan></text>
+<rect x="1120" y="1254.25" width="780" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1510.0" y="1279.8">missing or wrong indexes (COLLSCAN somewhere)</tspan></text>
+<rect x="0" y="1296.25" width="560" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1321.8">scanAndOrder (in-memory sorts)</tspan></text>
+<rect x="560" y="1296.25" width="560" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="1321.8">near zero</tspan></text>
+<rect x="1120" y="1296.25" width="780" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1510.0" y="1321.8">sorts not served by indexes</tspan></text>
+<rect x="0" y="1338.25" width="560" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1363.8">WiredTiger cache used / dirty</tspan></text>
+<rect x="560" y="1338.25" width="560" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="1363.8">used &lt; ~80%, dirty &lt; ~5%</tspan></text>
+<rect x="1120" y="1338.25" width="780" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1510.0" y="1363.8">working set bigger than RAM / disk can&#x27;t keep up with writes</tspan></text>
+<rect x="0" y="1380.25" width="560" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1405.8">Queued operations / tickets</tspan></text>
+<rect x="560" y="1380.25" width="560" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="1405.8">~0 queued</tspan></text>
+<rect x="1120" y="1380.25" width="780" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1510.0" y="1405.8">too much concurrent work: slow queries piling up</tspan></text>
+<rect x="0" y="1422.25" width="560" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1447.8">Connections</tspan></text>
+<rect x="560" y="1422.25" width="560" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="1447.8">stable</tspan></text>
+<rect x="1120" y="1422.25" width="780" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1510.0" y="1447.8">spikes = pool misconfig or app restarts / leaks</tspan></text>
+<rect x="0" y="1464.25" width="560" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1489.8">Replication lag</tspan></text>
+<rect x="560" y="1464.25" width="560" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="1489.8">seconds</tspan></text>
+<rect x="1120" y="1464.25" width="780" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1510.0" y="1489.8">secondaries can&#x27;t keep up: stale reads, failover risk</tspan></text>
+<rect x="0" y="1506.25" width="560" height="42" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1531.8">Opcounters</tspan></text>
+<rect x="560" y="1506.25" width="560" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="1531.8">matches traffic</tspan></text>
+<rect x="1120" y="1506.25" width="780" height="42" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1510.0" y="1531.8">sudden jump = retry storm or a runaway job</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1638.7">5. Common symptoms and fixes</tspan></text>
+<rect x="0" y="1668.25" width="640" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="1695.1">Symptom</tspan></text>
+<rect x="640" y="1668.25" width="620" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="1695.1">Likely cause</tspan></text>
+<rect x="1260" y="1668.25" width="640" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1580.0" y="1695.1">Fix</tspan></text>
+<rect x="0" y="1712.25" width="640" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="1738.8">One endpoint slow, others fine</tspan></text>
+<rect x="640" y="1712.25" width="620" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="1738.8">missing index / in-memory sort</tspan></text>
+<rect x="1260" y="1712.25" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1580.0" y="1738.8">explain, ESR index</tspan></text>
+<rect x="0" y="1756.25" width="640" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="1782.8">Everything slow at peak</tspan></text>
+<rect x="640" y="1756.25" width="620" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="1782.8">working set &gt; RAM, queued ops</tspan></text>
+<rect x="1260" y="1756.25" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1580.0" y="1782.8">trim indexes / docs, bigger tier, cache hot reads</tspan></text>
+<rect x="0" y="1800.25" width="640" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="1826.8">Slow writes</tspan></text>
+<rect x="640" y="1800.25" width="620" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="1826.8">too many indexes, w: majority with lagging members</tspan></text>
+<rect x="1260" y="1800.25" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1580.0" y="1826.8">drop unused indexes, check replication lag</tspan></text>
+<rect x="0" y="1844.25" width="640" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="1870.8">Slow after a deploy</tspan></text>
+<rect x="640" y="1844.25" width="620" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="1870.8">new query shape / plan cache flip</tspan></text>
+<rect x="1260" y="1844.25" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1580.0" y="1870.8">compare explain before / after, add index</tspan></text>
+<rect x="0" y="1888.25" width="640" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="1914.8">Fast in dev, slow in prod</tspan></text>
+<rect x="640" y="1888.25" width="620" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="1914.8">dev data too small to show scans</tspan></text>
+<rect x="1260" y="1888.25" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1580.0" y="1914.8">test with prod-sized data, check docsExamined</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="1965.3">On Atlas: Performance Advisor suggests indexes from real slow queries; Query Profiler shows them over time. Review suggestions against ESR before creating.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2045.4">6. Trade-offs</tspan></text>
+<rect x="0" y="2075.0" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2112.8">⚖ Trade-off: Profiler level 1 in production</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2153.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2180.1">Real slow queries with plans, always available</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2216.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2243.6">Small write overhead, system.profile is capped and rolls</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2280.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2307.1">Level 1 with a sensible slowms and sampleRate; ship logs to</tspan><tspan x="40" y="2329.6">your log platform for history</tspan></text>
+<rect x="980" y="2075.0" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2112.8">⚖ Trade-off: Bigger instance vs fixing queries</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2153.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2180.1">Bigger instance: fast, no code changes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2216.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2243.6">Costs every month; bad queries grow back into the new limit</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2280.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2307.1">Scale up to stop the bleeding, then fix the top 5 queries by</tspan><tspan x="1020" y="2329.6">total time</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2443.4">7. Test yourself</tspan></text>
+<rect x="0" y="2473.0" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2512.8">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2551.8">Q: Which slow query do you fix first?</tspan><tspan x="22" y="2575.6">A: The one with the highest total time (count × average), not the single slowest.</tspan><tspan x="22" y="2599.3"></tspan><tspan x="22" y="2623.1">Q: What does maxTimeMS protect against?</tspan><tspan x="22" y="2646.8">A: Queries running on the server after the client gave up.</tspan><tspan x="22" y="2670.6"></tspan><tspan x="22" y="2694.3">Q: How do you see what is running right now?</tspan><tspan x="22" y="2718.1">A: db.currentOp(), and db.killOp(opid) to stop one.</tspan><tspan x="22" y="2741.8"></tspan><tspan x="22" y="2765.6">Q: Cache dirty % keeps climbing. Meaning?</tspan><tspan x="22" y="2789.3">A: Writes come faster than the disk can flush them.</tspan><tspan x="22" y="2813.1"></tspan><tspan x="22" y="2836.8">Q: Why can a query be fast in dev and slow in prod?</tspan><tspan x="22" y="2860.6">A: Small dev data hides collection scans; check docsExamined.</tspan></text>
+<ellipse cx="2202.6639999999998" cy="581.42" rx="212.664" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2202.664" y="564.3">slowms</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2202.6639999999998" y="590.9">Threshold in ms above which an</tspan><tspan x="2202.6639999999998" y="610.9">operation counts as slow.</tspan></text>
+<polyline points="1988,581.42 1515.12,581.42" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

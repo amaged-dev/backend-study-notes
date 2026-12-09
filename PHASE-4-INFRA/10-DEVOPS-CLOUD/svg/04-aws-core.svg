@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-611 -30 2589 2716" width="2589" height="2716">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-611.2159999999999" y="-30" width="2589.416" height="2716.0" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">AWS Core for Backend Engineers — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">The services a Node backend actually uses: where code runs, the network around it, storage, databases, messaging, and IAM.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. A typical setup</tspan></text>
+<rect x="0" y="230" width="1300" height="470" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20" y="259.1">VPC 10.0.0.0/16 (one region, 2-3 availability zones)</tspan></text>
+<rect x="30" y="280" width="1240" height="110" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="50" y="306.1">Public subnets: Application Load Balancer, NAT gateway</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="50" y="340.2">reachable from the internet (only on 443)</tspan></text>
+<rect x="30" y="410" width="1240" height="130" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="50" y="436.1">Private subnets (apps): ECS Fargate / EKS / EC2 running Node</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="50" y="470.2">no public IPs; outbound internet via the NAT gateway;</tspan><tspan x="50" y="490.2">security group allows 3000 only FROM the ALB&#x27;s group</tspan></text>
+<rect x="30" y="560" width="1240" height="110" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="50" y="586.1">Private subnets (data): RDS / Aurora, ElastiCache, (Atlas via PrivateLink / peering)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="50" y="620.2">security group allows 5432 / 6379 only FROM the app&#x27;s group</tspan></text>
+<rect x="1360" y="230" width="540" height="293.25" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1382" y="269.9">Outside the VPC (regional services)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1382" y="306.9">S3: files, exports, backups</tspan><tspan x="1382" y="328.1">SQS / SNS / EventBridge: messaging</tspan><tspan x="1382" y="349.4">Secrets Manager / SSM: config</tspan><tspan x="1382" y="370.6">CloudWatch: logs, metrics, alarms</tspan><tspan x="1382" y="391.9">CloudFront: CDN in front of S3 / ALB</tspan><tspan x="1382" y="413.1">Route 53: DNS</tspan><tspan x="1382" y="434.4"></tspan><tspan x="1382" y="455.6">Reach them through the NAT, or VPC</tspan><tspan x="1382" y="476.9">endpoints (cheaper for heavy S3 /</tspan><tspan x="1382" y="498.1">DynamoDB traffic, stays private).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="790.4">2. Where your code runs</tspan></text>
+<rect x="0" y="820" width="320" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="160.0" y="850.9">Option</tspan></text>
+<rect x="320" y="820" width="560" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="600.0" y="850.9">You manage</tspan></text>
+<rect x="880" y="820" width="540" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1150.0" y="850.9">Good for</tspan></text>
+<rect x="1420" y="820" width="480" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1660.0" y="850.9">Watch out</tspan></text>
+<rect x="0" y="872" width="320" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="160.0" y="902.5">EC2</tspan></text>
+<rect x="320" y="872" width="560" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="600.0" y="902.5">OS, patching, scaling groups</tspan></text>
+<rect x="880" y="872" width="540" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1150.0" y="902.5">special needs, steady big load</tspan></text>
+<rect x="1420" y="872" width="480" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1660.0" y="902.5">most ops work</tspan></text>
+<rect x="0" y="924" width="320" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="160.0" y="954.5">ECS Fargate</tspan></text>
+<rect x="320" y="924" width="560" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="600.0" y="954.5">task definitions only</tspan></text>
+<rect x="880" y="924" width="540" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1150.0" y="954.5">containers without servers / k8s</tspan></text>
+<rect x="1420" y="924" width="480" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1660.0" y="954.5">cost per vCPU-hour higher</tspan></text>
+<rect x="0" y="976" width="320" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="160.0" y="1006.5">EKS</tspan></text>
+<rect x="320" y="976" width="560" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="600.0" y="1006.5">Kubernetes objects (+ some cluster ops)</tspan></text>
+<rect x="880" y="976" width="540" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1150.0" y="1006.5">many services, k8s skills</tspan></text>
+<rect x="1420" y="976" width="480" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1660.0" y="1006.5">complexity (lesson 02)</tspan></text>
+<rect x="0" y="1028" width="320" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="160.0" y="1058.5">Lambda</tspan></text>
+<rect x="320" y="1028" width="560" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="600.0" y="1058.5">functions only</tspan></text>
+<rect x="880" y="1028" width="540" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1150.0" y="1058.5">spiky / event-driven work, glue</tspan></text>
+<rect x="1420" y="1028" width="480" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1660.0" y="1049.8">cold starts, 15-min max, DB</tspan><tspan x="1660.0" y="1067.3">connection storms (use RDS Proxy)</tspan></text>
+<rect x="0" y="1080" width="320" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="160.0" y="1110.5">App Runner / Beanstalk</tspan></text>
+<rect x="320" y="1080" width="560" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="600.0" y="1110.5">almost nothing</tspan></text>
+<rect x="880" y="1080" width="540" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1150.0" y="1110.5">simple web apps</tspan></text>
+<rect x="1420" y="1080" width="480" height="52" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1660.0" y="1110.5">less control</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1222.4">3. Storage and databases</tspan></text>
+<rect x="0" y="1252" width="460" height="180.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1291.8">S3</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1328.0">Objects (files), 11 nines</tspan><tspan x="22" y="1348.0">durability. Block public access;</tspan><tspan x="22" y="1368.0">upload / download with</tspan><tspan x="22" y="1388.0">presigned URLs so files never</tspan><tspan x="22" y="1408.0">pass through Node.</tspan></text>
+<rect x="480" y="1252" width="460" height="180.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1291.8">RDS / Aurora</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1328.0">Managed Postgres / MySQL:</tspan><tspan x="502" y="1348.0">backups, Multi-AZ failover,</tspan><tspan x="502" y="1368.0">read replicas. Aurora: storage</tspan><tspan x="502" y="1388.0">replicated across 3 AZs,</tspan><tspan x="502" y="1408.0">faster failover.</tspan></text>
+<rect x="960" y="1252" width="460" height="180.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1291.8">MongoDB on AWS</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1328.0">MongoDB Atlas (runs in your</tspan><tspan x="982" y="1348.0">AWS region, private link) or</tspan><tspan x="982" y="1368.0">DocumentDB (Mongo-compatible</tspan><tspan x="982" y="1388.0">API, NOT MongoDB: some</tspan><tspan x="982" y="1408.0">features differ; test first).</tspan></text>
+<rect x="1440" y="1252" width="460" height="180.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1291.8">ElastiCache</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1328.0">Managed Redis / Valkey:</tspan><tspan x="1462" y="1348.0">replicas, failover, cluster</tspan><tspan x="1462" y="1368.0">mode (→ 06-CACHING-</tspan><tspan x="1462" y="1388.0">MESSAGING 02).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1523.2">4. IAM in one picture</tspan></text>
+<rect x="0" y="1552.75" width="920" height="220.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1592.6">Policies attached to roles</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1628.7">{ &quot;Effect&quot;: &quot;Allow&quot;,</tspan><tspan x="22" y="1648.7">  &quot;Action&quot;: [&quot;s3:PutObject&quot;, &quot;s3:GetObject&quot;],</tspan><tspan x="22" y="1668.7">  &quot;Resource&quot;: &quot;arn:aws:s3:::deal-uploads-prod/listings/*&quot; }</tspan><tspan x="22" y="1688.7"></tspan><tspan x="22" y="1708.7">The orders service runs with a ROLE (ECS task role / EKS</tspan><tspan x="22" y="1728.7">pod identity / IRSA). The SDK picks up temporary</tspan><tspan x="22" y="1748.7">credentials automatically: no access keys in env vars.</tspan></text>
+<rect x="980" y="1552.75" width="920" height="220.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1592.6">Rules</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1628.7">• one role per service, least privilege, specific ARNs</tspan><tspan x="1002" y="1648.7">   (not &quot;Resource&quot;: &quot;*&quot; with &quot;s3:*&quot;)</tspan><tspan x="1002" y="1668.7">• humans log in via SSO, not IAM users with keys</tspan><tspan x="1002" y="1688.7">• separate AWS accounts for prod / staging (Organizations)</tspan><tspan x="1002" y="1708.7">• CloudTrail on: who did what, when</tspan><tspan x="1002" y="1728.7">• root account: MFA, never used day to day</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1863.9">5. Trade-offs</tspan></text>
+<rect x="0" y="1893.5" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="1931.3">⚖ Trade-off: Managed services</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="1971.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1998.6">Backups, failover, patching handled; faster to ship</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2035.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2062.1">Higher unit price; less control; provider lock-in</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2098.5">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2125.6">Managed by default for databases, queues and caches;</tspan><tspan x="40" y="2148.1">self-host only with a strong reason and ops capacity</tspan></text>
+<rect x="980" y="1893.5" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="1931.3">⚖ Trade-off: Multi-AZ everything</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="1971.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1998.6">Survives a data-centre outage</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2035.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2062.1">Roughly double the cost for standby DBs; cross-AZ data</tspan><tspan x="1020" y="2084.6">transfer charges</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2121.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2148.1">Multi-AZ for production databases and app tiers; single-AZ</tspan><tspan x="1020" y="2170.6">for dev / staging</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2284.4">6. Test yourself</tspan></text>
+<rect x="0" y="2314.0" width="1900" height="342.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2353.8">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2392.8">Q: Why put apps and DBs in private subnets?</tspan><tspan x="22" y="2416.6">A: They aren&#x27;t reachable from the internet; only the LB is public.</tspan><tspan x="22" y="2440.3"></tspan><tspan x="22" y="2464.1">Q: How does a container get AWS permissions without access keys?</tspan><tspan x="22" y="2487.8">A: Through its task / pod IAM role; the SDK gets temporary credentials.</tspan><tspan x="22" y="2511.6"></tspan><tspan x="22" y="2535.3">Q: How should users upload files to S3?</tspan><tspan x="22" y="2559.1">A: Presigned URLs directly to S3, not through the Node server.</tspan><tspan x="22" y="2582.8"></tspan><tspan x="22" y="2606.6">Q: Is DocumentDB the same as MongoDB?</tspan><tspan x="22" y="2630.3">A: No: a compatible API with differences; test your queries and features.</tspan></text>
+<ellipse cx="-329.01919999999996" cy="253.16" rx="239.01919999999998" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-329.01919999999996" y="236.0">Availability zone</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-329.01919999999996" y="262.6">A separate data centre in a region</tspan><tspan x="-329.01919999999996" y="282.6">with its own power and network.</tspan></text>
+<polyline points="-87.99999999999994,253.16 10.0,253.16" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-335.60799999999995" cy="614.92" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="597.8">Security group</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="624.4">Firewall rules on instances / ENIs:</tspan><tspan x="-335.60799999999995" y="644.4">which ports from which sources.</tspan></text>
+<polyline points="-88.0,614.92 40.0,614.92" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

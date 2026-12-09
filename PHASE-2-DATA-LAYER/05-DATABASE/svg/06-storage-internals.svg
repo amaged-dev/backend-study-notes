@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-638 -30 3162 3422" width="3162" height="3422">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-637.5711999999999" y="-30" width="3161.9647999999997" height="3422.5" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Storage Internals — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">What the database does under the hood on every write and read — explains a lot of &quot;why is it slow?&quot;.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. How a write survives a crash: the Write-Ahead Log</tspan></text>
+<rect x="0" y="320" width="220" height="80" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="110.0" y="366.2">UPDATE / insert</tspan></text>
+<rect x="330" y="230" width="320" height="90" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="490.0" y="269.6">① WAL / journal</tspan><tspan x="490.0" y="292.1">(append to the end — fast)</tspan></text>
+<rect x="330" y="400" width="320" height="90" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="490.0" y="439.6">② Change in memory</tspan><tspan x="490.0" y="462.1">(cache / buffer pool)</tspan></text>
+<rect x="780" y="320" width="200" height="80" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="880.0" y="366.2">&quot;OK&quot; to app ✓</tspan></text>
+<rect x="1100" y="400" width="330" height="90" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1265.0" y="439.6">③ Data files on disk</tspan><tspan x="1265.0" y="462.1">(later, in batches)</tspan></text>
+<polyline points="224,345 326,280" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<polyline points="224,375 326,440" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<polyline points="654,275 776,350" fill="none" stroke="#2f9e44" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<polyline points="654,445 1096,445" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="875.0" y="436.2">checkpoint</tspan></text>
+<rect x="1480" y="230" width="420" height="193.25" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1502" y="269.9">After a crash</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1502" y="307.9">Memory is lost, but the log</tspan><tspan x="1502" y="330.4">is on disk → the DB REPLAYS</tspan><tspan x="1502" y="352.9">the log since the last</tspan><tspan x="1502" y="375.4">checkpoint. Nothing</tspan><tspan x="1502" y="397.9">acknowledged is lost.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="538.0">Why not write the data files directly? Appending to one log is sequential (fast). Updating pages all over the disk is random (slow). The log lets the DB batch those.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="575.8">PostgreSQL calls it the WAL · MongoDB (WiredTiger) calls it the journal and writes a checkpoint every 60 s · MySQL InnoDB calls it the redo log</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="655.9">2. Pages and the cache — why RAM matters so much</tspan></text>
+<rect x="0" y="685.5" width="1100" height="300" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="721.4">Disk</tspan></text>
+<rect x="30" y="755.5" width="110" height="70" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="85.0" y="785.7">page</tspan><tspan x="85.0" y="805.7">1</tspan></text>
+<rect x="160" y="755.5" width="110" height="70" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="215.0" y="785.7">page</tspan><tspan x="215.0" y="805.7">2</tspan></text>
+<rect x="290" y="755.5" width="110" height="70" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="345.0" y="785.7">page</tspan><tspan x="345.0" y="805.7">3</tspan></text>
+<rect x="420" y="755.5" width="110" height="70" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="475.0" y="785.7">page</tspan><tspan x="475.0" y="805.7">4</tspan></text>
+<rect x="550" y="755.5" width="110" height="70" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="605.0" y="785.7">page</tspan><tspan x="605.0" y="805.7">5</tspan></text>
+<rect x="680" y="755.5" width="110" height="70" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="735.0" y="785.7">page</tspan><tspan x="735.0" y="805.7">6</tspan></text>
+<rect x="810" y="755.5" width="110" height="70" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="865.0" y="785.7">page</tspan><tspan x="865.0" y="805.7">7</tspan></text>
+<rect x="940" y="755.5" width="110" height="70" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="995.0" y="785.7">page</tspan><tspan x="995.0" y="805.7">8</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="863.5">Data is stored and read in PAGES (PostgreSQL: 8 KB).</tspan><tspan x="22" y="887.3">Reading one row = reading its whole page.</tspan></text>
+<rect x="1150" y="685.5" width="750" height="300" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1172" y="721.4">RAM cache</tspan></text>
+<rect x="1180" y="755.5" width="110" height="70" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1235.0" y="785.7">page</tspan><tspan x="1235.0" y="805.7">2</tspan></text>
+<rect x="1320" y="755.5" width="110" height="70" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1375.0" y="785.7">page</tspan><tspan x="1375.0" y="805.7">3</tspan></text>
+<rect x="1460" y="755.5" width="110" height="70" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1515.0" y="785.7">page</tspan><tspan x="1515.0" y="805.7">6</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1172" y="863.5">Hot pages stay in memory → no disk read.</tspan><tspan x="1172" y="887.3">WiredTiger cache default:</tspan><tspan x="1172" y="911.0">the larger of 50% of (RAM − 1 GB) or 256 MB.</tspan></text>
+<polyline points="1104,790.5 1146,790.5" fill="none" stroke="#2f9e44" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="0" y="1024.5">Working set (hot data + indexes) fits in RAM → fast.   It doesn&#x27;t → constant disk reads → everything slows down at once.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1104.9">3. MVCC — readers don&#x27;t block writers</tspan></text>
+<rect x="0" y="1134.5" width="420" height="110" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="1172.8">v1: price 100</tspan><tspan x="210.0" y="1195.3">old version</tspan><tspan x="210.0" y="1217.8">(kept while someone reads it)</tspan></text>
+<rect x="500" y="1134.5" width="420" height="110" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="710.0" y="1172.8">v2: price 120</tspan><tspan x="710.0" y="1195.3">new version</tspan><tspan x="710.0" y="1217.8">(committed)</tspan></text>
+<polyline points="424,1189.5 496,1189.5" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1000" y="1134.5" width="900" height="152.0" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1022" y="1174.3">How it works</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1022" y="1213.3">An update creates a NEW version instead of overwriting.</tspan><tspan x="1022" y="1237.0">A transaction that started earlier keeps reading v1;</tspan><tspan x="1022" y="1260.8">new ones see v2. Nobody waits for a read lock.</tspan></text>
+<rect x="0" y="1294.5" width="920" height="193.25" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1334.3">PostgreSQL</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1372.3">Old row versions (&quot;dead tuples&quot;) stay in the table</tspan><tspan x="22" y="1394.8">until VACUUM cleans them. autovacuum does it</tspan><tspan x="22" y="1417.3">in the background.</tspan><tspan x="22" y="1439.8">Long-running transactions stop the cleanup →</tspan><tspan x="22" y="1462.3">table bloat → slower queries.</tspan></text>
+<rect x="980" y="1294.5" width="920" height="193.25" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1334.3">MongoDB (WiredTiger)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1372.3">Also MVCC: snapshots for reads and transactions.</tspan><tspan x="1002" y="1394.8">Old versions are kept in the cache while needed.</tspan><tspan x="1002" y="1417.3">Very long transactions put pressure on the cache —</tspan><tspan x="1002" y="1439.8">one reason transactions have a 60 s limit by default.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1578.2">4. B-tree vs LSM tree — two ways to store data</tspan></text>
+<rect x="0" y="1607.75" width="920" height="193.25" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1647.6">B-tree (PostgreSQL, MySQL, MongoDB WiredTiger default)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1685.6">• Data kept sorted in pages; updates change pages in place</tspan><tspan x="22" y="1708.1">• Reads: very fast and predictable</tspan><tspan x="22" y="1730.6">• Writes: random page updates</tspan><tspan x="22" y="1753.1"></tspan><tspan x="22" y="1775.6">Best for: general OLTP apps (read-heavy, mixed)</tspan></text>
+<rect x="980" y="1607.75" width="920" height="193.25" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1647.6">LSM tree (Cassandra, RocksDB, ScyllaDB)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1685.6">• Writes go to an in-memory table (memtable)</tspan><tspan x="1002" y="1708.1">• When full → flushed as a sorted file (SSTable)</tspan><tspan x="1002" y="1730.6">• Background compaction merges files</tspan><tspan x="1002" y="1753.1">• Reads may check several files (bloom filters help)</tspan><tspan x="1002" y="1775.6">Best for: huge write volume (logs, IoT, events)</tspan></text>
+<rect x="980" y="1821.0" width="260" height="70" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1110.0" y="1850.6">memtable</tspan><tspan x="1110.0" y="1873.1">(RAM)</tspan></text>
+<polyline points="1244,1856.0 1316,1856.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1280.0" y="1847.5">flush</tspan></text>
+<rect x="1320" y="1831.0" width="100" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1370.0" y="1861.2">SST 1</tspan></text>
+<rect x="1440" y="1831.0" width="100" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1490.0" y="1861.2">SST 2</tspan></text>
+<rect x="1560" y="1831.0" width="100" height="50" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1610.0" y="1861.2">SST 3</tspan></text>
+<polyline points="1500,1885.0 1500,1931.0" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="1380" y="1935.0" width="240" height="50" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1500.0" y="1965.2">compaction → bigger SST</tspan></text>
+<rect x="0" y="1821.0" width="900" height="160" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="450.0" y="1883.4">Rule of thumb: B-tree = read-optimized, LSM = write-optimized.</tspan><tspan x="450.0" y="1907.2">Every engine pays somewhere: write amplification,</tspan><tspan x="450.0" y="1930.9">read amplification or space.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2071.4">5. Row store vs column store (OLTP vs OLAP)</tspan></text>
+<rect x="0" y="2101.0" width="920" height="280" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2136.9">Row store — one row kept together</tspan></text>
+<rect x="30" y="2171.0" width="860" height="46" rx="12" fill="#ffffff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="460.0" y="2199.2">id 1 | name | email | country | total | created_at</tspan></text>
+<rect x="30" y="2223.0" width="860" height="46" rx="12" fill="#ffffff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="460.0" y="2251.2">id 2 | name | email | country | total | created_at</tspan></text>
+<rect x="30" y="2275.0" width="860" height="46" rx="12" fill="#ffffff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="460.0" y="2303.2">id 3 | name | email | country | total | created_at</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2354.1">Fetch / update ONE order fast → OLTP (your API)</tspan></text>
+<rect x="980" y="2101.0" width="920" height="280" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2136.9">Column store — one column kept together</tspan></text>
+<rect x="1010" y="2171.0" width="200" height="150" rx="12" fill="#ffffff" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1110.0" y="2221.2">id</tspan><tspan x="1110.0" y="2241.2">…</tspan><tspan x="1110.0" y="2261.2">…</tspan><tspan x="1110.0" y="2281.2">…</tspan></text>
+<rect x="1230" y="2171.0" width="200" height="150" rx="12" fill="#ffffff" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1330.0" y="2221.2">country</tspan><tspan x="1330.0" y="2241.2">…</tspan><tspan x="1330.0" y="2261.2">…</tspan><tspan x="1330.0" y="2281.2">…</tspan></text>
+<rect x="1450" y="2171.0" width="200" height="150" rx="12" fill="#ffffff" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="2221.2">total</tspan><tspan x="1550.0" y="2241.2">…</tspan><tspan x="1550.0" y="2261.2">…</tspan><tspan x="1550.0" y="2281.2">…</tspan></text>
+<rect x="1670" y="2171.0" width="200" height="150" rx="12" fill="#ffffff" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1770.0" y="2221.2">date</tspan><tspan x="1770.0" y="2241.2">…</tspan><tspan x="1770.0" y="2261.2">…</tspan><tspan x="1770.0" y="2281.2">…</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2354.1">SUM(total) over 1 billion rows fast → OLAP (analytics)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="2419.1">Column stores: ClickHouse, BigQuery, Redshift, Snowflake. Don&#x27;t run heavy analytics on your production OLTP database — copy the data to one of these.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2499.2">6. Trade-offs</tspan></text>
+<rect x="0" y="2528.75" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2566.6">⚖ Trade-off: Durability settings</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2606.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2633.8">Flush the log on every commit → nothing acknowledged is lost</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2670.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2697.3">Each commit waits for the disk (fsync) → lower write throughput</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2733.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2760.8">Keep full durability for business data</tspan><tspan x="40" y="2783.3">Relax only for data you can lose (metrics, caches):</tspan><tspan x="40" y="2805.8">PostgreSQL synchronous_commit = off, MongoDB w: 1 / j: false</tspan></text>
+<rect x="980" y="2528.75" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2566.6">⚖ Trade-off: Long-running transactions</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2606.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2633.8">Simple to reason about one big unit of work</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2670.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2697.3">Hold old versions → bloat (PostgreSQL), cache pressure (MongoDB)</tspan><tspan x="1020" y="2719.8">Hold locks longer → more waiting</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2756.2">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2783.3">Keep transactions short; batch big jobs into chunks</tspan><tspan x="1020" y="2805.8">Alert on transactions open longer than a few minutes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2919.7">7. Test yourself</tspan></text>
+<rect x="0" y="2949.25" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2989.1">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3028.1">Q: What is a WAL and why is it fast?</tspan><tspan x="22" y="3051.8">A: A log written before data files; sequential appends are fast and let the DB recover after a crash.</tspan><tspan x="22" y="3075.6"></tspan><tspan x="22" y="3099.3">Q: Why does performance drop suddenly when data grows?</tspan><tspan x="22" y="3123.1">A: The working set no longer fits in RAM → reads hit the disk.</tspan><tspan x="22" y="3146.8"></tspan><tspan x="22" y="3170.6">Q: What is MVCC?</tspan><tspan x="22" y="3194.3">A: Keeping several versions of a row so readers and writers don&#x27;t block each other.</tspan><tspan x="22" y="3218.1"></tspan><tspan x="22" y="3241.8">Q: Why does PostgreSQL need VACUUM?</tspan><tspan x="22" y="3265.6">A: Updates leave dead row versions; VACUUM reclaims them.</tspan><tspan x="22" y="3289.3"></tspan><tspan x="22" y="3313.1">Q: B-tree vs LSM?</tspan><tspan x="22" y="3336.8">A: B-tree: read-optimized, update in place. LSM: write-optimized, append + compaction.</tspan></text>
+<ellipse cx="-315.84159999999997" cy="189.84" rx="225.84159999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-315.84159999999997" y="172.7">Write-Ahead Log (WAL)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-315.84159999999997" y="199.3">Every change is written to a log</tspan><tspan x="-315.84159999999997" y="219.3">BEFORE the data files.</tspan></text>
+<polyline points="-88.0,189.84 -10.0,189.84" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-342.19679999999994" cy="482.02" rx="252.19679999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-342.19679999999994" y="464.9">Sequential vs random I/O</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-342.19679999999994" y="491.5">Writing one place in order is much</tspan><tspan x="-342.19679999999994" y="511.5">faster than jumping around the disk.</tspan></text>
+<polyline points="-87.99999999999994,482.02 -10.0,531.78" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-243.3648" cy="619.29" rx="153.3648" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-243.3648" y="602.1">Redo log</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-243.3648" y="628.7">InnoDB&#x27;s name for its</tspan><tspan x="-243.3648" y="648.7">write-ahead log.</tspan></text>
+<polyline points="-88.0,619.29 -10.0,569.53" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-322.43039999999996" cy="857.28" rx="232.43039999999996" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-322.43039999999996" y="840.1">Page</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-322.43039999999996" y="866.7">Fixed-size block the DB reads and</tspan><tspan x="-322.43039999999996" y="886.7">writes at once (e.g. 8 KB).</tspan></text>
+<polyline points="-88.0,857.28 12.0,857.28" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-348.78559999999993" cy="1094.34" rx="258.78559999999993" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-348.78559999999993" y="1077.2">MVCC</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-348.78559999999993" y="1103.8">Multi-Version Concurrency Control:</tspan><tspan x="-348.78559999999993" y="1123.8">keep row versions instead of locking.</tspan></text>
+<polyline points="-88.0,1094.34 -10.0,1094.34" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-322.43039999999996" cy="1266.64" rx="232.43039999999996" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-322.4304" y="1249.5">Dead tuple</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-322.43039999999996" y="1276.1">An old row version no transaction</tspan><tspan x="-322.43039999999996" y="1296.1">needs anymore (PostgreSQL).</tspan></text>
+<polyline points="-88.0,1266.64 12.0,1366.41" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-342.19679999999994" cy="1403.91" rx="252.19679999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-342.1967999999999" y="1386.8">VACUUM / autovacuum</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-342.19679999999994" y="1413.4">PostgreSQL process that removes dead</tspan><tspan x="-342.19679999999994" y="1433.4">tuples and reuses their space.</tspan></text>
+<polyline points="-87.99999999999994,1403.91 12.0,1388.91" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-342.19679999999994" cy="1541.18" rx="252.19679999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-342.1967999999999" y="1524.0">Bloat</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-342.19679999999994" y="1550.6">Table / index files much bigger than</tspan><tspan x="-342.19679999999994" y="1570.6">the live data → more pages to read.</tspan></text>
+<polyline points="-87.99999999999994,1541.18 12.0,1456.41" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-335.60799999999995" cy="1900.905" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="1883.8">Write / read amplification</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="1910.4">One logical write (or read) turning</tspan><tspan x="-335.60799999999995" y="1930.4">into many physical ones.</tspan></text>
+<polyline points="-88.0,1900.905 170.01,1900.905" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-335.60799999999995" cy="2347.78" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="2330.6">OLTP</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-335.60799999999995" y="2357.2">Online Transaction Processing:</tspan><tspan x="-335.60799999999995" y="2377.2">many small reads/writes (your API).</tspan></text>
+<polyline points="-88.0,2347.78 12.0,2347.78" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="-315.84159999999997" cy="2691.41" rx="225.84159999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-315.84159999999997" y="2674.3">fsync</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-315.84159999999997" y="2700.9">System call forcing data from OS</tspan><tspan x="-315.84159999999997" y="2720.9">buffers onto the physical disk.</tspan></text>
+<polyline points="-88.0,2691.41 30.0,2691.41" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2235.608" cy="456.16" rx="245.60799999999995" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2235.6079999999997" y="439.0">Checkpoint</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2235.608" y="465.6">Moment when changed pages in memory</tspan><tspan x="2235.608" y="485.6">are written to the data files.</tspan></text>
+<polyline points="1988,456.16 1376.1799999999998,456.16" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2222.4304" cy="881.03" rx="232.43039999999996" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2222.4303999999997" y="873.9">WiredTiger</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2222.4303999999997" y="900.5">MongoDB&#x27;s default storage engine.</tspan></text>
+<polyline points="1988,881.03 1459.5,881.03" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2222.4304" cy="1507.505" rx="232.43039999999996" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2222.4304" y="1490.4">Memtable</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2222.4303999999997" y="1517.0">Sorted in-memory buffer of recent</tspan><tspan x="2222.4303999999997" y="1537.0">writes in an LSM engine.</tspan></text>
+<polyline points="1988,1507.505 1473.36,1679.66" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2202.6639999999998" cy="1644.775" rx="212.664" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2202.6639999999998" y="1627.6">SSTable</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2202.6639999999998" y="1654.2">Sorted String Table: immutable</tspan><tspan x="2202.6639999999998" y="1674.2">sorted file on disk.</tspan></text>
+<polyline points="1988,1644.775 1515.12,1702.16" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2222.4304" cy="1782.045" rx="232.43039999999996" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2222.4303999999997" y="1764.9">Compaction</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2222.4303999999997" y="1791.5">Merging SSTables and dropping old</tspan><tspan x="2222.4303999999997" y="1811.5">versions / deleted keys.</tspan></text>
+<polyline points="1988,1782.045 1389.84,1724.66" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2242.1968" cy="1919.315" rx="252.19679999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2242.1967999999997" y="1902.2">Bloom filter</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2242.1967999999997" y="1928.8">Tiny structure that says &quot;definitely</tspan><tspan x="2242.1967999999997" y="1948.8">not here&quot; → skips files.</tspan></text>
+<polyline points="1988,1919.315 1556.88,1747.16" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2196.0752" cy="2347.78" rx="206.0752" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2196.0751999999998" y="2330.6">OLAP</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2196.0751999999998" y="2357.2">Online Analytical Processing:</tspan><tspan x="2196.0751999999998" y="2377.2">big scans and aggregations.</tspan></text>
+<polyline points="1988,2347.78 1609.08,2347.78" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

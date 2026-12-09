@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2528 2855" width="2528" height="2855">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2528.0384" height="2855.0" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Multi-Tenancy in MongoDB — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Many customers (stores, companies) in one system: the three ways to separate them, how tenantId shapes every index, and how to make leaks impossible.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Three models</tspan></text>
+<rect x="0" y="230" width="400" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="200.0" y="258.9">Model</tspan></text>
+<rect x="400" y="230" width="620" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="710.0" y="258.9">Pros</tspan></text>
+<rect x="1020" y="230" width="880" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1460.0" y="258.9">Cons</tspan></text>
+<rect x="0" y="278" width="400" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="200.0" y="306.6">Shared collections + tenantId</tspan></text>
+<rect x="400" y="278" width="620" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="710.0" y="306.6">cheap, simple ops, easy cross-tenant reports</tspan></text>
+<rect x="1020" y="278" width="880" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1460.0" y="306.6">one missed filter = data leak; noisy neighbours</tspan></text>
+<rect x="0" y="326" width="400" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="200.0" y="354.6">Database per tenant</tspan></text>
+<rect x="400" y="326" width="620" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="710.0" y="354.6">strong isolation, easy per-tenant backup / delete</tspan></text>
+<rect x="1020" y="326" width="880" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1460.0" y="354.6">thousands of DBs × collections × indexes = files + memory per tenant</tspan></text>
+<rect x="0" y="374" width="400" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="200.0" y="402.6">Cluster per tenant</tspan></text>
+<rect x="400" y="374" width="620" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="710.0" y="402.6">full isolation, per-tenant region / hardware</tspan></text>
+<rect x="1020" y="374" width="880" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1460.0" y="402.6">expensive, many clusters to upgrade and monitor</tspan></text>
+<rect x="0" y="422" width="400" height="48" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="200.0" y="450.6">Postgres equivalent</tspan></text>
+<rect x="400" y="422" width="620" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="710.0" y="450.6">tenant_id + Row-Level Security / schema per tenant / DB per tenant</tspan></text>
+<rect x="1020" y="422" width="880" height="48" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1460.0" y="450.6">same trade-offs; RLS enforces filters in the DB</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="503.1">Common answer: shared collections for most tenants, a dedicated database / cluster for the few biggest or regulated ones (hybrid).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="583.1">2. tenantId comes first everywhere</tspan></text>
+<rect x="0" y="612.75" width="920" height="240.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="652.6">Indexes</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="688.7">db.orders.createIndex({ tenantId: 1, status: 1, createdAt: -1 })</tspan><tspan x="22" y="708.7">db.orders.createIndex({ tenantId: 1, orderNo: 1 }, { unique: true })</tspan><tspan x="22" y="728.7"></tspan><tspan x="22" y="748.7">// shard key for big shared collections</tspan><tspan x="22" y="768.7">sh.shardCollection(&#x27;shop.orders&#x27;, { tenantId: 1, _id: 1 })</tspan></text>
+<rect x="980" y="612.75" width="920" height="240.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="652.6">Why first</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="688.7">Every query filters by tenantId (equality), so ESR puts</tspan><tspan x="1002" y="708.7">it first: each tenant gets its own slice of the index.</tspan><tspan x="1002" y="728.7"></tspan><tspan x="1002" y="748.7">Unique constraints become per tenant: two stores can</tspan><tspan x="1002" y="768.7">both have order #1001.</tspan><tspan x="1002" y="788.7"></tspan><tspan x="1002" y="808.7">As a shard key prefix, one tenant&#x27;s queries target few</tspan><tspan x="1002" y="828.7">shards; add _id so a huge tenant can still be split.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="943.9">3. Make the tenant filter impossible to forget</tspan></text>
+<rect x="0" y="973.5" width="920" height="249.5" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1013.4">Repository / plugin</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1048.5">// every query goes through a scoped repository</tspan><tspan x="22" y="1067.2">class OrdersRepo {</tspan><tspan x="22" y="1086.0">  constructor(private tenantId: ObjectId) {}</tspan><tspan x="22" y="1104.8">  find(filter) {</tspan><tspan x="22" y="1123.5">    return orders.find({ ...filter, tenantId: this.tenantId })</tspan><tspan x="22" y="1142.2">  }</tspan><tspan x="22" y="1161.0">}</tspan><tspan x="22" y="1179.8">// tenantId comes from the auth token, never from the body</tspan></text>
+<rect x="980" y="973.5" width="920" height="249.5" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1013.4">Why</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1048.5">Developers WILL forget { tenantId } in one query out of</tspan><tspan x="1002" y="1067.2">hundreds. Enforce it in one place: a scoped repository,</tspan><tspan x="1002" y="1086.0">a Mongoose plugin that adds it in pre(&#x27;find&#x27;) hooks, or</tspan><tspan x="1002" y="1104.8">an aggregation helper that prepends the $match.</tspan><tspan x="1002" y="1123.5"></tspan><tspan x="1002" y="1142.2">Remember Mongoose hooks don&#x27;t cover every API</tspan><tspan x="1002" y="1161.0">(aggregate needs its own hook, raw driver calls none).</tspan><tspan x="1002" y="1179.8">Add tests that call each endpoint as tenant B and</tspan><tspan x="1002" y="1198.5">expect zero tenant-A data.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1313.4">4. Noisy neighbours and big tenants</tspan></text>
+<rect x="0" y="1343.0" width="620" height="180.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1382.8">Limit per tenant</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1419.0">Rate limits and quotas per tenant</tspan><tspan x="22" y="1439.0">at the API. Heavy exports / reports</tspan><tspan x="22" y="1459.0">in queues with per-tenant</tspan><tspan x="22" y="1479.0">concurrency, on secondaries.</tspan></text>
+<rect x="640" y="1343.0" width="620" height="180.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1382.8">Measure per tenant</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1419.0">Log tenantId with slow queries</tspan><tspan x="662" y="1439.0">and request metrics so you can</tspan><tspan x="662" y="1459.0">see which tenant causes load</tspan><tspan x="662" y="1479.0">(and who to bill).</tspan></text>
+<rect x="1280" y="1343.0" width="620" height="180.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1382.8">Move big ones out</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1419.0">A tenant growing far beyond the</tspan><tspan x="1302" y="1439.0">rest moves to its own database or</tspan><tspan x="1302" y="1459.0">cluster. Code that always goes</tspan><tspan x="1302" y="1479.0">through a &#x27;tenant → connection&#x27;</tspan><tspan x="1302" y="1499.0">lookup makes this a config change.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1614.2">5. Tenant lifecycle</tspan></text>
+<rect x="0" y="1643.75" width="460" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1670.6">Task</tspan></text>
+<rect x="460" y="1643.75" width="720" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="820.0" y="1670.6">Shared collections</tspan></text>
+<rect x="1180" y="1643.75" width="720" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1540.0" y="1670.6">Database per tenant</tspan></text>
+<rect x="0" y="1687.75" width="460" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1714.3">Delete a tenant (contract end, GDPR)</tspan></text>
+<rect x="460" y="1687.75" width="720" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="820.0" y="1714.3">batched deleteMany by tenantId in every collection</tspan></text>
+<rect x="1180" y="1687.75" width="720" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1540.0" y="1714.3">dropDatabase: instant</tspan></text>
+<rect x="0" y="1731.75" width="460" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1758.3">Export a tenant&#x27;s data</tspan></text>
+<rect x="460" y="1731.75" width="720" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="820.0" y="1758.3">query each collection by tenantId</tspan></text>
+<rect x="1180" y="1731.75" width="720" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1540.0" y="1758.3">mongodump --db</tspan></text>
+<rect x="0" y="1775.75" width="460" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1802.3">Restore one tenant</tspan></text>
+<rect x="460" y="1775.75" width="720" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="820.0" y="1802.3">hard: restore elsewhere and copy that tenant back</tspan></text>
+<rect x="1180" y="1775.75" width="720" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1540.0" y="1802.3">restore one database</tspan></text>
+<rect x="0" y="1819.75" width="460" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1846.3">Schema migration</tspan></text>
+<rect x="460" y="1819.75" width="720" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="820.0" y="1846.3">one backfill for everyone</tspan></text>
+<rect x="1180" y="1819.75" width="720" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1540.0" y="1846.3">run on every database (thousands of runs)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1954.2">6. Trade-offs</tspan></text>
+<rect x="0" y="1983.75" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2021.5">⚖ Trade-off: Collection per tenant</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2061.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2088.8">Looks isolated, easy to drop</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2125.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2152.3">Thousands of collections + indexes: memory, slow startup, anti-pattern</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2188.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2215.8">Avoid; use tenantId in shared collections or a database</tspan><tspan x="40" y="2238.3">per tenant for the few that need isolation</tspan></text>
+<rect x="980" y="1983.75" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2021.5">⚖ Trade-off: Shared vs isolated</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2061.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2088.8">Shared: cheap and simple to run</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2125.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2152.3">Leak risk from one missing filter, noisy neighbours</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2188.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2215.8">Shared + enforced scoping + per-tenant limits; isolate</tspan><tspan x="1020" y="2238.3">only big / regulated tenants</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2352.2">7. Test yourself</tspan></text>
+<rect x="0" y="2381.75" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2421.6">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2460.6">Q: Where does tenantId go in compound indexes?</tspan><tspan x="22" y="2484.3">A: First: every query filters it by equality.</tspan><tspan x="22" y="2508.1"></tspan><tspan x="22" y="2531.8">Q: Where should the tenantId in a query come from?</tspan><tspan x="22" y="2555.6">A: The authenticated token / session, never the request body.</tspan><tspan x="22" y="2579.3"></tspan><tspan x="22" y="2603.1">Q: How do you stop a forgotten tenant filter?</tspan><tspan x="22" y="2626.8">A: Scoped repository or plugin that always adds it, plus cross-tenant tests.</tspan><tspan x="22" y="2650.6"></tspan><tspan x="22" y="2674.3">Q: Why not one collection per tenant?</tspan><tspan x="22" y="2698.1">A: Thousands of collections and indexes cost memory and files.</tspan><tspan x="22" y="2721.8"></tspan><tspan x="22" y="2745.6">Q: Unique order number per store?</tspan><tspan x="22" y="2769.3">A: Unique index on { tenantId, orderNo }.</tspan></text>
+<ellipse cx="2229.0192" cy="301.93" rx="239.01919999999998" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2229.0192" y="284.8">Noisy neighbour</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2229.0191999999997" y="311.4">One tenant&#x27;s heavy load slows down</tspan><tspan x="2229.0191999999997" y="331.4">the others on shared resources.</tspan></text>
+<polyline points="1988,301.93 1662.8200000000002,301.93" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

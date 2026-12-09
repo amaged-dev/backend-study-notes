@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 1960 700" width="1960" height="700">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="1960" height="699.5" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="44" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="41.8">Partitioning — the simple version</tspan></text>
+<rect x="0" y="150" width="300" height="100" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="193.7">orders</tspan><tspan x="150.0" y="219.9">(one name for the app)</tspan></text>
+<rect x="520" y="100" width="300" height="58" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="670.0" y="135.5">orders · Sep</tspan></text>
+<polyline points="304,200 516,129" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="520" y="170" width="300" height="58" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="670.0" y="205.5">orders · Oct</tspan></text>
+<polyline points="304,200 516,199" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="520" y="240" width="300" height="58" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="670.0" y="275.5">orders · Nov</tspan></text>
+<polyline points="304,200 516,269" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="920" y="100" width="980" height="159.5" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="942" y="139.8">The idea</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="942" y="180.7">One big table is stored as smaller pieces</tspan><tspan x="942" y="206.9">on the SAME server, split by a column (usually the date).</tspan><tspan x="942" y="233.2">The app keeps querying one table.</tspan></text>
+<rect x="0" y="360" width="600" height="159.5" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="399.9">Faster queries</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="440.7">Filter by the date → the DB opens</tspan><tspan x="22" y="466.9">only the pieces that can match.</tspan></text>
+<rect x="650" y="360" width="600" height="159.5" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="399.9">Instant cleanup</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="440.7">Old month? Drop its piece in</tspan><tspan x="672" y="466.9">milliseconds, instead of deleting</tspan><tspan x="672" y="493.2">millions of rows.</tspan></text>
+<rect x="1300" y="360" width="600" height="159.5" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="399.9">Not more capacity</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="440.7">Still one server.</tspan><tspan x="1322" y="466.9">More capacity = sharding</tspan><tspan x="1322" y="493.2">(pieces on different servers).</tspan></text>
+<rect x="0" y="559.5" width="1900" height="80" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="593.2">Use it for very big tables where most queries filter by one column.</tspan><tspan x="950.0" y="619.5">Queries WITHOUT that column must search every piece → slower.</tspan></text>
+</svg>

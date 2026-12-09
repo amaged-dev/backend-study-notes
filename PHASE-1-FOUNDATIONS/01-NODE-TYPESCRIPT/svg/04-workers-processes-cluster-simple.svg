@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 1960 451" width="1960" height="451">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="1960" height="450.75" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="42" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="39.9">Worker Threads, Child Processes &amp; Cluster — the simple version</tspan></text>
+<rect x="0" y="100" width="600" height="180.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="139.8">worker_threads</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="179.8">Extra JS threads in one process.</tspan><tspan x="22" y="204.8">For CPU-heavy work (images,</tspan><tspan x="22" y="229.8">hashing, parsing). Use a pool.</tspan></text>
+<rect x="650" y="100" width="600" height="180.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="139.8">child_process</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="672" y="179.8">Run another program (ffmpeg)</tspan><tspan x="672" y="204.8">or another Node process.</tspan><tspan x="672" y="229.8">Never build shell commands</tspan><tspan x="672" y="254.8">from user input.</tspan></text>
+<rect x="1300" y="100" width="600" height="180.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="139.8">cluster / PM2</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1322" y="179.8">Several copies of your server</tspan><tspan x="1322" y="204.8">to use all CPU cores.</tspan></text>
+<rect x="0" y="320.75" width="1900" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="362.9">Threads help CPU work, not I/O. In Kubernetes: one Node process per pod, add more pods.</tspan></text>
+</svg>

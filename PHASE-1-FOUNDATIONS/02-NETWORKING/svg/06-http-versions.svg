@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2528 2874" width="2528" height="2874">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2528.0384" height="2873.5" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">HTTP/1.1 vs HTTP/2 vs HTTP/3 — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">How each version uses connections, which head-of-line blocking each one fixes, and what it changes for a backend behind a load balancer.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Three requests (A, B, C) where A&#x27;s response is slow</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="249.0">HTTP/1.1 — one connection</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="298.1">conn 1</tspan></text>
+<rect x="170" y="270" width="520" height="44" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="430.0" y="296.9">A (slow)</tspan></text>
+<rect x="700" y="270" width="200" height="44" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="800.0" y="296.9">B</tspan></text>
+<rect x="910" y="270" width="200" height="44" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1010.0" y="296.9">C</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1150" y="296.1">B and C wait for A to finish:</tspan><tspan x="1150" y="317.4">HTTP-level head-of-line blocking.</tspan><tspan x="1150" y="338.6">Browsers open ~6 connections per</tspan><tspan x="1150" y="359.9">host to work around it.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="0" y="389.0">HTTP/2 — one connection, many streams</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="438.1">conn 1</tspan></text>
+<rect x="170" y="410" width="520" height="44" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="430.0" y="436.9">A (slow, stream 1)</tspan></text>
+<rect x="230" y="465" width="200" height="44" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="330.0" y="491.9">B (stream 3)</tspan></text>
+<rect x="290" y="520" width="200" height="44" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="390.0" y="546.9">C (stream 5)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1150" y="446.1">Frames of A, B, C interleave on ONE</tspan><tspan x="1150" y="467.4">TCP connection: B and C finish first.</tspan><tspan x="1150" y="488.6">But one lost TCP packet stalls ALL</tspan><tspan x="1150" y="509.9">streams (TCP-level HOL blocking).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="0" y="619.0">HTTP/3 — QUIC over UDP</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="668.1">conn 1</tspan></text>
+<rect x="170" y="640" width="520" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="430.0" y="666.9">A (slow)</tspan></text>
+<rect x="230" y="695" width="200" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="330.0" y="721.9">B</tspan></text>
+<rect x="290" y="750" width="200" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="390.0" y="776.9">C</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1150" y="676.1">Streams are independent at the</tspan><tspan x="1150" y="697.4">transport level too: a lost packet</tspan><tspan x="1150" y="718.6">only delays ITS stream.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="900.4">2. Side by side</tspan></text>
+<rect x="0" y="930" width="330" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="165.0" y="958.2"></tspan></text>
+<rect x="330" y="930" width="520" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="590.0" y="958.2">HTTP/1.1</tspan></text>
+<rect x="850" y="930" width="520" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1110.0" y="958.2">HTTP/2</tspan></text>
+<rect x="1370" y="930" width="530" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1635.0" y="958.2">HTTP/3</tspan></text>
+<rect x="0" y="976" width="330" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="165.0" y="1003.9">Transport</tspan></text>
+<rect x="330" y="976" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="590.0" y="1003.9">TCP (+ TLS)</tspan></text>
+<rect x="850" y="976" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1110.0" y="1003.9">TCP + TLS (h2 in practice)</tspan></text>
+<rect x="1370" y="976" width="530" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1635.0" y="1003.9">QUIC over UDP, TLS 1.3 built in</tspan></text>
+<rect x="0" y="1022" width="330" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="165.0" y="1049.9">Format</tspan></text>
+<rect x="330" y="1022" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="590.0" y="1049.9">text headers</tspan></text>
+<rect x="850" y="1022" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1110.0" y="1049.9">binary frames</tspan></text>
+<rect x="1370" y="1022" width="530" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1635.0" y="1049.9">binary frames</tspan></text>
+<rect x="0" y="1068" width="330" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="165.0" y="1095.9">Parallel requests</tspan></text>
+<rect x="330" y="1068" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="590.0" y="1095.9">one at a time per connection</tspan></text>
+<rect x="850" y="1068" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1110.0" y="1095.9">many streams per connection</tspan></text>
+<rect x="1370" y="1068" width="530" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1635.0" y="1095.9">many independent streams</tspan></text>
+<rect x="0" y="1114" width="330" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="165.0" y="1141.9">Header compression</tspan></text>
+<rect x="330" y="1114" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="590.0" y="1141.9">none (repeated cookies, tokens)</tspan></text>
+<rect x="850" y="1114" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1110.0" y="1141.9">HPACK</tspan></text>
+<rect x="1370" y="1114" width="530" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1635.0" y="1141.9">QPACK</tspan></text>
+<rect x="0" y="1160" width="330" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="165.0" y="1187.9">New connection cost</tspan></text>
+<rect x="330" y="1160" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="590.0" y="1187.9">TCP + TLS: ~2 RTT</tspan></text>
+<rect x="850" y="1160" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1110.0" y="1187.9">TCP + TLS: ~2 RTT</tspan></text>
+<rect x="1370" y="1160" width="530" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1635.0" y="1187.9">~1 RTT (0-RTT on resume)</tspan></text>
+<rect x="0" y="1206" width="330" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="165.0" y="1233.9">Network change (Wi-Fi → 4G)</tspan></text>
+<rect x="330" y="1206" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="590.0" y="1233.9">connection dies</tspan></text>
+<rect x="850" y="1206" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1110.0" y="1233.9">connection dies</tspan></text>
+<rect x="1370" y="1206" width="530" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1635.0" y="1233.9">survives (connection IDs)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1342.4">3. What it means for a Node backend</tspan></text>
+<rect x="0" y="1372" width="920" height="250.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1411.8">The usual setup</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1448.9">browser / app ⇄ (h2 or h3) ⇄ CDN / ALB / Nginx</tspan><tspan x="22" y="1470.2">                                  ⇄ (HTTP/1.1 keep-alive) ⇄ Node</tspan><tspan x="22" y="1491.4"></tspan><tspan x="22" y="1512.7">The edge speaks HTTP/2 / HTTP/3 to clients (where latency and</tspan><tspan x="22" y="1533.9">flaky mobile networks are). Inside the data centre, RTT is</tspan><tspan x="22" y="1555.2">&lt; 1 ms, so HTTP/1.1 with a pool of keep-alive connections is</tspan><tspan x="22" y="1576.4">usually fine and simpler. You often get h2 / h3 for free just</tspan><tspan x="22" y="1597.7">by enabling it on the CDN / LB.</tspan></text>
+<rect x="980" y="1372" width="920" height="250.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1411.8">When Node itself must speak HTTP/2</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1448.9">• gRPC (requires HTTP/2, lesson 09)</tspan><tspan x="1002" y="1470.2">• many concurrent calls to the same upstream where one</tspan><tspan x="1002" y="1491.4">   multiplexed connection beats a big HTTP/1.1 pool</tspan><tspan x="1002" y="1512.7">• Node has the http2 module; undici (fetch) can use h2</tspan><tspan x="1002" y="1533.9">   to upstreams when enabled</tspan><tspan x="1002" y="1555.2"></tspan><tspan x="1002" y="1576.4">HTTP/2 server push is effectively dead (browsers removed it);</tspan><tspan x="1002" y="1597.7">don&#x27;t design around it.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1713.2">4. Habits from HTTP/1.1 that HTTP/2 makes unnecessary</tspan></text>
+<rect x="0" y="1742.75" width="620" height="165.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1782.6">Domain sharding</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1819.7">Spreading assets over cdn1/cdn2</tspan><tspan x="22" y="1840.9">hosts to get more connections.</tspan><tspan x="22" y="1862.2">With h2 it HURTS: more handshakes,</tspan><tspan x="22" y="1883.4">no shared compression context.</tspan></text>
+<rect x="640" y="1742.75" width="620" height="165.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1782.6">Bundling everything</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1819.7">One giant file to save requests.</tspan><tspan x="662" y="1840.9">With multiplexing, smaller cacheable</tspan><tspan x="662" y="1862.2">files are cheap. (Still bundle</tspan><tspan x="662" y="1883.4">sensibly; requests aren&#x27;t free.)</tspan></text>
+<rect x="1280" y="1742.75" width="620" height="165.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1782.6">Batch endpoints for speed only</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1819.7">Many small parallel API calls are</tspan><tspan x="1302" y="1840.9">cheaper on h2. Batch for fewer DB</tspan><tspan x="1302" y="1862.2">queries or atomicity, not only to</tspan><tspan x="1302" y="1883.4">save connections.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1998.9">5. Trade-offs</tspan></text>
+<rect x="0" y="2028.5" width="920" height="323.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2066.3">⚖ Trade-off: HTTP/2 everywhere (even inside)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2106.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2133.6">One connection carries many requests; header compression</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2170.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2197.1">One TCP connection per upstream = one LB target gets all</tspan><tspan x="40" y="2219.6">the streams (uneven balancing); harder to debug than text</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2256.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2283.1">h2 / h3 at the edge; HTTP/1.1 pools inside unless you need</tspan><tspan x="40" y="2305.6">gRPC or measured gains</tspan></text>
+<rect x="980" y="2028.5" width="920" height="323.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2066.3">⚖ Trade-off: HTTP/3</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2106.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2133.6">Faster on lossy, high-latency mobile networks; survives</tspan><tspan x="1020" y="2156.1">network switches</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2192.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2219.6">UDP is blocked on some corporate networks (falls back to h2);</tspan><tspan x="1020" y="2242.1">more CPU per byte than TCP today</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2278.5">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2305.6">Turn it on at the CDN / LB edge with automatic fallback;</tspan><tspan x="1020" y="2328.1">no app changes needed</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2441.9">6. Test yourself</tspan></text>
+<rect x="0" y="2471.5" width="1900" height="342.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2511.3">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2550.3">Q: What problem does HTTP/2 multiplexing solve?</tspan><tspan x="22" y="2574.1">A: Requests no longer wait in line on a connection (HTTP-level head-of-line blocking).</tspan><tspan x="22" y="2597.8"></tspan><tspan x="22" y="2621.6">Q: Why does HTTP/3 use UDP?</tspan><tspan x="22" y="2645.3">A: To avoid TCP head-of-line blocking: QUIC streams are independent; also faster setup.</tspan><tspan x="22" y="2669.1"></tspan><tspan x="22" y="2692.8">Q: Does your Node API need HTTP/2 if the CDN speaks h2 to users?</tspan><tspan x="22" y="2716.6">A: Usually no; the edge handles it. Use h2 inside for gRPC or measured needs.</tspan><tspan x="22" y="2740.3"></tspan><tspan x="22" y="2764.1">Q: How does HTTP/3 survive a Wi-Fi → 4G switch?</tspan><tspan x="22" y="2787.8">A: QUIC identifies connections by ID, not by IP + port.</tspan></text>
+<ellipse cx="2229.0192" cy="290.54" rx="239.01919999999998" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2229.0191999999997" y="273.4">Head-of-line blocking</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2229.0191999999997" y="300.0">The first item in a queue holds up</tspan><tspan x="2229.0191999999997" y="320.0">everything behind it.</tspan></text>
+<polyline points="1988,290.54 1447.94,290.54" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2222.4304" cy="440.54" rx="232.43039999999996" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2222.4303999999997" y="423.4">Stream / frame</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2222.4303999999997" y="450.0">Stream: one request+response.</tspan><tspan x="2222.4303999999997" y="470.0">Frame: a small chunk of a stream.</tspan></text>
+<polyline points="1988,440.54 1507.1,440.54" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

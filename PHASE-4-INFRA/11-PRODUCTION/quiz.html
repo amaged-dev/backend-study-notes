@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production & Observability — Quiz — Quiz</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1f2328;--muted:#656d76;--line:#d0d7de;--accent:#1971c2;--ok:#2f9e44;--okbg:#ebfbee;--bad:#e03131;--badbg:#fff5f5;--chip:#eef2f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#e6edf3;--muted:#8d96a0;--line:#30363d;--accent:#4dabf7;--ok:#51cf66;--okbg:#0f2a17;--bad:#ff6b6b;--badbg:#2d1214;--chip:#21262d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+select,button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:8px 12px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button:disabled{opacity:.45;cursor:default}.opt:disabled{opacity:1;color:var(--text)}.qsmall{color:var(--muted);font-size:14px;margin-bottom:8px;white-space:pre-wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0}.seg button.on{background:var(--accent);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:10px}
+.q{font-size:18px;font-weight:600;margin:0 0 14px;white-space:pre-wrap}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;white-space:pre-wrap}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.exp{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--chip);white-space:pre-wrap}.exp b.ok{color:var(--ok)}.exp b.bad{color:var(--bad)}
+.nav{display:flex;justify-content:space-between;margin-top:16px;gap:8px}
+.prog{height:6px;background:var(--chip);border-radius:3px;margin-bottom:14px;overflow:hidden}.prog>div{height:100%;background:var(--accent)}
+.flip{min-height:220px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;text-align:center}
+.flip .hint{color:var(--muted);font-size:13px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:var(--chip)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Production & Observability — Quiz</h1>
+  <div class="sub">Track 11 · questions cover every section of each lesson. Answers are shuffled each run.</div>
+  <div class="bar">
+    <select id="lesson"></select>
+    <div class="seg"><button id="mQuiz" class="on">Quiz</button><button id="mFlash">Flashcards</button></div>
+    <button id="start" class="primary">Start</button>
+    <button id="wrong">Retry my mistakes</button>
+    <button id="scores">Scores</button>
+  </div>
+  <div id="app" class="card">Pick a lesson (or "All lessons") and press Start.</div>
+</div>
+<script>
+const TRACK = "11-production";
+const LESSONS = {"01": "Logging", "02": "Metrics, SLIs & SLOs", "03": "Tracing with OpenTelemetry", "04": "Alerts & Dashboards", "05": "Incident Response", "06": "Performance Under Load"};
+const Q = [{"l": "01", "q": "Why structured JSON logs?", "o": ["Filter, group and count by fields instead of parsing text", "Smaller files", "Faster CPU", "Required by Node"], "a": 0, "e": "pino is fast."}, {"l": "01", "q": "Request id on every log line without passing it around?", "o": ["AsyncLocalStorage + a logger mixin", "Global variable", "process.env", "Headers only"], "a": 0, "e": "Reuse the caller's x-request-id if present."}, {"l": "01", "q": "What should never be logged?", "o": ["Secrets, tokens, auth headers, OTPs, unneeded PII, whole bodies", "Order ids", "Status codes", "Durations"], "a": 0, "e": "Logs are copied everywhere."}, {"l": "01", "q": "Where should a containerised app write logs?", "o": ["JSON to stdout; the platform ships them", "Files in the container", "Directly to Elasticsearch in the request", "Email"], "a": 0, "e": "Log shippers collect stdout."}, {"l": "01", "q": "Which level is OFF in production by default?", "o": ["debug", "error", "warn", "info"], "a": 0, "e": "Switchable at runtime when needed."}, {"l": "01", "q": "Good request log line?", "o": ["One line per request: method, route, status, durationMs, userId", "Every function entry", "Full bodies", "Nothing"], "a": 0, "e": "Outcomes, not every step."}, {"l": "02", "q": "RED vs USE?", "o": ["RED: rate, errors, duration for services. USE: utilisation, saturation, errors for resources", "Same", "USE is for services", "RED is for disks"], "a": 0, "e": "Two checklists."}, {"l": "02", "q": "Why not alert on average latency?", "o": ["Averages hide the slow tail; use percentiles from histograms", "Averages are slow", "Not supported", "Too noisy"], "a": 0, "e": "p95 / p99."}, {"l": "02", "q": "Why is averaging per-instance p99s wrong?", "o": ["Percentiles must be computed from aggregated histograms", "It's too slow", "It's always higher", "It's fine"], "a": 0, "e": "Aggregate buckets."}, {"l": "02", "q": "High cardinality problem?", "o": ["Labels with many unique values create huge numbers of series", "Too few metrics", "Slow logs", "High CPU only"], "a": 0, "e": "No userId labels."}, {"l": "02", "q": "What is an error budget?", "o": ["Allowed bad requests under the SLO", "Money for outages", "Number of alerts", "Deploy count"], "a": 0, "e": "99.5% over 30 days ≈ 3.6 h of bad."}, {"l": "02", "q": "Node runtime metrics worth graphing?", "o": ["Event-loop delay, heap / RSS, GC pauses, pool usage", "Number of files", "Line count", "Git commits"], "a": 0, "e": "prom-client collectDefaultMetrics."}, {"l": "02", "q": "Why is 100% a wrong SLO?", "o": ["Users can't tell 99.99% from 100% and the cost is enormous", "It's illegal", "It's too low", "Tools don't allow it"], "a": 0, "e": "Match SLO to user needs."}, {"l": "03", "q": "Trace vs span?", "o": ["Trace: whole request flow. Span: a timed step inside it", "Same", "Span is the whole flow", "Trace is a log"], "a": 0, "e": "Nesting = caused by."}, {"l": "03", "q": "How does trace context cross HTTP calls?", "o": ["W3C traceparent header", "Cookies", "Query string", "DNS"], "a": 0, "e": "Auto-instrumented clients add it."}, {"l": "03", "q": "How does a trace continue into a BullMQ worker?", "o": ["Inject context into job data on add; extract it in the worker", "Automatically always", "Can't", "Via Redis keys"], "a": 0, "e": "Or start a span with a link."}, {"l": "03", "q": "Why must OTel load before other imports?", "o": ["It patches libraries when they load", "For speed", "For logs", "Node requires it"], "a": 0, "e": "node --import ./instrumentation.js."}, {"l": "03", "q": "Head vs tail sampling?", "o": ["Head decides up front; tail decides after seeing the whole trace (keeps errors / slow)", "Same", "Tail is cheaper always", "Head keeps all errors"], "a": 0, "e": "Tail needs collector memory."}, {"l": "03", "q": "What does the OpenTelemetry Collector do?", "o": ["Batches, samples and forwards telemetry to any backend", "Stores logs forever", "Runs your app", "Replaces Prometheus"], "a": 0, "e": "Vendor-neutral code."}, {"l": "04", "q": "Should high CPU page someone at night?", "o": ["Usually no; page on user-facing symptoms, ticket the causes", "Always", "Only on weekends", "Only on DB servers"], "a": 0, "e": "Avoid alert fatigue."}, {"l": "04", "q": "What is an SLO burn-rate alert?", "o": ["Alert when the error budget is consumed much faster than allowed", "CPU alert", "Disk alert", "Cost alert"], "a": 0, "e": "Fast burn pages, slow burn tickets."}, {"l": "04", "q": "Why two windows (1 h and 5 min) for burn alerts?", "o": ["Long proves it's real; short makes it stop quickly after a fix", "Redundancy", "Cost", "Tool limits"], "a": 0, "e": "Few meaningful alerts."}, {"l": "04", "q": "Every paging alert needs…", "o": ["An owner, a runbook link, a clear message, and a needed human action", "A dashboard only", "Nothing", "A graph"], "a": 0, "e": "Review noisy alerts monthly."}, {"l": "04", "q": "Dashboard top-down order?", "o": ["SLO → RED → dependencies → runtime → deploy markers", "Runtime first", "Logs first", "Random"], "a": 0, "e": "Same layout for every service."}, {"l": "05", "q": "Errors spiked after a deploy. First action?", "o": ["Mitigate: roll back or disable the flag, then investigate", "Debug in prod first", "Wait", "Write a postmortem"], "a": 0, "e": "Users care that it works again."}, {"l": "05", "q": "What does the incident commander do?", "o": ["Coordinates and decides; doesn't debug", "Fixes code", "Writes the postmortem alone", "Talks to customers only"], "a": 0, "e": "Plus comms and scribe roles."}, {"l": "05", "q": "What makes a postmortem blameless?", "o": ["Looks for system / process causes, not individuals", "No names at all ever", "No action items", "Skips timelines"], "a": 0, "e": "Fix systems, not people."}, {"l": "05", "q": "Useful action items are…", "o": ["Specific, with an owner, due date and tracked ticket", "Vague goals", "Optional", "Private notes"], "a": 0, "e": "Review them monthly."}, {"l": "05", "q": "First question in every incident?", "o": ["What changed?", "Who did it?", "How much will it cost?", "Which DB?"], "a": 0, "e": "Deploys, flags, migrations, providers, traffic."}, {"l": "06", "q": "API p99 doubled. How to find why?", "o": ["Traces for the slowest spans, then USE on involved resources, starting with what changed", "Rewrite the code", "Add pods", "Restart everything"], "a": 0, "e": "Measure → bottleneck → one change → measure."}, {"l": "06", "q": "How to spot N+1 queries?", "o": ["Many repeated small DB spans per request in a trace", "High CPU", "Slow DNS", "Big logs"], "a": 0, "e": "Batch with $in / IN."}, {"l": "06", "q": "DB connections for 500 req/s at 20 ms per request?", "o": ["About 10 on average (Little's law); plan headroom", "500", "20", "10,000"], "a": 0, "e": "concurrency = throughput × latency."}, {"l": "06", "q": "Why not just add more pods?", "o": ["Shared resources (DB, locks) become the limit and cost grows", "Pods are slow", "Kubernetes forbids it", "No reason"], "a": 0, "e": "Fix the bottleneck first."}, {"l": "06", "q": "Cheap performance wins in order?", "o": ["Do less work, do it fewer times, do it later, do it in parallel", "Add servers first", "Rewrite in Rust", "Disable logging"], "a": 0, "e": "Projection, caching, queues, Promise.all."}, {"l": "06", "q": "Caching to fix slowness — risk?", "o": ["Hides the slow query until cache misses; stale data", "None", "Always slower", "Breaks TLS"], "a": 0, "e": "Fix the query / index first."}];
+Q.forEach((q,i)=>q.id=q.l+"-"+i);
+const KEY = "studyquiz:"+TRACK;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{scores:{},wrong:{},known:{}}}catch(e){return {scores:{},wrong:{},known:{}}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+let S = load(), mode="quiz", deck=[], i=0, right=0, answered=false, flipped=false, scope="all";
+const $=id=>document.getElementById(id), app=$("app");
+const sel=$("lesson");
+sel.innerHTML='<option value="all">All lessons ('+Q.length+' questions)</option>'+Object.entries(LESSONS).map(([k,v])=>`<option value="${k}">${k} · ${v} (${Q.filter(q=>q.l===k).length})</option>`).join("");
+$("mQuiz").onclick=()=>{mode="quiz";$("mQuiz").classList.add("on");$("mFlash").classList.remove("on")};
+$("mFlash").onclick=()=>{mode="flash";$("mFlash").classList.add("on");$("mQuiz").classList.remove("on")};
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])).replace(/`([^`]+)`/g,"<code>$1</code>");
+function begin(list,sc){scope=sc;deck=shuffle(list).map(q=>{const o=q.o.map((t,k)=>({t,c:k===q.a}));return {...q,opts:shuffle(o)}});i=0;right=0;render()}
+$("start").onclick=()=>{const v=sel.value;begin(v==="all"?Q:Q.filter(q=>q.l===v),v)};
+$("wrong").onclick=()=>{const v=sel.value;const ids=Object.keys(S.wrong).filter(id=>v==="all"||id.startsWith(v+"-"));const list=Q.filter(q=>ids.includes(q.id));if(!list.length){app.innerHTML="No saved mistakes"+(v==="all"?"":" for this lesson")+". 🎉";return}begin(list,"wrong")};
+$("scores").onclick=()=>{let h='<div class="q">Last scores</div><table><tr><th>Lesson</th><th>Last quiz</th><th>Mistakes to review</th><th>Flashcards known</th></tr>';
+ for(const [k,v] of Object.entries(LESSONS)){const sc=S.scores[k];const w=Object.keys(S.wrong).filter(id=>id.startsWith(k+"-")).length;const kn=Object.keys(S.known).filter(id=>id.startsWith(k+"-")).length;const n=Q.filter(q=>q.l===k).length;
+ h+=`<tr><td>${k} · ${esc(v)}</td><td>${sc?sc.r+"/"+sc.n+' <span class="pill">'+sc.d+"</span>":"—"}</td><td>${w}</td><td>${kn}/${n}</td></tr>`}
+ app.innerHTML=h+"</table>"};
+function render(){if(i>=deck.length)return finish();const q=deck[i];answered=false;flipped=false;
+ const top=`<div class="prog"><div style="width:${i/deck.length*100}%"></div></div><div class="meta"><span>${q.l} · ${esc(LESSONS[q.l])}</span><span>${i+1} / ${deck.length}${mode==="quiz"?" · score "+right:""}</span></div>`;
+ if(mode==="quiz"){app.innerHTML=top+`<div class="q">${esc(q.q)}</div>`+q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o.t)}</button>`).join("")+'<div id="exp"></div><div class="nav"><span></span><button id="next" class="primary" disabled>Next</button></div>';
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));$("next").onclick=()=>{i++;render()}}
+ else{const ans=q.o[q.a];app.innerHTML=top+`<div class="flip" id="fc"><div class="q">${esc(q.q)}</div><div class="hint">Click to flip</div></div><div class="nav"><button id="prev">Back</button><span><button id="again">Still learning</button> <button id="know" class="primary">I know it</button></span></div>`;
+  $("fc").onclick=()=>{flipped=!flipped;$("fc").innerHTML=flipped?`<div class="qsmall">${esc(q.q)}</div><div class="q">${esc(ans)}</div><div class="exp" style="text-align:left">${esc(q.e)}</div><div class="hint">Click to flip back</div>`:`<div class="q">${esc(q.q)}</div><div class="hint">Click to flip</div>`};
+  $("prev").onclick=()=>{if(i>0){i--;render()}};
+  $("know").onclick=()=>{S.known[q.id]=1;save(S);i++;render()};
+  $("again").onclick=()=>{delete S.known[q.id];save(S);i++;render()}}}
+function pick(k){if(answered)return;answered=true;const q=deck[i];const ok=q.opts[k].c;if(ok){right++;delete S.wrong[q.id]}else S.wrong[q.id]=1;save(S);
+ app.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(q.opts[j].c)b.classList.add("ok");else if(j===k)b.classList.add("bad")});
+ $("exp").innerHTML=`<div class="exp"><b class="${ok?"ok":"bad"}">${ok?"Correct.":"Not quite."}</b> ${esc(q.e)}</div>`;$("next").disabled=false;$("next").textContent=i===deck.length-1?"Finish":"Next"}
+function finish(){if(mode==="quiz"){const d=new Date().toISOString().slice(0,10);if(scope!=="all"&&scope!=="wrong"){S.scores[scope]={r:right,n:deck.length,d};save(S)}
+ if(scope==="all"){for(const k of Object.keys(LESSONS)){const sub=deck.filter(q=>q.l===k);if(sub.length){const r=sub.filter(q=>!S.wrong[q.id]).length;S.scores[k]={r,n:sub.length,d}}}save(S)}
+ const pct=Math.round(right/deck.length*100);app.innerHTML=`<div class="q">Done: ${right} / ${deck.length} (${pct}%)</div><p>${pct>=85?"Strong. Review the simple file in a week.":pct>=60?"Good base. Re-read the sections you missed, then press \"Retry my mistakes\".":"Re-read the detailed lesson, then retry this quiz."}</p>`}
+ else{app.innerHTML=`<div class="q">Deck finished</div><p>Use "Start" again to reshuffle, or switch to Quiz mode to test yourself.</p>`}}
+</script>
+</body>
+</html>

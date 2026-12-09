@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 1380 1712" width="1380" height="1712">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="1380" height="1712.5" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="44" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="41.8">SQL vs NoSQL</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="82.9">Two different ways to store and organize data.</tspan></text>
+<rect x="0" y="120" width="640" height="290" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="25" y="164.6">SQL  (Relational)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="25" y="209.9">• Data lives in TABLES (rows + columns)</tspan><tspan x="25" y="236.2">• Fixed schema: define columns first</tspan><tspan x="25" y="262.4">• Tables linked with foreign keys + JOIN</tspan><tspan x="25" y="288.7">• Strong ACID transactions</tspan><tspan x="25" y="314.9">• Scales mostly VERTICALLY (bigger server)</tspan><tspan x="25" y="341.2"></tspan><tspan x="25" y="367.4">e.g. PostgreSQL, MySQL, SQL Server</tspan></text>
+<rect x="680" y="120" width="640" height="290" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="705" y="164.6">NoSQL  (Non-relational)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="705" y="209.9">• Data lives in DOCUMENTS (JSON-like),</tspan><tspan x="705" y="236.2">   key-value pairs, graphs, ...</tspan><tspan x="705" y="262.4">• Flexible schema: fields can differ</tspan><tspan x="705" y="288.7">• Related data often stored TOGETHER</tspan><tspan x="705" y="314.9">• Scales HORIZONTALLY (more servers)</tspan><tspan x="705" y="341.2"></tspan><tspan x="705" y="367.4">e.g. MongoDB, Redis, Cassandra, Neo4j</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="508.5">Same data, two shapes:  a user and their orders</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="560.9">SQL → 2 tables + JOIN</tspan></text>
+<rect x="0" y="580" width="220" height="40" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="110.0" y="606.5">users</tspan></text>
+<rect x="0" y="620" width="110" height="36" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="55.0" y="643.5">id</tspan></text>
+<rect x="110" y="620" width="110" height="36" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="165.0" y="643.5">name</tspan></text>
+<rect x="0" y="656" width="110" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="55.0" y="679.5">1</tspan></text>
+<rect x="110" y="656" width="110" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="165.0" y="679.5">Ahmed</tspan></text>
+<rect x="0" y="692" width="110" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="55.0" y="715.5">2</tspan></text>
+<rect x="110" y="692" width="110" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="165.0" y="715.5">Sara</tspan></text>
+<rect x="330" y="580" width="300" height="40" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="480.0" y="606.5">orders</tspan></text>
+<rect x="330" y="620" width="100" height="36" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="643.5">id</tspan></text>
+<rect x="430" y="620" width="100" height="36" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="480.0" y="643.5">user_id</tspan></text>
+<rect x="530" y="620" width="100" height="36" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="643.5">total</tspan></text>
+<rect x="330" y="656" width="100" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="679.5">10</tspan></text>
+<rect x="430" y="656" width="100" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="480.0" y="679.5">1</tspan></text>
+<rect x="530" y="656" width="100" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="679.5">250</tspan></text>
+<rect x="330" y="692" width="100" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="715.5">11</tspan></text>
+<rect x="430" y="692" width="100" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="480.0" y="715.5">1</tspan></text>
+<rect x="530" y="692" width="100" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="715.5">90</tspan></text>
+<rect x="330" y="728" width="100" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="380.0" y="751.5">12</tspan></text>
+<rect x="430" y="728" width="100" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="480.0" y="751.5">2</tspan></text>
+<rect x="530" y="728" width="100" height="36" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="580.0" y="751.5">400</tspan></text>
+<polyline points="328,674 222,674" fill="none" stroke="#e03131" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="150" y="800.1">orders.user_id → users.id  (foreign key)</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="856.1">SELECT * FROM users</tspan><tspan x="0" y="877.4">JOIN orders ON orders.user_id = users.id;</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="780" y="560.9">NoSQL (MongoDB) → 1 document</tspan></text>
+<rect x="780" y="580" width="400" height="250" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="805" y="618.0">{</tspan><tspan x="805" y="641.8">  _id: 1,</tspan><tspan x="805" y="665.5">  name: &quot;Ahmed&quot;,</tspan><tspan x="805" y="689.3">  orders: [</tspan><tspan x="805" y="713.0">    { id: 10, total: 250 },</tspan><tspan x="805" y="736.8">    { id: 11, total: 90 }</tspan><tspan x="805" y="760.5">  ]</tspan><tspan x="805" y="784.3">}</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="17" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="780" y="856.1">db.users.findOne({ _id: 1 })</tspan><tspan x="780" y="877.4">→ one read, no JOIN</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="968.5">How they grow</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1020.9">SQL: Vertical scaling (scale UP)</tspan></text>
+<rect x="0" y="1110" width="110" height="80" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="55.0" y="1144.9">small</tspan><tspan x="55.0" y="1166.2">server</tspan></text>
+<polyline points="120,1150 200,1150" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="210" y="1040" width="200" height="220" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="310.0" y="1144.3">BIGGER server</tspan><tspan x="310.0" y="1168.0">(more CPU / RAM)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="1297.1">Simple, but there&#x27;s a ceiling (and it gets expensive).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="680" y="1020.9">NoSQL: Horizontal scaling (scale OUT)</tspan></text>
+<rect x="680" y="1110" width="120" height="80" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="740.0" y="1145.2">server 1</tspan><tspan x="740.0" y="1165.2">users A–F</tspan></text>
+<rect x="830" y="1110" width="120" height="80" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="890.0" y="1145.2">server 2</tspan><tspan x="890.0" y="1165.2">users G–L</tspan></text>
+<rect x="980" y="1110" width="120" height="80" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1040.0" y="1145.2">server 3</tspan><tspan x="1040.0" y="1165.2">users M–R</tspan></text>
+<rect x="1130" y="1110" width="120" height="80" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1190.0" y="1145.2">server 4</tspan><tspan x="1190.0" y="1165.2">users S–Z</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="680" y="1227.1">+ add more servers when data grows (sharding)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="680" y="1297.1">Data is split across machines.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1378.5">Which one should I pick?</tspan></text>
+<rect x="0" y="1405" width="640" height="170" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="25" y="1444.8">Pick SQL when…</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="25" y="1484.0">• Data has many relations (users, orders, payments)</tspan><tspan x="25" y="1509.0">• Consistency is critical (money, bookings)</tspan><tspan x="25" y="1534.0">• You need complex queries / reports</tspan></text>
+<rect x="680" y="1405" width="640" height="170" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="705" y="1444.8">Pick NoSQL when…</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="705" y="1484.0">• Schema changes often / data varies</tspan><tspan x="705" y="1509.0">• Data is read together (product + details)</tspan><tspan x="705" y="1534.0">• Huge scale, high write speed, caching</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="1623.0">Note: the line is blurry today — MongoDB supports transactions and $lookup (joins),</tspan><tspan x="0" y="1646.8">and PostgreSQL has JSONB for flexible documents. Pick based on your data&#x27;s shape.</tspan></text>
+</svg>

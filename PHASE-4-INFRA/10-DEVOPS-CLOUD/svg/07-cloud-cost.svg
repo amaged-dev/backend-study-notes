@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2554 2546" width="2554" height="2546">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2554.3936" height="2545.5" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Cloud Cost Awareness — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Where backend bills actually come from, the surprise line items, and design choices that cut cost without hurting reliability.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. The usual suspects</tspan></text>
+<rect x="0" y="230" width="360" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="180.0" y="263.9">Line item</tspan></text>
+<rect x="360" y="230" width="820" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="770.0" y="263.9">Why it grows</tspan></text>
+<rect x="1180" y="230" width="720" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1540.0" y="263.9">Typical fix</tspan></text>
+<rect x="0" y="288" width="360" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="180.0" y="321.6">Compute (EC2 / Fargate / EKS)</tspan></text>
+<rect x="360" y="288" width="820" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="770.0" y="312.8">over-sized instances, idle staging 24/7, CPU requests</tspan><tspan x="770.0" y="330.3">set far above real use</tspan></text>
+<rect x="1180" y="288" width="720" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1540.0" y="312.8">right-size from metrics, autoscale, stop</tspan><tspan x="1540.0" y="330.3">non-prod at night, Graviton (ARM)</tspan></text>
+<rect x="0" y="346" width="360" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="180.0" y="379.6">Databases</tspan></text>
+<rect x="360" y="346" width="820" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="770.0" y="370.8">big instance &quot;just in case&quot;, Multi-AZ on dev,</tspan><tspan x="770.0" y="388.3">provisioned IOPS nobody needs</tspan></text>
+<rect x="1180" y="346" width="720" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1540.0" y="370.8">right-size, reserved capacity for steady</tspan><tspan x="1540.0" y="388.3">prod, smaller / single-AZ for dev</tspan></text>
+<rect x="0" y="404" width="360" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="180.0" y="437.6">NAT gateway</tspan></text>
+<rect x="360" y="404" width="820" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="770.0" y="428.8">charged per GB processed: S3 / ECR / external API</tspan><tspan x="770.0" y="446.3">traffic from private subnets all goes through it</tspan></text>
+<rect x="1180" y="404" width="720" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1540.0" y="428.8">VPC endpoints for S3 / ECR / DynamoDB;</tspan><tspan x="1540.0" y="446.3">cache external calls</tspan></text>
+<rect x="0" y="462" width="360" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="180.0" y="495.6">Data transfer</tspan></text>
+<rect x="360" y="462" width="820" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="770.0" y="495.6">internet egress, cross-AZ and cross-region traffic</tspan></text>
+<rect x="1180" y="462" width="720" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1540.0" y="486.8">CDN for downloads, keep chatty services</tspan><tspan x="1540.0" y="504.3">in one AZ path, compress</tspan></text>
+<rect x="0" y="520" width="360" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="180.0" y="553.5">Logs &amp; metrics</tspan></text>
+<rect x="360" y="520" width="820" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="770.0" y="544.8">debug logs in prod, high-cardinality metric labels,</tspan><tspan x="770.0" y="562.3">long retention</tspan></text>
+<rect x="1180" y="520" width="720" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1540.0" y="544.8">log levels, sampling, retention per log</tspan><tspan x="1540.0" y="562.3">group, drop noisy fields</tspan></text>
+<rect x="0" y="578" width="360" height="58" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="180.0" y="611.5">Storage</tspan></text>
+<rect x="360" y="578" width="820" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="770.0" y="602.8">old snapshots, unattached volumes, S3 objects kept</tspan><tspan x="770.0" y="620.3">forever</tspan></text>
+<rect x="1180" y="578" width="720" height="58" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1540.0" y="602.8">lifecycle rules (→ Glacier / delete),</tspan><tspan x="1540.0" y="620.3">snapshot retention policies</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="726.4">2. Make cost visible</tspan></text>
+<rect x="0" y="756" width="460" height="180.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="795.9">Tag everything</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="832.0">service, env, team tags on</tspan><tspan x="22" y="852.0">every resource (enforce in</tspan><tspan x="22" y="872.0">Terraform). Then Cost Explorer</tspan><tspan x="22" y="892.0">answers &quot;what does search</tspan><tspan x="22" y="912.0">cost per month?&quot;</tspan></text>
+<rect x="480" y="756" width="460" height="180.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="795.9">Budgets &amp; alerts</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="832.0">AWS Budgets per account / tag;</tspan><tspan x="502" y="852.0">anomaly detection: a runaway</tspan><tspan x="502" y="872.0">Lambda loop or log flood is</tspan><tspan x="502" y="892.0">caught in hours, not at the</tspan><tspan x="502" y="912.0">end of the month.</tspan></text>
+<rect x="960" y="756" width="460" height="180.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="795.9">Unit cost</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="832.0">Cost per order, per active user,</tspan><tspan x="982" y="852.0">per 1,000 API calls. Total bills</tspan><tspan x="982" y="872.0">grow with business; unit cost</tspan><tspan x="982" y="892.0">should go DOWN as you scale.</tspan></text>
+<rect x="1440" y="756" width="460" height="180.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="795.9">Third-party APIs</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="832.0">SMS, maps, AI / LLM tokens,</tspan><tspan x="1462" y="852.0">email: often bigger than AWS.</tspan><tspan x="1462" y="872.0">Cache, batch, rate limit, and</tspan><tspan x="1462" y="892.0">alert on spend (→ 04-SECURITY 06).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1027.2">3. Buying capacity smartly</tspan></text>
+<rect x="0" y="1056.75" width="340" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="1085.0">Option</tspan></text>
+<rect x="340" y="1056.75" width="360" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="520.0" y="1085.0">Discount (rough)</tspan></text>
+<rect x="700" y="1056.75" width="520" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="960.0" y="1085.0">Commitment</tspan></text>
+<rect x="1220" y="1056.75" width="680" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="1085.0">Good for</tspan></text>
+<rect x="0" y="1102.75" width="340" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="1130.6">On-demand</tspan></text>
+<rect x="340" y="1102.75" width="360" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="520.0" y="1130.6">none</tspan></text>
+<rect x="700" y="1102.75" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="960.0" y="1130.6">none</tspan></text>
+<rect x="1220" y="1102.75" width="680" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="1130.6">spiky, new or short-lived workloads</tspan></text>
+<rect x="0" y="1148.75" width="340" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="1176.6">Savings Plans / Reserved</tspan></text>
+<rect x="340" y="1148.75" width="360" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="520.0" y="1176.6">large for 1-3 year terms</tspan></text>
+<rect x="700" y="1148.75" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="960.0" y="1176.6">pay for a $/hour baseline</tspan></text>
+<rect x="1220" y="1148.75" width="680" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="1176.6">steady prod baseline (DBs, core APIs)</tspan></text>
+<rect x="0" y="1194.75" width="340" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="1222.6">Spot / Fargate Spot</tspan></text>
+<rect x="340" y="1194.75" width="360" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="520.0" y="1222.6">largest</tspan></text>
+<rect x="700" y="1194.75" width="520" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="960.0" y="1222.6">can be taken back with ~2 min notice</tspan></text>
+<rect x="1220" y="1194.75" width="680" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="1222.6">stateless workers, CI runners, batch jobs</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="1272.8">Exact percentages change: check the current AWS pricing pages before quoting numbers in a design doc.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1352.7">4. Architecture choices are cost choices</tspan></text>
+<rect x="0" y="1382.25" width="920" height="220.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1422.1">Examples</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1458.2">• Presigned S3 uploads: no API servers / NAT carrying</tspan><tspan x="22" y="1478.2">   gigabytes of files.</tspan><tspan x="22" y="1498.2">• Cache hot reads in Redis: smaller DB instance.</tspan><tspan x="22" y="1518.2">• Async processing via queues: size workers for average</tspan><tspan x="22" y="1538.2">   load, not peak.</tspan><tspan x="22" y="1558.2">• Projections in queries: less data transferred and</tspan><tspan x="22" y="1578.2">   serialised (Mongo $project / SELECT only needed columns).</tspan></text>
+<rect x="980" y="1382.25" width="920" height="220.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1422.1">In design reviews, ask</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1458.2">• What does this cost at today&#x27;s traffic? At 10×?</tspan><tspan x="1002" y="1478.2">• Which component scales linearly with users / data?</tspan><tspan x="1002" y="1498.2">• Is any traffic crossing AZs, regions or the NAT?</tspan><tspan x="1002" y="1518.2">• What happens to cost in a retry storm or a bug loop?</tspan><tspan x="1002" y="1538.2">• Can we turn it off in non-prod?</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1693.4">5. Trade-offs</tspan></text>
+<rect x="0" y="1723.0" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="1760.8">⚖ Trade-off: Aggressive right-sizing</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="1801.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1828.1">Lower bills immediately</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="1864.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1891.6">No headroom for spikes; latency and incidents cost more</tspan><tspan x="40" y="1914.1">than the savings</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="1950.5">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="1977.6">Size to p95 utilisation + headroom, with autoscaling; review</tspan><tspan x="40" y="2000.1">quarterly</tspan></text>
+<rect x="980" y="1723.0" width="920" height="300.5" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="1760.8">⚖ Trade-off: Long commitments</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="1801.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1828.1">Big discounts on steady workloads</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="1864.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1891.6">Locked in if architecture changes (e.g. move to Fargate / ARM)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="1928.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="1955.1">Commit to the stable baseline only; flexible Compute Savings</tspan><tspan x="1020" y="1977.6">Plans over instance-specific reservations</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2113.9">6. Test yourself</tspan></text>
+<rect x="0" y="2143.5" width="1900" height="342.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2183.3">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2222.3">Q: Why can a NAT gateway be a big cost?</tspan><tspan x="22" y="2246.1">A: It charges per GB; all private-subnet traffic to S3 / internet passes through it.</tspan><tspan x="22" y="2269.8"></tspan><tspan x="22" y="2293.6">Q: How do you find what each service costs?</tspan><tspan x="22" y="2317.3">A: Consistent tags per service / env / team + Cost Explorer.</tspan><tspan x="22" y="2341.1"></tspan><tspan x="22" y="2364.8">Q: Good workloads for spot instances?</tspan><tspan x="22" y="2388.6">A: Stateless, interruptible work: queue workers, CI, batch.</tspan><tspan x="22" y="2412.3"></tspan><tspan x="22" y="2436.1">Q: What is unit cost and why track it?</tspan><tspan x="22" y="2459.8">A: Cost per business unit (order, user); it shows efficiency as you grow.</tspan></text>
+<ellipse cx="2242.1968" cy="1492.92" rx="252.19679999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2242.1967999999997" y="1475.8">Cross-AZ traffic</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2242.1967999999997" y="1502.4">Data sent between availability zones</tspan><tspan x="2242.1967999999997" y="1522.4">is billed per GB, both directions.</tspan></text>
+<polyline points="1988,1492.92 1478.0,1492.92" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

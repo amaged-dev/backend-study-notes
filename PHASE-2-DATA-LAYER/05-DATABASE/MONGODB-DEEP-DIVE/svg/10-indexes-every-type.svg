@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-638 -30 3136 3535" width="3136" height="3535">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-637.5711999999999" y="-30" width="3135.6096" height="3535.0" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Indexes in MongoDB, Every Type — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Which index type solves which problem, the rules that decide whether an index is used, how index builds affect production, and what each index costs.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Index types and their Postgres equivalent</tspan></text>
+<rect x="0" y="230" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="256.6">Type</tspan></text>
+<rect x="300" y="230" width="620" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="609.9999999999999" y="256.6">Example</tspan></text>
+<rect x="920" y="230" width="560" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="256.6">Use for</tspan></text>
+<rect x="1480" y="230" width="420" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0000000000002" y="256.6">Postgres equivalent</tspan></text>
+<rect x="0" y="274" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="300.2">Single field</tspan></text>
+<rect x="300" y="274" width="620" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="610.0" y="300.2">{ email: 1 }</tspan></text>
+<rect x="920" y="274" width="560" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="300.2">lookups and sorts on one field</tspan></text>
+<rect x="1480" y="274" width="420" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0" y="300.2">CREATE INDEX ON users(email)</tspan></text>
+<rect x="0" y="318" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="344.2">Compound</tspan></text>
+<rect x="300" y="318" width="620" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="610.0" y="344.2">{ sellerId: 1, status: 1, createdAt: -1 }</tspan></text>
+<rect x="920" y="318" width="560" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="344.2">filter + sort together (ESR order)</tspan></text>
+<rect x="1480" y="318" width="420" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0" y="344.2">multi-column B-tree</tspan></text>
+<rect x="0" y="362" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="388.2">Multikey</tspan></text>
+<rect x="300" y="362" width="620" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="610.0" y="388.2">{ tags: 1 } on an array field</tspan></text>
+<rect x="920" y="362" width="560" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="388.2">match any element of an array</tspan></text>
+<rect x="1480" y="362" width="420" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0" y="388.2">GIN on an array column</tspan></text>
+<rect x="0" y="406" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="432.2">Unique</tspan></text>
+<rect x="300" y="406" width="620" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="610.0" y="432.2">{ email: 1 }, { unique: true }</tspan></text>
+<rect x="920" y="406" width="560" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="432.2">no duplicates, safe upserts</tspan></text>
+<rect x="1480" y="406" width="420" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0" y="432.2">UNIQUE constraint</tspan></text>
+<rect x="0" y="450" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="476.2">Partial</tspan></text>
+<rect x="300" y="450" width="620" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="610.0" y="476.2">partialFilterExpression: { status: &#x27;active&#x27; }</tspan></text>
+<rect x="920" y="450" width="560" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="476.2">index only the rows you query</tspan></text>
+<rect x="1480" y="450" width="420" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0" y="476.2">partial index (WHERE …)</tspan></text>
+<rect x="0" y="494" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="520.2">Sparse</tspan></text>
+<rect x="300" y="494" width="620" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="610.0" y="520.2">{ sparse: true }</tspan></text>
+<rect x="920" y="494" width="560" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="520.2">skip docs missing the field (prefer partial)</tspan></text>
+<rect x="1480" y="494" width="420" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0" y="520.2">partial index WHERE col IS NOT NULL</tspan></text>
+<rect x="0" y="538" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="564.2">TTL</tspan></text>
+<rect x="300" y="538" width="620" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="610.0" y="564.2">{ expiresAt: 1 }, { expireAfterSeconds: 0 }</tspan></text>
+<rect x="920" y="538" width="560" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="564.2">auto-delete sessions, OTPs, temp data</tspan></text>
+<rect x="1480" y="538" width="420" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0" y="564.2">no built-in: a cron DELETE</tspan></text>
+<rect x="0" y="582" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="608.2">Hashed</tspan></text>
+<rect x="300" y="582" width="620" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="610.0" y="608.2">{ userId: &#x27;hashed&#x27; }</tspan></text>
+<rect x="920" y="582" width="560" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="608.2">even shard distribution, equality only</tspan></text>
+<rect x="1480" y="582" width="420" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0" y="608.2">HASH index</tspan></text>
+<rect x="0" y="626" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="652.2">Wildcard</tspan></text>
+<rect x="300" y="626" width="620" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="610.0" y="652.2">{ &#x27;attrs.$**&#x27;: 1 }</tspan></text>
+<rect x="920" y="626" width="560" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="652.2">unknown / varying field names</tspan></text>
+<rect x="1480" y="626" width="420" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0" y="652.2">GIN on jsonb</tspan></text>
+<rect x="0" y="670" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="696.2">Text / 2dsphere</tspan></text>
+<rect x="300" y="670" width="620" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="610.0" y="696.2">{ title: &#x27;text&#x27; }, { loc: &#x27;2dsphere&#x27; }</tspan></text>
+<rect x="920" y="670" width="560" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1200.0" y="696.2">basic text search, geo queries</tspan></text>
+<rect x="1480" y="670" width="420" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1690.0" y="696.2">tsvector GIN, PostGIS GiST</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="804.4">2. ESR again, with the trap people miss</tspan></text>
+<rect x="0" y="834" width="920" height="240.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="873.9">Query and the right index</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="910.0">find({ sellerId: s, status: &#x27;paid&#x27;,</tspan><tspan x="22" y="930.0">       createdAt: { $gte: from } })</tspan><tspan x="22" y="950.0">  .sort({ total: -1 })</tspan><tspan x="22" y="970.0"></tspan><tspan x="22" y="990.0">// E = sellerId, status   S = total   R = createdAt</tspan><tspan x="22" y="1010.0">createIndex({ sellerId: 1, status: 1, total: -1, createdAt: 1 })</tspan></text>
+<rect x="980" y="834" width="920" height="240.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="873.9">Why this order</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="910.0">Equality fields first narrow to one contiguous slice.</tspan><tspan x="1002" y="930.0">The Sort field next means that slice is already in sort</tspan><tspan x="1002" y="950.0">order: no SORT stage.</tspan><tspan x="1002" y="970.0"></tspan><tspan x="1002" y="990.0">Trap: { sellerId, status, createdAt, total } looks natural,</tspan><tspan x="1002" y="1010.0">but the range on createdAt splits the slice into many</tspan><tspan x="1002" y="1030.0">pieces, so total is no longer ordered and Mongo sorts</tspan><tspan x="1002" y="1050.0">in memory. Range goes AFTER sort.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="1107.8">Direction matters only for multi-field sorts: { a: 1, b: -1 } serves sort(a:1, b:-1) and its exact reverse, not sort(a:1, b:1).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1187.9">3. Multikey, partial, unique: the rules</tspan></text>
+<rect x="0" y="1217.5" width="620" height="240.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1257.3">Multikey</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1293.5">One entry per array element: a doc</tspan><tspan x="22" y="1313.5">with 50 tags = 50 index keys.</tspan><tspan x="22" y="1333.5"></tspan><tspan x="22" y="1353.5">A compound index may contain at most</tspan><tspan x="22" y="1373.5">ONE array field per document; indexing</tspan><tspan x="22" y="1393.5">two array fields together is rejected.</tspan><tspan x="22" y="1413.5"></tspan><tspan x="22" y="1433.5">Keep indexed arrays bounded.</tspan></text>
+<rect x="640" y="1217.5" width="620" height="240.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1257.3">Partial</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1293.5">partialFilterExpression: { deletedAt: null }</tspan><tspan x="662" y="1313.5">indexes only live docs: smaller, fits RAM.</tspan><tspan x="662" y="1333.5"></tspan><tspan x="662" y="1353.5">The query must include the same</tspan><tspan x="662" y="1373.5">condition, or the planner can&#x27;t prove</tspan><tspan x="662" y="1393.5">the index has every match and skips it.</tspan><tspan x="662" y="1413.5"></tspan><tspan x="662" y="1433.5">Prefer partial over sparse.</tspan></text>
+<rect x="1280" y="1217.5" width="620" height="240.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1257.3">Unique + partial</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1293.5">Unique email only for active users:</tspan><tspan x="1302" y="1313.5">{ email: 1 }, { unique: true,</tspan><tspan x="1302" y="1333.5">  partialFilterExpression:</tspan><tspan x="1302" y="1353.5">    { status: &#x27;active&#x27; } }</tspan><tspan x="1302" y="1373.5"></tspan><tspan x="1302" y="1393.5">Unique on a sharded collection must</tspan><tspan x="1302" y="1413.5">include the shard key as a prefix.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1548.7">4. Case-insensitive lookups: collation index</tspan></text>
+<rect x="0" y="1578.25" width="920" height="200.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1618.1">Collation index</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1654.2">db.users.createIndex({ email: 1 },</tspan><tspan x="22" y="1674.2">  { collation: { locale: &#x27;en&#x27;, strength: 2 } })</tspan><tspan x="22" y="1694.2"></tspan><tspan x="22" y="1714.2">db.users.find({ email: &#x27;Ahmed@X.com&#x27; })</tspan><tspan x="22" y="1734.2">  .collation({ locale: &#x27;en&#x27;, strength: 2 })   // uses it</tspan></text>
+<rect x="980" y="1578.25" width="920" height="200.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1618.1">Why and the catch</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1654.2">strength: 2 ignores case, so &#x27;A&#x27; = &#x27;a&#x27;. A regex /^x$/i</tspan><tspan x="1002" y="1674.2">can&#x27;t use a normal index well; this can.</tspan><tspan x="1002" y="1694.2"></tspan><tspan x="1002" y="1714.2">The query MUST pass the same collation, otherwise the</tspan><tspan x="1002" y="1734.2">planner ignores the index. Simpler alternative used by</tspan><tspan x="1002" y="1754.2">many teams: store emailLower and index that.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1869.4">5. Building an index on a live collection</tspan></text>
+<rect x="0" y="1899.0" width="620" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="310.0" y="1925.9">Fact</tspan></text>
+<rect x="620" y="1899.0" width="1280" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1260.0" y="1925.9">What it means for you</tspan></text>
+<rect x="0" y="1943.0" width="620" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="310.0" y="1969.5">Exclusive lock only at the start and end</tspan></text>
+<rect x="620" y="1943.0" width="1280" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1260.0" y="1969.5">reads / writes continue during the build; a short pause at commit</tspan></text>
+<rect x="0" y="1987.0" width="620" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="310.0" y="2013.5">Builds on all data-bearing members at once</tspan></text>
+<rect x="620" y="1987.0" width="1280" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1260.0" y="2013.5">default commitQuorum &#x27;votingMembers&#x27;: a down voting member can stall the build</tspan></text>
+<rect x="0" y="2031.0" width="620" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="310.0" y="2057.6">Memory: 200 MB per createIndexes (self-hosted)</tspan></text>
+<rect x="620" y="2031.0" width="1280" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1260.0" y="2057.6">beyond it the build spills to temp files; huge builds are slower, plan off-peak</tspan></text>
+<rect x="0" y="2075.0" width="620" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="310.0" y="2101.6">Unique duplicates are checked at the end</tspan></text>
+<rect x="620" y="2075.0" width="1280" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1260.0" y="2101.6">a long build can fail after hours: check for duplicates FIRST with an aggregation</tspan></text>
+<rect x="0" y="2119.0" width="620" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="310.0" y="2145.6">&#x27;background: true&#x27; is ignored</tspan></text>
+<rect x="620" y="2119.0" width="1280" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1260.0" y="2145.6">old option; all builds already use the mode described above</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2253.4">6. Dropping safely and the cost of indexes</tspan></text>
+<rect x="0" y="2283.0" width="920" height="260.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2322.8">Hide before you drop</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2358.9">db.orders.hideIndex(&#x27;status_1_createdAt_-1&#x27;)</tspan><tspan x="22" y="2378.9">// watch latency for a few days</tspan><tspan x="22" y="2398.9">db.orders.unhideIndex(...)   // instant rollback</tspan><tspan x="22" y="2418.9">db.orders.dropIndex(...)     // when sure</tspan><tspan x="22" y="2438.9"></tspan><tspan x="22" y="2458.9">db.orders.aggregate([{ $indexStats: {} }])   // usage counters</tspan></text>
+<rect x="980" y="2283.0" width="920" height="260.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2322.8">What every index costs</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="2358.9">Every insert / update / delete updates every matching</tspan><tspan x="1002" y="2378.9">index: 10 indexes ≈ 10 extra writes per insert.</tspan><tspan x="1002" y="2398.9"></tspan><tspan x="1002" y="2418.9">Indexes must sit in RAM to be fast; they compete with</tspan><tspan x="1002" y="2438.9">documents for the WiredTiger cache.</tspan><tspan x="1002" y="2458.9"></tspan><tspan x="1002" y="2478.9">A hidden index is still maintained on writes but the</tspan><tspan x="1002" y="2498.9">planner ignores it: safe way to test a drop. Rebuilding</tspan><tspan x="1002" y="2518.9">a big index takes hours, unhiding takes a second.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2634.2">7. Trade-offs</tspan></text>
+<rect x="0" y="2663.75" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2701.6">⚖ Trade-off: One index per query shape</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2741.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2768.8">Every query is fast, no in-memory sorts</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2805.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2832.3">Writes slow down, RAM fills, planner has more candidates</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2868.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2895.8">Design 3-6 compound indexes that cover the main shapes via</tspan><tspan x="40" y="2918.3">shared prefixes; drop unused ones with $indexStats</tspan></text>
+<rect x="980" y="2663.75" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2701.6">⚖ Trade-off: Wildcard index on flexible attributes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2741.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2768.8">Works for fields you don&#x27;t know in advance</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2805.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2832.3">Bigger, weaker than targeted indexes, one field per predicate</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2868.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2895.8">Use for truly dynamic attrs; if names are known, use the</tspan><tspan x="1020" y="2918.3">attribute pattern [{ k, v }] + one compound index</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="3032.2">8. Test yourself</tspan></text>
+<rect x="0" y="3061.75" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3101.6">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3140.6">Q: Filter on sellerId + status, range on createdAt, sort by total. Index?</tspan><tspan x="22" y="3164.3">A: { sellerId, status, total, createdAt }: equality, sort, range.</tspan><tspan x="22" y="3188.1"></tspan><tspan x="22" y="3211.8">Q: Why isn&#x27;t my partial index used?</tspan><tspan x="22" y="3235.6">A: The query doesn&#x27;t include the partialFilterExpression condition.</tspan><tspan x="22" y="3259.3"></tspan><tspan x="22" y="3283.1">Q: Can a compound index contain two array fields of the same doc?</tspan><tspan x="22" y="3306.8">A: No. At most one multikey field per document in a compound index.</tspan><tspan x="22" y="3330.6"></tspan><tspan x="22" y="3354.3">Q: How do you remove an index safely?</tspan><tspan x="22" y="3378.1">A: hideIndex, watch metrics, then drop; unhide to roll back instantly.</tspan><tspan x="22" y="3401.8"></tspan><tspan x="22" y="3425.6">Q: A unique index build failed after 3 hours. What should you have done?</tspan><tspan x="22" y="3449.3">A: Checked for duplicates first with a $group / count &gt; 1 aggregation.</tspan></text>
+<ellipse cx="-348.78559999999993" cy="2008.93" rx="258.78559999999993" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-348.78559999999993" y="1991.8">commitQuorum</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-348.78559999999993" y="2018.4">How many members must finish building</tspan><tspan x="-348.78559999999993" y="2038.4">before the primary commits the index.</tspan></text>
+<polyline points="-88.0,2008.93 129.48000000000002,2008.93" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<ellipse cx="2229.0192" cy="1648.92" rx="239.01919999999998" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2229.0192" y="1631.8">Collation</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2229.0191999999997" y="1658.4">Language-aware rules for comparing</tspan><tspan x="2229.0191999999997" y="1678.4">strings: case, accents, ordering.</tspan></text>
+<polyline points="1988,1648.92 1515.12,1648.92" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>

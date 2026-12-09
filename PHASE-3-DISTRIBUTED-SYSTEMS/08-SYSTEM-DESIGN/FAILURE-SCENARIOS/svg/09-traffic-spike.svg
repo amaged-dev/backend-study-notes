@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2502 2794" width="2502" height="2794">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2501.6832" height="2794.5" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">What if Traffic Jumps 10× Suddenly? — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">A campaign, a viral post, a Ramadan sale. Which part breaks first, how queues and async workers absorb the spike, and how to scale without moving the bottleneck to the database.</tspan></text>
+<ellipse cx="1574.2992" cy="46.434999999999995" rx="74.29919999999998" ry="46.434999999999995" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.2992000000002" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.2992" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.5983999999999" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.86999999999999" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Owner: find the first bottleneck</tspan></text>
+<rect x="0" y="230" width="920" height="200.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.9">Usual order of failure</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="305.9">1. DB connections run out (pool × instances)</tspan><tspan x="22" y="325.9">2. slow queries pile up, CPU of the DB at 100%</tspan><tspan x="22" y="345.9">3. API latency grows → timeouts → client retries</tspan><tspan x="22" y="365.9">4. retries double the load → everything falls over</tspan><tspan x="22" y="385.9">5. third-party / LLM rate limits hit</tspan></text>
+<rect x="980" y="230" width="920" height="200.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="269.9">Why scaling the API alone fails</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="305.9">Adding 10 more API pods adds 10 × pool size connections</tspan><tspan x="1002" y="325.9">to the SAME database. The bottleneck just moves and</tspan><tspan x="1002" y="345.9">gets worse.</tspan><tspan x="1002" y="365.9"></tspan><tspan x="1002" y="385.9">So the answer starts with: which component saturates</tspan><tspan x="1002" y="405.9">first, and how do we protect it?</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="521.1">2. Do less work in the request</tspan></text>
+<rect x="0" y="550.75" width="920" height="240.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="590.6">Async pattern</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="626.7">POST /orders</tspan><tspan x="22" y="646.7">  validate, write order (status &#x27;received&#x27;), enqueue job</tspan><tspan x="22" y="666.7">  return 202 { orderId }            // in ~50 ms</tspan><tspan x="22" y="686.7"></tspan><tspan x="22" y="706.7">worker (N instances, concurrency limited):</tspan><tspan x="22" y="726.7">  charge, reserve stock, send email, call AI, update status</tspan><tspan x="22" y="746.7"></tspan><tspan x="22" y="766.7">client: poll GET /orders/:id or receive a push / WebSocket</tspan></text>
+<rect x="980" y="550.75" width="920" height="240.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="590.6">Why</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="626.7">The request only does what MUST be synchronous. Slow</tspan><tspan x="1002" y="646.7">and spiky work goes to the queue, which acts as a shock</tspan><tspan x="1002" y="666.7">absorber: a spike makes the queue longer, not the</tspan><tspan x="1002" y="686.7">database slower.</tspan><tspan x="1002" y="706.7"></tspan><tspan x="1002" y="726.7">Workers pull at a rate the DB and providers can take.</tspan><tspan x="1002" y="746.7">Jobs must be idempotent: a crashed worker&#x27;s job is</tspan><tspan x="1002" y="766.7">retried.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="881.9">3. Scale out, the right parts</tspan></text>
+<rect x="0" y="911.5" width="400" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="200.0" y="939.4">Part</tspan></text>
+<rect x="400" y="911.5" width="820" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="810.0" y="939.4">How to scale</tspan></text>
+<rect x="1220" y="911.5" width="680" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="939.4">Watch</tspan></text>
+<rect x="0" y="957.5" width="400" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="200.0" y="985.0">API (stateless)</tspan></text>
+<rect x="400" y="957.5" width="820" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="810.0" y="985.0">horizontal: more pods behind the load balancer, autoscale on CPU / latency</tspan></text>
+<rect x="1220" y="957.5" width="680" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="985.0">sessions in Redis / JWT, not in memory</tspan></text>
+<rect x="0" y="1003.5" width="400" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="200.0" y="1031.0">Workers</tspan></text>
+<rect x="400" y="1003.5" width="820" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="810.0" y="1031.0">autoscale on queue depth / age of oldest job</tspan></text>
+<rect x="1220" y="1003.5" width="680" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="1031.0">concurrency × workers must fit DB and rate limits</tspan></text>
+<rect x="0" y="1049.5" width="400" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="200.0" y="1077.0">Reads</tspan></text>
+<rect x="400" y="1049.5" width="820" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="810.0" y="1077.0">cache (Redis, CDN), read replicas</tspan></text>
+<rect x="1220" y="1049.5" width="680" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="1077.0">staleness; cache stampede on expiry</tspan></text>
+<rect x="0" y="1095.5" width="400" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="200.0" y="1123.0">Writes</tspan></text>
+<rect x="400" y="1095.5" width="820" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="810.0" y="1123.0">batch, queue, then shard / partition when one primary isn&#x27;t enough</tspan></text>
+<rect x="1220" y="1095.5" width="680" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="1123.0">hot rows / documents</tspan></text>
+<rect x="0" y="1141.5" width="400" height="46" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="200.0" y="1169.0">DB connections</tspan></text>
+<rect x="400" y="1141.5" width="820" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="810.0" y="1169.0">pooler (PgBouncer) / smaller pools per pod</tspan></text>
+<rect x="1220" y="1141.5" width="680" height="46" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1560.0" y="1169.0">Postgres per-connection memory; Mongo pool math</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1277.9">4. Protect the system when scaling isn&#x27;t fast enough</tspan></text>
+<rect x="0" y="1307.5" width="460" height="155.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1347.3">Rate limit</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1382.5">Per user / tenant / IP</tspan><tspan x="22" y="1401.2">(token bucket). Return 429</tspan><tspan x="22" y="1420.0">+ Retry-After instead of</tspan><tspan x="22" y="1438.8">slowing everyone.</tspan></text>
+<rect x="480" y="1307.5" width="460" height="155.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1347.3">Load shedding</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1382.5">When overloaded, reject</tspan><tspan x="502" y="1401.2">low-priority requests first</tspan><tspan x="502" y="1420.0">(recommendations) to keep</tspan><tspan x="502" y="1438.8">checkout alive.</tspan></text>
+<rect x="960" y="1307.5" width="460" height="155.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1347.3">Backpressure</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1382.5">Queue full → stop accepting</tspan><tspan x="982" y="1401.2">or slow producers. Unbounded</tspan><tspan x="982" y="1420.0">queues just move the crash</tspan><tspan x="982" y="1438.8">to memory.</tspan></text>
+<rect x="1440" y="1307.5" width="460" height="155.75" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1347.3">Client retries</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1382.5">Backoff + jitter, retry</tspan><tspan x="1462" y="1401.2">budgets. Retrying instantly</tspan><tspan x="1462" y="1420.0">turns a slowdown into an</tspan><tspan x="1462" y="1438.8">outage.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1553.7">5. Prepare before the spike</tspan></text>
+<rect x="0" y="1583.25" width="560" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1610.1">Preparation</tspan></text>
+<rect x="560" y="1583.25" width="1340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1230.0" y="1610.1">Why</tspan></text>
+<rect x="0" y="1627.25" width="560" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1653.8">Load test at 2-3× expected peak</tspan></text>
+<rect x="560" y="1627.25" width="1340" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1230.0" y="1653.8">find the first bottleneck in staging, not in production</tspan></text>
+<rect x="0" y="1671.25" width="560" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1697.8">Pre-scale for known events</tspan></text>
+<rect x="560" y="1671.25" width="1340" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1230.0" y="1697.8">autoscaling takes minutes; a campaign starts in seconds</tspan></text>
+<rect x="0" y="1715.25" width="560" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1741.8">Warm caches</tspan></text>
+<rect x="560" y="1715.25" width="1340" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1230.0" y="1741.8">a cold cache sends the whole spike to the DB</tspan></text>
+<rect x="0" y="1759.25" width="560" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1785.8">Feature flags to turn off heavy features</tspan></text>
+<rect x="560" y="1759.25" width="1340" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1230.0" y="1785.8">trade nice-to-have for keeping core flows up</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1893.7">6. Trade-offs</tspan></text>
+<rect x="0" y="1923.25" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="1961.0">⚖ Trade-off: Async processing</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2001.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2028.3">Absorbs spikes, fast responses, retries built in</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2064.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2091.8">Eventual results, status UI, harder debugging</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2128.2">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2155.3">Async for slow / spiky work; keep sync for answers the user</tspan><tspan x="40" y="2177.8">needs right now (login, price check)</tspan></text>
+<rect x="980" y="1923.25" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="1961.0">⚖ Trade-off: Autoscaling only</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2001.2">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2028.3">Pay for what you use</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2064.8">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2091.8">Minutes to react; scales the API into the DB limit</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2128.2">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2155.3">Autoscale API and workers, but cap them by what the DB can</tspan><tspan x="1020" y="2177.8">take; pre-scale for known events</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2291.7">7. Test yourself</tspan></text>
+<rect x="0" y="2321.25" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2361.1">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2400.1">Q: Why can adding API pods make things worse?</tspan><tspan x="22" y="2423.8">A: More pods = more DB connections to the same database.</tspan><tspan x="22" y="2447.6"></tspan><tspan x="22" y="2471.3">Q: What does a queue give you in a spike?</tspan><tspan x="22" y="2495.1">A: It absorbs the burst; workers drain it at a safe rate.</tspan><tspan x="22" y="2518.8"></tspan><tspan x="22" y="2542.6">Q: Autoscale workers on what?</tspan><tspan x="22" y="2566.3">A: Queue depth / age of the oldest job.</tspan><tspan x="22" y="2590.1"></tspan><tspan x="22" y="2613.8">Q: Load shedding?</tspan><tspan x="22" y="2637.6">A: Reject low-priority work first to keep critical flows up.</tspan><tspan x="22" y="2661.3"></tspan><tspan x="22" y="2685.1">Q: Why are instant client retries dangerous?</tspan><tspan x="22" y="2708.8">A: They multiply load exactly when the system is struggling.</tspan></text>
+<ellipse cx="2215.8415999999997" cy="641.42" rx="225.84159999999997" ry="60.635" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2215.8416" y="624.3">Shock absorber</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2215.8416" y="650.9">The queue grows during bursts so</tspan><tspan x="2215.8416" y="670.9">downstream load stays steady.</tspan></text>
+<polyline points="1988,641.42 1524.4,641.42" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+</svg>
