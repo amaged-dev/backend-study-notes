@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2605 2963" width="2605" height="2963">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2605.04" height="2963.25" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Shipping Claude Features to Production — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">The checklist that ties the track together: architecture of an AI feature in a backend, evals, security, cost control and observability, and what to watch after launch.</tspan></text>
+<ellipse cx="1574.3" cy="46.435" rx="74.3" ry="46.435" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.3" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.3" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.6" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.87" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Reference architecture</tspan></text>
+<rect x="0" y="230" width="920" height="268.25" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.9">Request path</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="305.0">client ──► API (auth, rate limit, validation)</tspan><tspan x="22" y="323.8">  ──► feature service (builds prompt from templates + data)</tspan><tspan x="22" y="342.5">  ──► AI gateway (model routing, caching, retries,</tspan><tspan x="22" y="361.2">        budgets, logging) ──► Claude API</tspan><tspan x="22" y="380.0">  ◄── validate output (schema + business rules)</tspan><tspan x="22" y="398.8">  ◄── store result + metadata (Postgres / MongoDB)</tspan><tspan x="22" y="417.5"></tspan><tspan x="22" y="436.2">slow / bulk work ──► queue ──► worker ──► Batch API</tspan></text>
+<rect x="980" y="230" width="920" height="268.25" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="269.9">Why each box</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="305.0">Auth + rate limits BEFORE the model: every call costs money</tspan><tspan x="1002" y="323.8">and an open endpoint is a free LLM for attackers.</tspan><tspan x="1002" y="342.5"></tspan><tspan x="1002" y="361.2">One gateway: model choice, retries, caching and cost</tspan><tspan x="1002" y="380.0">tracking live in one place (see FAILURE-SCENARIOS 02).</tspan><tspan x="1002" y="398.8"></tspan><tspan x="1002" y="417.5">Validate output like user input: schema first, then</tspan><tspan x="1002" y="436.2">your own rules (totals, allowed values, permissions).</tspan><tspan x="1002" y="455.0"></tspan><tspan x="1002" y="473.8">Store model id + prompt version + tokens with results.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="588.6">2. Pre-launch checklist</tspan></text>
+<rect x="0" y="618.25" width="340" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="649.5">Area</tspan></text>
+<rect x="340" y="618.25" width="1000" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="649.5">Must have</tspan></text>
+<rect x="1340" y="618.25" width="560" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1620.0" y="649.5">Why</tspan></text>
+<rect x="0" y="670.25" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="697.1">Quality</tspan></text>
+<rect x="340" y="670.25" width="1000" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="697.1">eval set from real inputs, run in CI on every prompt / model change</tspan></text>
+<rect x="1340" y="670.25" width="560" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1620.0" y="697.1">catches regressions before users do</tspan></text>
+<rect x="0" y="714.25" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="741.1">Output safety</tspan></text>
+<rect x="340" y="714.25" width="1000" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="741.1">structured outputs, validation, &#x27;I don&#x27;t know&#x27; allowed</tspan></text>
+<rect x="1340" y="714.25" width="560" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1620.0" y="741.1">no broken JSON, fewer confident errors</tspan></text>
+<rect x="0" y="758.25" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="785.1">Security</tspan></text>
+<rect x="340" y="758.25" width="1000" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="785.1">permission checks in tools, injection-aware design, no secrets in prompts</tspan></text>
+<rect x="1340" y="758.25" width="560" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1620.0" y="785.1">model text is not an access control</tspan></text>
+<rect x="0" y="802.25" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="829.1">Privacy</tspan></text>
+<rect x="340" y="802.25" width="1000" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="829.1">data minimisation, retention rules, deletion path incl. caches / vectors</tspan></text>
+<rect x="1340" y="802.25" width="560" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1620.0" y="829.1">laws and customer trust</tspan></text>
+<rect x="0" y="846.25" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="873.1">Cost</tspan></text>
+<rect x="340" y="846.25" width="1000" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="873.1">per-feature token logging, budgets per user / tenant, caching, routing</tspan></text>
+<rect x="1340" y="846.25" width="560" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1620.0" y="873.1">a bug can burn a month&#x27;s budget</tspan></text>
+<rect x="0" y="890.25" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="917.1">Reliability</tspan></text>
+<rect x="340" y="890.25" width="1000" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="917.1">timeouts, retries with backoff, fallback / degraded mode</tspan></text>
+<rect x="1340" y="890.25" width="560" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1620.0" y="917.1">providers have bad days</tspan></text>
+<rect x="0" y="934.25" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="961.1">Humans</tspan></text>
+<rect x="340" y="934.25" width="1000" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="840.0" y="961.1">review step for risky actions, feedback button, escalation path</tspan></text>
+<rect x="1340" y="934.25" width="560" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1620.0" y="961.1">some mistakes are too expensive</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1068.7">3. What to log for every call</tspan></text>
+<rect x="0" y="1098.25" width="460" height="137.0" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1138.1">Identity</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1173.2">feature, tenant / user id,</tspan><tspan x="22" y="1192.0">request_id from the API,</tspan><tspan x="22" y="1210.8">your trace id.</tspan></text>
+<rect x="480" y="1098.25" width="460" height="137.0" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1138.1">Versions</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1173.2">model id, prompt version,</tspan><tspan x="502" y="1192.0">effort, tools enabled,</tspan><tspan x="502" y="1210.8">knowledge-base version.</tspan></text>
+<rect x="960" y="1098.25" width="460" height="137.0" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1138.1">Usage</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1173.2">input / output / cache</tspan><tspan x="982" y="1192.0">tokens, latency, stop_reason,</tspan><tspan x="982" y="1210.8">retries, cost estimate.</tspan></text>
+<rect x="1440" y="1098.25" width="460" height="137.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1138.1">Outcome</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1173.2">validation pass / fail, user</tspan><tspan x="1462" y="1192.0">feedback, human edits,</tspan><tspan x="1462" y="1210.8">escalations.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1325.7">4. After launch: dashboards and alerts</tspan></text>
+<rect x="0" y="1355.25" width="560" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1386.5">Signal</tspan></text>
+<rect x="560" y="1355.25" width="640" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="880.0" y="1386.5">Alert when</tspan></text>
+<rect x="1200" y="1355.25" width="700" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1386.5">Likely cause</tspan></text>
+<rect x="0" y="1407.25" width="560" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1434.1">Cost per hour / per tenant</tspan></text>
+<rect x="560" y="1407.25" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="880.0" y="1434.1">2× above normal</tspan></text>
+<rect x="1200" y="1407.25" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1434.1">loop bug, abuse, cache stopped hitting</tspan></text>
+<rect x="0" y="1451.25" width="560" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1478.1">Cache read share</tspan></text>
+<rect x="560" y="1451.25" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="880.0" y="1478.1">drops suddenly</tspan></text>
+<rect x="1200" y="1451.25" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1478.1">something changing before the breakpoint</tspan></text>
+<rect x="0" y="1495.25" width="560" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1522.1">Validation failures</tspan></text>
+<rect x="560" y="1495.25" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="880.0" y="1522.1">rise after a deploy</tspan></text>
+<rect x="1200" y="1495.25" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1522.1">prompt or model change; schema mismatch</tspan></text>
+<rect x="0" y="1539.25" width="560" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1566.1">stop_reason = max_tokens</tspan></text>
+<rect x="560" y="1539.25" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="880.0" y="1566.1">more than a few %</tspan></text>
+<rect x="1200" y="1539.25" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1566.1">max_tokens too low or answers too long</tspan></text>
+<rect x="0" y="1583.25" width="560" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1610.1">Thumbs down / human edits</tspan></text>
+<rect x="560" y="1583.25" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="880.0" y="1610.1">trend up</tspan></text>
+<rect x="1200" y="1583.25" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1610.1">quality drift, stale knowledge base</tspan></text>
+<rect x="0" y="1627.25" width="560" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1654.1">429 / 529 errors</tspan></text>
+<rect x="560" y="1627.25" width="640" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="880.0" y="1654.1">sustained</tspan></text>
+<rect x="1200" y="1627.25" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1654.1">rate limits, provider load: queue, back off, fallback</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1761.7">5. How this track connects</tspan></text>
+<rect x="0" y="1791.25" width="920" height="180.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1831.1">Inside this track</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1867.2">01 models · 02 prompting · 03 Messages API</tspan><tspan x="22" y="1887.2">04 tool use · 05 structured / thinking · 06 cost</tspan><tspan x="22" y="1907.2">07 agents · 08 MCP · 09 skills</tspan><tspan x="22" y="1927.2">10-11 Claude Code · 12 Claude app</tspan></text>
+<rect x="980" y="1791.25" width="920" height="180.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1831.1">Elsewhere in the roadmap</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1867.2">FAILURE-SCENARIOS 02 (LLM down / expensive), 06 (versioned</tspan><tspan x="1002" y="1887.2">knowledge base), 07 (wrong answers, evals), 10 (consent).</tspan><tspan x="1002" y="1907.2"></tspan><tspan x="1002" y="1927.2">04-SECURITY for auth and injection basics; 11-PRODUCTION</tspan><tspan x="1002" y="1947.2">for observability; 06-CACHING-MESSAGING for queues.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2062.4">6. Trade-offs</tspan></text>
+<rect x="0" y="2092.0" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2129.8">⚖ Trade-off: Logging full prompts and outputs</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2170.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2197.1">Perfect debugging and eval data</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2233.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2260.6">Stores personal data; storage cost; more to secure</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2297.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2324.1">Log metadata always; full text sampled, redacted, with</tspan><tspan x="40" y="2346.6">short retention and access control</tspan></text>
+<rect x="980" y="2092.0" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2129.8">⚖ Trade-off: Shipping before evals exist</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2170.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2197.1">Faster first release</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2233.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2260.6">No way to know if the next change made it worse</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2297.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2324.1">Start with 20-50 real cases before launch; grow the set from</tspan><tspan x="1020" y="2346.6">every reported mistake</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2460.4">7. Test yourself</tspan></text>
+<rect x="0" y="2490.0" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2529.8">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2568.8">Q: Why put auth and rate limits before the model call?</tspan><tspan x="22" y="2592.6">A: Every call costs money; an open endpoint is abused.</tspan><tspan x="22" y="2616.3"></tspan><tspan x="22" y="2640.1">Q: Five things to log for each call?</tspan><tspan x="22" y="2663.8">A: Feature, model id, prompt version, tokens, request_id (plus latency, stop_reason).</tspan><tspan x="22" y="2687.6"></tspan><tspan x="22" y="2711.3">Q: Cost doubled overnight. First checks?</tspan><tspan x="22" y="2735.1">A: Cache hit share, loops / retries, one tenant&#x27;s usage.</tspan><tspan x="22" y="2758.8"></tspan><tspan x="22" y="2782.6">Q: Output passes the schema but is wrong. Who catches it?</tspan><tspan x="22" y="2806.3">A: Your business-rule validation, evals and human review.</tspan><tspan x="22" y="2830.1"></tspan><tspan x="22" y="2853.8">Q: Minimum before launch?</tspan><tspan x="22" y="2877.6">A: An eval set from real inputs, output validation, budgets, timeouts and a fallback.</tspan></text>
+<ellipse cx="2267.52" cy="318.875" rx="277.52" ry="60.25" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<polyline points="1988,318.875 1432.3,318.875" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2267.52" y="301.7">Abuse</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2267.52" y="328.3">Others using your endpoint to run the</tspan><tspan x="2267.52" y="348.3">model on your bill.</tspan></text>
+</svg>

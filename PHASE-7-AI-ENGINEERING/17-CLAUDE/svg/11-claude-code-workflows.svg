@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2605 3230" width="2605" height="3230">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2605.04" height="3229.75" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Claude Code Workflows for Backend Work — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">The habits that make Claude Code reliable on real tasks: give it a check to run, plan first, steer early, manage the session, run it headless in CI, and work in parallel with worktrees.</tspan></text>
+<ellipse cx="1574.3" cy="46.435" rx="74.3" ry="46.435" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.3" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.3" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.6" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.87" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. The most important habit: a check Claude can run</tspan></text>
+<rect x="0" y="230" width="920" height="249.5" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.9">Weak vs strong request</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="305.0">Weak:   &#x27;add rate limiting to the login route&#x27;</tspan><tspan x="22" y="323.8"></tspan><tspan x="22" y="342.5">Strong: &#x27;add rate limiting to POST /auth/login:</tspan><tspan x="22" y="361.2">  5 attempts / 15 min per IP + email, Redis-backed.</tspan><tspan x="22" y="380.0">  Add tests in tests/auth/rate-limit.test.ts.</tspan><tspan x="22" y="398.8">  Run npm test -- auth and keep going until it passes.</tspan><tspan x="22" y="417.5">  Show me the command output.&#x27;</tspan></text>
+<rect x="980" y="230" width="920" height="249.5" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="269.9">Why</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="305.0">Claude stops when the work LOOKS done. Without something</tspan><tspan x="1002" y="323.8">that returns pass / fail, you become the test suite.</tspan><tspan x="1002" y="342.5"></tspan><tspan x="1002" y="361.2">With a check (tests, build exit code, linter, a script that</tspan><tspan x="1002" y="380.0">diffs output), Claude closes the loop itself: change → run</tspan><tspan x="1002" y="398.8">→ read failure → fix → run again.</tspan><tspan x="1002" y="417.5"></tspan><tspan x="1002" y="436.2">Ask for evidence (the command and its output), not &#x27;all</tspan><tspan x="1002" y="455.0">tests pass&#x27;.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="569.9">2. Making the check stricter</tspan></text>
+<rect x="0" y="599.5" width="420" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="630.7">Level</tspan></text>
+<rect x="420" y="599.5" width="900" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="630.7">How</tspan></text>
+<rect x="1320" y="599.5" width="580" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1610.0" y="630.7">Who enforces</tspan></text>
+<rect x="0" y="651.5" width="420" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="678.4">In the prompt</tspan></text>
+<rect x="420" y="651.5" width="900" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="678.4">&#x27;run the auth tests and keep going until they pass&#x27;</tspan></text>
+<rect x="1320" y="651.5" width="580" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1610.0" y="678.4">Claude decides</tspan></text>
+<rect x="0" y="695.5" width="420" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="722.4">/goal</tspan></text>
+<rect x="420" y="695.5" width="900" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="722.4">a condition a separate model checks after every turn</tspan></text>
+<rect x="1320" y="695.5" width="580" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1610.0" y="722.4">a checker model</tspan></text>
+<rect x="0" y="739.5" width="420" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="766.4">Stop hook</tspan></text>
+<rect x="420" y="739.5" width="900" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="766.4">script runs when Claude tries to stop; exit 2 sends it back</tspan></text>
+<rect x="1320" y="739.5" width="580" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1610.0" y="766.4">Claude Code (the harness)</tspan></text>
+<rect x="0" y="783.5" width="420" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="810.4">/code-review</tspan></text>
+<rect x="420" y="783.5" width="900" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="810.4">a fresh subagent reviews the diff without your conversation</tspan></text>
+<rect x="1320" y="783.5" width="580" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1610.0" y="810.4">a reviewer that didn&#x27;t write it</tspan></text>
+<rect x="0" y="827.5" width="420" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="210.0" y="854.4">CI + branch protection</tspan></text>
+<rect x="420" y="827.5" width="900" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="870.0" y="854.4">tests and a human approval before merge</tspan></text>
+<rect x="1320" y="827.5" width="580" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1610.0" y="854.4">your pipeline and team</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="961.9">3. Explore, plan, then code</tspan></text>
+<rect x="0" y="991.5" width="460" height="155.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1031.3">1. Explore</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1066.5">&#x27;Read the orders module and</tspan><tspan x="22" y="1085.2">explain how pagination works</tspan><tspan x="22" y="1104.0">now. Don&#x27;t change anything.&#x27;</tspan></text>
+<rect x="480" y="991.5" width="460" height="155.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1031.3">2. Plan</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1066.5">Plan mode / &#x27;write a plan</tspan><tspan x="502" y="1085.2">first&#x27;. Review the plan: the</tspan><tspan x="502" y="1104.0">cheapest place to fix a</tspan><tspan x="502" y="1122.8">wrong approach.</tspan></text>
+<rect x="960" y="991.5" width="460" height="155.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1031.3">3. Code + verify</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1066.5">Implement step by step,</tspan><tspan x="982" y="1085.2">running tests after each</tspan><tspan x="982" y="1104.0">step. Ask for the command</tspan><tspan x="982" y="1122.8">output.</tspan></text>
+<rect x="1440" y="991.5" width="460" height="155.75" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1031.3">4. Commit / PR</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1066.5">Clear commit message and PR</tspan><tspan x="1462" y="1085.2">description; you review the</tspan><tspan x="1462" y="1104.0">diff like a teammate&#x27;s.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1237.7">4. Steering and session hygiene</tspan></text>
+<rect x="0" y="1267.25" width="380" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="1298.5">Command / key</tspan></text>
+<rect x="380" y="1267.25" width="820" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="790.0" y="1298.5">What it does</tspan></text>
+<rect x="1200" y="1267.25" width="700" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1298.5">Use when</tspan></text>
+<rect x="0" y="1319.25" width="380" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="1346.1">Esc</tspan></text>
+<rect x="380" y="1319.25" width="820" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="790.0" y="1346.1">stop Claude mid-step</tspan></text>
+<rect x="1200" y="1319.25" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1346.1">it starts going the wrong way: steer in the first minute</tspan></text>
+<rect x="0" y="1363.25" width="380" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="1390.1">/rewind (Esc Esc)</tspan></text>
+<rect x="380" y="1363.25" width="820" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="790.0" y="1390.1">roll back code, conversation or both to a checkpoint</tspan></text>
+<rect x="1200" y="1363.25" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1390.1">an attempt went badly</tspan></text>
+<rect x="0" y="1407.25" width="380" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="1434.1">/clear</tspan></text>
+<rect x="380" y="1407.25" width="820" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="790.0" y="1434.1">start a fresh conversation</tspan></text>
+<rect x="1200" y="1407.25" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1434.1">new unrelated task, or after two failed corrections</tspan></text>
+<rect x="0" y="1451.25" width="380" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="1478.1">/compact &lt;focus&gt;</tspan></text>
+<rect x="380" y="1451.25" width="820" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="790.0" y="1478.1">summarise the conversation, keeping what you name</tspan></text>
+<rect x="1200" y="1451.25" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1478.1">a long session you want to continue</tspan></text>
+<rect x="0" y="1495.25" width="380" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="1522.1">Shift+Tab</tspan></text>
+<rect x="380" y="1495.25" width="820" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="790.0" y="1522.1">cycle permission modes</tspan></text>
+<rect x="1200" y="1495.25" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="1522.1">you want to see each edit (Manual) or let it run</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1572.3">Docs&#x27; advice: after two failed corrections, /clear and write a better prompt; a third correction adds to a conversation full of failed attempts.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1652.4">5. Running without you: scripts, CI, parallel work</tspan></text>
+<rect x="0" y="1682.0" width="920" height="255.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1721.8">Headless and CI</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1756.0"># one-shot, then exit (CI jobs, git hooks, loops)</tspan><tspan x="22" y="1773.5">claude -p &quot;summarise the failing tests in this log&quot; \</tspan><tspan x="22" y="1791.0">  --output-format json &lt; ci.log</tspan><tspan x="22" y="1808.5"></tspan><tspan x="22" y="1826.0"># reproducible runs: skip local hooks, skills, CLAUDE.md</tspan><tspan x="22" y="1843.5">claude --bare -p &quot;…&quot; --settings ci-settings.json</tspan><tspan x="22" y="1861.0"></tspan><tspan x="22" y="1878.5"># GitHub Actions: Claude reviews / fixes on PRs and issues</tspan></text>
+<rect x="980" y="1682.0" width="920" height="255.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1721.8">Parallel work</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1756.0">claude -w feature-auth starts a session in its own git</tspan><tspan x="1002" y="1773.5">worktree: separate checkout, so two sessions can&#x27;t edit</tspan><tspan x="1002" y="1791.0">the same files.</tspan><tspan x="1002" y="1808.5"></tspan><tspan x="1002" y="1826.0">A worktree has no gitignored files (.env) and no</tspan><tspan x="1002" y="1843.5">node_modules: list small files in .worktreeinclude.</tspan><tspan x="1002" y="1861.0"></tspan><tspan x="1002" y="1878.5">Before letting it run alone, decide: what it may touch</tspan><tspan x="1002" y="1896.0">(permissions, branch), how it knows it&#x27;s done (a check),</tspan><tspan x="1002" y="1913.5">and a budget (--max-turns / --max-budget-usd with -p).</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2028.2">6. Good backend tasks for Claude Code</tspan></text>
+<rect x="0" y="2057.75" width="620" height="180.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2097.6">Great fit</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2133.7">Tests for existing code, refactors with</tspan><tspan x="22" y="2153.7">a test safety net, migrations across</tspan><tspan x="22" y="2173.7">many files, reading an unfamiliar</tspan><tspan x="22" y="2193.7">service, debugging from logs + stack</tspan><tspan x="22" y="2213.7">traces, writing scripts and tooling.</tspan></text>
+<rect x="640" y="2057.75" width="620" height="180.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="2097.6">Careful</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="2133.7">Schema migrations on prod data,</tspan><tspan x="662" y="2153.7">security-sensitive code (auth,</tspan><tspan x="662" y="2173.7">payments), infra changes. Plan</tspan><tspan x="662" y="2193.7">first, review every line, run in</tspan><tspan x="662" y="2213.7">staging.</tspan></text>
+<rect x="1280" y="2057.75" width="620" height="180.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="2097.6">Keep for yourself</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="2133.7">Prod deploys and prod data access</tspan><tspan x="1302" y="2153.7">without review, secrets handling,</tspan><tspan x="1302" y="2173.7">decisions that need business</tspan><tspan x="1302" y="2193.7">context Claude can&#x27;t see.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2328.9">7. Trade-offs</tspan></text>
+<rect x="0" y="2358.5" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2396.3">⚖ Trade-off: Letting it run long unattended</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2436.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2463.6">Big tasks done while you do other work</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2500.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2527.1">Drift, wasted tokens, surprises in the diff</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2563.5">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2590.6">Only with a clear check, a budget, a worktree / branch and</tspan><tspan x="40" y="2613.1">permission rules; review the result like a PR</tspan></text>
+<rect x="980" y="2358.5" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2396.3">⚖ Trade-off: Plan first</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2436.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2463.6">Catches wrong approaches before code is written</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2500.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2527.1">Slower for tiny, obvious changes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2563.5">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2590.6">Plan for anything touching several files or unfamiliar</tspan><tspan x="1020" y="2613.1">code; skip it for one-line fixes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2726.9">8. Test yourself</tspan></text>
+<rect x="0" y="2756.5" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2796.3">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2835.3">Q: Single most useful line in CLAUDE.md?</tspan><tspan x="22" y="2859.1">A: The command that runs your tests / checks.</tspan><tspan x="22" y="2882.8"></tspan><tspan x="22" y="2906.6">Q: Claude says &#x27;all tests pass&#x27;. What do you ask for?</tspan><tspan x="22" y="2930.3">A: Evidence: the command it ran and its output.</tspan><tspan x="22" y="2954.1"></tspan><tspan x="22" y="2977.8">Q: Two corrections failed. Next?</tspan><tspan x="22" y="3001.6">A: /clear and write a better prompt.</tspan><tspan x="22" y="3025.3"></tspan><tspan x="22" y="3049.1">Q: How do you run Claude Code in CI?</tspan><tspan x="22" y="3072.8">A: claude -p (often with --bare and explicit settings), or GitHub Actions.</tspan><tspan x="22" y="3096.6"></tspan><tspan x="22" y="3120.3">Q: Why a worktree for parallel sessions?</tspan><tspan x="22" y="3144.1">A: Separate checkout, so sessions can&#x27;t overwrite each other&#x27;s edits.</tspan></text>
+<ellipse cx="2267.52" cy="1751.5" rx="277.52" ry="60.25" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<polyline points="1988,1751.5 1444.48,1751.5" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2267.52" y="1734.3">Git worktree</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2267.52" y="1761.0">A second checkout of the same repo</tspan><tspan x="2267.52" y="1781.0">in another folder, on its own branch.</tspan></text>
+</svg>

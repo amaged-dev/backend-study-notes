@@ -1,9 +1,9 @@
 # Backend Study Notes
 
 A structured roadmap from mid-level to **senior backend engineer**, built as visual study sheets.
-Node.js and TypeScript, networking, architecture, security, databases (SQL and MongoDB), caching and messaging, search, system design, distributed systems, DevOps, production, a capstone, DSA, senior skills, interviews and career.
+Node.js and TypeScript, networking, architecture, security, databases (SQL and MongoDB), caching and messaging, search, system design, distributed systems, DevOps, production, a capstone, DSA, senior skills, interviews, career, and building with Claude (API, agents, MCP, Claude Code).
 
-**156 lessons · 18 tracks · 18 quizzes**
+**169 lessons · 19 tracks · 19 quizzes**
 
 ![Master roadmap](assets/roadmap.svg)
 
@@ -31,6 +31,7 @@ Study the phases top to bottom, and the tracks inside a phase in number order. E
 |  | **14** · [Senior Engineering Skills](PHASE-5-CS-INTERVIEW/14-SENIOR-SKILLS/README.md) | 6 | [quiz](https://amaged-dev.github.io/backend-study-notes/PHASE-5-CS-INTERVIEW/14-SENIOR-SKILLS/quiz.html) |
 |  | **15** · [Interview Practice](PHASE-5-CS-INTERVIEW/15-INTERVIEWS/README.md) | 5 | [quiz](https://amaged-dev.github.io/backend-study-notes/PHASE-5-CS-INTERVIEW/15-INTERVIEWS/quiz.html) |
 | Phase 6 · Job hunt | **16** · [Career](PHASE-6-JOB-HUNT/16-CAREER/README.md) | 5 | [quiz](https://amaged-dev.github.io/backend-study-notes/PHASE-6-JOB-HUNT/16-CAREER/quiz.html) |
+| Phase 7 · AI engineering | **17** · [Claude: Models, API, Agents & Tools](PHASE-7-AI-ENGINEERING/17-CLAUDE/README.md) | 13 | [quiz](https://amaged-dev.github.io/backend-study-notes/PHASE-7-AI-ENGINEERING/17-CLAUDE/quiz.html) |
 
 ↳ = a deep dive inside the track above it.
 

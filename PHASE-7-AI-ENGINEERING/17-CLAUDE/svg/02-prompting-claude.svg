@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-689 -30 3236 2918" width="3236" height="2918">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-688.96" y="-30" width="3236.16" height="2917.75" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Prompting Claude Well — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Prompts are the interface. The techniques from Anthropic&#x27;s prompting guide that change results most, why they work, and how to structure prompts inside a backend.</tspan></text>
+<ellipse cx="1574.3" cy="46.435" rx="74.3" ry="46.435" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.3" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.3" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.6" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.87" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. The mental model: a brilliant new employee</tspan></text>
+<rect x="0" y="230" width="920" height="200.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.9">Less effective</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="305.9">Summarise this ticket.</tspan><tspan x="22" y="325.9"></tspan><tspan x="22" y="345.9">NEVER use bullet points.</tspan></text>
+<rect x="980" y="230" width="920" height="200.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="269.9">More effective</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="305.9">You summarise support tickets for the on-call engineer,</tspan><tspan x="1002" y="325.9">who reads them on a phone at night. In 3 short sentences:</tspan><tspan x="1002" y="345.9">what broke, who is affected, what was already tried.</tspan><tspan x="1002" y="365.9"></tspan><tspan x="1002" y="385.9">Write in plain sentences, not bullet points, because the</tspan><tspan x="1002" y="405.9">summary is posted into an SMS alert.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="463.8">Why: Claude has no context on your norms. Saying who it&#x27;s for, the format, and WHY a rule exists lets it generalise instead of following a rule blindly.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="543.9">2. Core techniques</tspan></text>
+<rect x="0" y="573.5" width="380" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="604.7">Technique</tspan></text>
+<rect x="380" y="573.5" width="860" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="810.0" y="604.7">How</tspan></text>
+<rect x="1240" y="573.5" width="660" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1570.0" y="604.7">Why it works</tspan></text>
+<rect x="0" y="625.5" width="380" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="652.4">Be clear and direct</tspan></text>
+<rect x="380" y="625.5" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="810.0" y="652.4">explicit task, format, constraints; numbered steps when order matters</tspan></text>
+<rect x="1240" y="625.5" width="660" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1570.0" y="652.4">removes guessing; &#x27;show it to a colleague&#x27; test</tspan></text>
+<rect x="0" y="669.5" width="380" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="696.4">Give context / the reason</tspan></text>
+<rect x="380" y="669.5" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="810.0" y="696.4">&#x27;read aloud by text-to-speech, so no ellipses&#x27;</tspan></text>
+<rect x="1240" y="669.5" width="660" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1570.0" y="696.4">Claude generalises from the reason</tspan></text>
+<rect x="0" y="713.5" width="380" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="740.4">Examples (few-shot)</tspan></text>
+<rect x="380" y="713.5" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="810.0" y="740.4">3-5 relevant, diverse examples inside &lt;example&gt; tags</tspan></text>
+<rect x="1240" y="713.5" width="660" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1570.0" y="740.4">most reliable way to steer format and tone</tspan></text>
+<rect x="0" y="757.5" width="380" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="784.4">XML tags</tspan></text>
+<rect x="380" y="757.5" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="810.0" y="784.4">&lt;instructions&gt;, &lt;context&gt;, &lt;document index=&#x27;1&#x27;&gt;</tspan></text>
+<rect x="1240" y="757.5" width="660" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1570.0" y="784.4">separates instructions from data unambiguously</tspan></text>
+<rect x="0" y="801.5" width="380" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="828.4">Role in the system prompt</tspan></text>
+<rect x="380" y="801.5" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="810.0" y="828.4">&#x27;You are a senior SRE reviewing incident reports.&#x27;</tspan></text>
+<rect x="1240" y="801.5" width="660" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1570.0" y="828.4">focuses behaviour and tone, even one sentence</tspan></text>
+<rect x="0" y="845.5" width="380" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="872.4">Long documents first</tspan></text>
+<rect x="380" y="845.5" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="810.0" y="872.4">documents at the top, question at the end</tspan></text>
+<rect x="1240" y="845.5" width="660" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1570.0" y="872.4">the guide reports up to ~30% better answers</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="979.9">3. A prompt template for a backend feature</tspan></text>
+<rect x="0" y="1009.5" width="920" height="268.25" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1049.3">Structure</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1084.5">system: role + rules that never change (cached)</tspan><tspan x="22" y="1103.2"></tspan><tspan x="22" y="1122.0">user:</tspan><tspan x="22" y="1140.8">&lt;documents&gt;</tspan><tspan x="22" y="1159.5">  &lt;document index=&quot;1&quot;&gt;&lt;source&gt;refund-policy@v3&lt;/source&gt;</tspan><tspan x="22" y="1178.2">    &lt;document_content&gt;…&lt;/document_content&gt;&lt;/document&gt;</tspan><tspan x="22" y="1197.0">&lt;/documents&gt;</tspan><tspan x="22" y="1215.8">&lt;customer_message&gt;{{text}}&lt;/customer_message&gt;</tspan><tspan x="22" y="1234.5">&lt;instructions&gt;Answer only from the documents. If the</tspan><tspan x="22" y="1253.2">answer isn&#x27;t there, say so and offer a human.&lt;/instructions&gt;</tspan></text>
+<rect x="980" y="1009.5" width="920" height="268.25" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1049.3">Why this shape</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1084.5">Fixed parts first and identical every time → prompt</tspan><tspan x="1002" y="1103.2">caching works (lesson 06).</tspan><tspan x="1002" y="1122.0"></tspan><tspan x="1002" y="1140.8">User input inside its own tag → Claude treats it as data,</tspan><tspan x="1002" y="1159.5">and you can see where untrusted text starts. It does not</tspan><tspan x="1002" y="1178.2">make prompt injection impossible; tools still need</tspan><tspan x="1002" y="1197.0">permission checks in code.</tspan><tspan x="1002" y="1215.8"></tspan><tspan x="1002" y="1234.5">Versioned source names → you can trace which policy an</tspan><tspan x="1002" y="1253.2">answer came from.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1368.2">4. Things that changed with current models</tspan></text>
+<rect x="0" y="1397.75" width="620" height="180.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1437.6">No prefill</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1473.7">From the 4.6 generation on, a</tspan><tspan x="22" y="1493.7">partial assistant message at the end</tspan><tspan x="22" y="1513.7">(prefill) is not supported. For JSON</tspan><tspan x="22" y="1533.7">use structured outputs (lesson 05);</tspan><tspan x="22" y="1553.7">for &#x27;skip the intro&#x27; just say so.</tspan></text>
+<rect x="640" y="1397.75" width="620" height="180.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1437.6">Less shouting</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1473.7">Current models follow instructions</tspan><tspan x="662" y="1493.7">closely. ALL-CAPS &#x27;CRITICAL / MUST&#x27;</tspan><tspan x="662" y="1513.7">written for older models can cause</tspan><tspan x="662" y="1533.7">over-reaction. State the rule and</tspan><tspan x="662" y="1553.7">the reason calmly.</tspan></text>
+<rect x="1280" y="1397.75" width="620" height="180.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1437.6">Ask for more explicitly</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1473.7">If you want extras (edge cases,</tspan><tspan x="1302" y="1493.7">tests, a fuller UI), ask for them.</tspan><tspan x="1302" y="1513.7">Claude does what you asked, not</tspan><tspan x="1302" y="1533.7">what you hoped it would infer.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1668.9">5. Prompts are code: manage them like code</tspan></text>
+<rect x="0" y="1698.5" width="620" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="310.0" y="1729.7">Practice</tspan></text>
+<rect x="620" y="1698.5" width="1280" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1260.0" y="1729.7">Why</tspan></text>
+<rect x="0" y="1750.5" width="620" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="310.0" y="1777.4">Keep prompts in files / a prompts table with a version</tspan></text>
+<rect x="620" y="1750.5" width="1280" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1260.0" y="1777.4">you can diff, review and roll back a prompt like any change</tspan></text>
+<rect x="0" y="1794.5" width="620" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="310.0" y="1821.4">Log prompt version + model id with every response</tspan></text>
+<rect x="620" y="1794.5" width="1280" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1260.0" y="1821.4">when quality drops you know what changed</tspan></text>
+<rect x="0" y="1838.5" width="620" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="310.0" y="1865.4">Run the eval set before shipping a prompt change</tspan></text>
+<rect x="620" y="1838.5" width="1280" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1260.0" y="1865.4">a fix for one case often breaks another</tspan></text>
+<rect x="0" y="1882.5" width="620" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="310.0" y="1909.4">Test with real, messy inputs</tspan></text>
+<rect x="620" y="1882.5" width="1280" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1260.0" y="1909.4">your clean demo input hides typos, mixed Arabic / English, long threads</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2016.9">6. Trade-offs</tspan></text>
+<rect x="0" y="2046.5" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2084.3">⚖ Trade-off: Long detailed system prompt</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2124.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2151.6">Covers many cases, consistent behaviour</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2188.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2215.1">Costs tokens on every call; rules can contradict each other</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2251.5">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2278.6">Cache it; review it like code; move rare procedures into</tspan><tspan x="40" y="2301.1">tools / skills loaded only when needed</tspan></text>
+<rect x="980" y="2046.5" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2084.3">⚖ Trade-off: Few-shot examples</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2124.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2151.6">Strong control over format and tone</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2188.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2215.1">Claude can copy surface details; more tokens</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2251.5">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2278.6">3-5 varied examples, wrapped in tags, covering edge cases</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2414.9">7. Test yourself</tspan></text>
+<rect x="0" y="2444.5" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2484.3">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2523.3">Q: Why explain the reason behind a rule?</tspan><tspan x="22" y="2547.1">A: Claude generalises from the reason instead of following it blindly.</tspan><tspan x="22" y="2570.8"></tspan><tspan x="22" y="2594.6">Q: Where should long documents go in a prompt?</tspan><tspan x="22" y="2618.3">A: At the top, with the question and instructions at the end.</tspan><tspan x="22" y="2642.1"></tspan><tspan x="22" y="2665.8">Q: Why wrap user input in its own XML tag?</tspan><tspan x="22" y="2689.6">A: Separates data from instructions and makes the boundary visible.</tspan><tspan x="22" y="2713.3"></tspan><tspan x="22" y="2737.1">Q: Prefill used to force JSON. What now?</tspan><tspan x="22" y="2760.8">A: Use structured outputs; prefill isn&#x27;t supported on current models.</tspan><tspan x="22" y="2784.6"></tspan><tspan x="22" y="2808.3">Q: How do you ship a prompt change safely?</tspan><tspan x="22" y="2832.1">A: Version it, run the eval set, log the version with responses.</tspan></text>
+<ellipse cx="2253.6" cy="1079.625" rx="263.59999999999997" ry="60.25" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<polyline points="1988,1079.625 1449.7,1079.625" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2253.6" y="1062.5">Prompt caching</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2253.6" y="1089.1">Reusing an already-processed prompt</tspan><tspan x="2253.6" y="1109.1">prefix: cheaper and faster.</tspan></text>
+<ellipse cx="-374.48" cy="1508.5" rx="284.48" ry="60.25" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<polyline points="-88.0,1508.5 18.0,1508.5" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="-374.48" y="1491.3">Prefill</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="-374.47999999999996" y="1518.0">Starting Claude&#x27;s reply yourself so it</tspan><tspan x="-374.47999999999996" y="1538.0">continues from your text.</tspan></text>
+</svg>

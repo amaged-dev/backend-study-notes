@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 3540 2950" width="3540" height="2950">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 3540 3320" width="3540" height="3320">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
-<rect x="-30" y="-30" width="3540" height="2950" fill="#ffffff"/>
+<rect x="-30" y="-30" width="3540" height="3320" fill="#ffffff"/>
 <text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Senior Backend Engineer — Master Roadmap</tspan></text>
 <text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Study/&lt;PHASE&gt;/&lt;NN-TRACK&gt;/ — each track folder has its own 00-map and numbered lessons (detailed + simple). Follow the phases top to bottom.</tspan></text>
 <rect x="2920" y="0" width="560" height="150" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
@@ -118,6 +118,13 @@
 <rect x="2920" y="780" width="560" height="330" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
 <text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="2940" y="818.9">What &quot;senior&quot; adds</tspan></text>
 <text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="2940" y="859.1">Knowing tools → choosing between</tspan><tspan x="2940" y="881.6">them and explaining the trade-off.</tspan><tspan x="2940" y="904.1"></tspan><tspan x="2940" y="926.6">Fixing bugs → preventing classes</tspan><tspan x="2940" y="949.1">of bugs (design, tests, alerts).</tspan><tspan x="2940" y="971.6"></tspan><tspan x="2940" y="994.1">Doing tasks → owning outcomes</tspan><tspan x="2940" y="1016.6">in production.</tspan></text>
-<rect x="0" y="2820" width="3480" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
-<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="2861.8">Order inside a phase: left → right.  Phases: top → bottom.  Already strong in a track? Skim its -simple files and move on.</tspan></text>
+<rect x="0" y="3190" width="3480" height="70" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1740.0" y="3231.8">Order inside a phase: left → right.  Phases: top → bottom.  Already strong in a track? Skim its -simple files and move on.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="0" y="2854.7">Phase 7</tspan><tspan x="0" y="2887.2">AI</tspan><tspan x="0" y="2919.7">engineering</tspan></text>
+<rect x="280" y="2810" width="600" height="300" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="300" y="2845.8">17 · Claude: API, Agents &amp; Tools</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="300" y="2876.2">Study/PHASE-7-AI-ENGINEERING/17-CLAUDE</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="300" y="2909.2">models &amp; prompting · Messages API · tool use</tspan><tspan x="300" y="2929.2">structured outputs · caching &amp; batch · agents</tspan><tspan x="300" y="2949.2">MCP · skills · Claude Code · Claude app</tspan><tspan x="300" y="2969.2">13 lessons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="300" y="3095.2">✓ done</tspan></text>
+<polyline points="580,2744 580,2806" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
 </svg>

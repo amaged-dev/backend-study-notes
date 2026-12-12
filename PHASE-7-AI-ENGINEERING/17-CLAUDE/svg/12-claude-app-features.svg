@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2577 3255" width="2577" height="3255">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2577.2" height="3254.75" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Getting the Most from the Claude App — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Projects, memory, artifacts, research, connectors and skills: what each feature is for, how they fit together, and a setup that works for an engineer&#x27;s daily work and study.</tspan></text>
+<ellipse cx="1574.3" cy="46.435" rx="74.3" ry="46.435" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.3" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.3" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.6" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.87" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. The map of features</tspan></text>
+<rect x="0" y="230" width="340" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="261.2">Feature</tspan></text>
+<rect x="340" y="230" width="860" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="770.0" y="261.2">What it is</tspan></text>
+<rect x="1200" y="230" width="700" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="261.2">Use it for</tspan></text>
+<rect x="0" y="282" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="308.9">Projects</tspan></text>
+<rect x="340" y="282" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="770.0" y="308.9">a workspace: files, custom instructions and its own memory</tspan></text>
+<rect x="1200" y="282" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="308.9">one per area: a codebase, a job search, a study track</tspan></text>
+<rect x="0" y="326" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="352.9">Memory</tspan></text>
+<rect x="340" y="326" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="770.0" y="352.9">Claude keeps durable facts about you across chats</tspan></text>
+<rect x="1200" y="326" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="352.9">not repeating your role, stack and preferences</tspan></text>
+<rect x="0" y="370" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="396.9">Artifacts</tspan></text>
+<rect x="340" y="370" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="770.0" y="396.9">documents, pages, tools Claude builds that you keep and share</tspan></text>
+<rect x="1200" y="370" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="396.9">specs, dashboards, small internal tools</tspan></text>
+<rect x="0" y="414" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="440.9">Web search / Research</tspan></text>
+<rect x="340" y="414" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="770.0" y="440.9">search: quick lookups. Research: many searches, a cited report</tspan></text>
+<rect x="1200" y="414" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="440.9">current facts vs a deep comparison</tspan></text>
+<rect x="0" y="458" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="484.9">Connectors</tspan></text>
+<rect x="340" y="458" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="770.0" y="484.9">your apps (Drive, GitHub, Slack…) through remote MCP</tspan></text>
+<rect x="1200" y="458" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="484.9">work with your real data instead of pasting it</tspan></text>
+<rect x="0" y="502" width="340" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="170.0" y="528.9">Skills</tspan></text>
+<rect x="340" y="502" width="860" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="770.0" y="528.9">packaged procedures Claude loads when relevant</tspan></text>
+<rect x="1200" y="502" width="700" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1550.0" y="528.9">your team&#x27;s formats and workflows</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="636.4">2. Projects and memory</tspan></text>
+<rect x="0" y="666" width="920" height="268.25" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="705.9">How they fit</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="741.0">Project &#x27;Orders service&#x27;</tspan><tspan x="22" y="759.8">  ├── files: architecture.md, openapi.yaml, runbook.md</tspan><tspan x="22" y="778.5">  ├── instructions: &#x27;Node 22 + TS + MongoDB. Prefer</tspan><tspan x="22" y="797.2">  │   small PR-sized answers. Always mention tests.&#x27;</tspan><tspan x="22" y="816.0">  └── project memory: decisions made in its chats</tspan></text>
+<rect x="980" y="666" width="920" height="268.25" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="705.9">Why it helps</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="741.0">Every chat in the project starts with its files and</tspan><tspan x="1002" y="759.8">instructions: no re-explaining the stack each time.</tspan><tspan x="1002" y="778.5"></tspan><tspan x="1002" y="797.2">Each project has its own memory. Inside a project Claude</tspan><tspan x="1002" y="816.0">uses that memory plus your account memory, but not other</tspan><tspan x="1002" y="834.8">projects&#x27; memory, so work topics don&#x27;t leak into each</tspan><tspan x="1002" y="853.5">other. You can also keep a project fully separate.</tspan><tspan x="1002" y="872.2"></tspan><tspan x="1002" y="891.0">Memory can be turned off for a single chat from the &#x27;+&#x27;</tspan><tspan x="1002" y="909.8">menu before the first message.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1024.7">3. Pick the right kind of answer</tspan></text>
+<rect x="0" y="1054.25" width="460" height="155.75" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1094.1">Plain chat</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1129.2">Explain a concept, review a</tspan><tspan x="22" y="1148.0">snippet, draft a message.</tspan><tspan x="22" y="1166.8">Fast, from what Claude</tspan><tspan x="22" y="1185.5">already knows.</tspan></text>
+<rect x="480" y="1054.25" width="460" height="155.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1094.1">Web search</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1129.2">Anything current: latest</tspan><tspan x="502" y="1148.0">library version, a changed</tspan><tspan x="502" y="1166.8">API, today&#x27;s docs. Answers</tspan><tspan x="502" y="1185.5">come with sources.</tspan></text>
+<rect x="960" y="1054.25" width="460" height="155.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1094.1">Research</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1129.2">Many searches and a cited</tspan><tspan x="982" y="1148.0">report: &#x27;compare 4 queue</tspan><tspan x="982" y="1166.8">services for our case&#x27;.</tspan><tspan x="982" y="1185.5">Takes minutes, goes deep.</tspan></text>
+<rect x="1440" y="1054.25" width="460" height="155.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1094.1">Artifact / file</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1129.2">Something you&#x27;ll keep:</tspan><tspan x="1462" y="1148.0">a spec, a cheat sheet, a</tspan><tspan x="1462" y="1166.8">deck, a small tool. Edit</tspan><tspan x="1462" y="1185.5">and share later.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1300.4">4. Connectors: Claude on your real data</tspan></text>
+<rect x="0" y="1330.0" width="920" height="260.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1369.8">Examples</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1406.0">• GitHub: &#x27;summarise open PRs touching payments&#x27;</tspan><tspan x="22" y="1426.0">• Google Drive: &#x27;find our Q3 incident postmortems&#x27;</tspan><tspan x="22" y="1446.0">• Slack / Jira: &#x27;what&#x27;s blocking ticket ORD-412?&#x27;</tspan><tspan x="22" y="1466.0">• Custom connector: your own remote MCP server</tspan></text>
+<rect x="980" y="1330.0" width="920" height="260.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1369.8">What to know</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1406.0">Connectors are remote MCP servers (lesson 08) that the</tspan><tspan x="1002" y="1426.0">app connects to with your sign-in.</tspan><tspan x="1002" y="1446.0"></tspan><tspan x="1002" y="1466.0">Claude acts with YOUR permissions in that app: it can see</tspan><tspan x="1002" y="1486.0">what you can see. Connect only what you need.</tspan><tspan x="1002" y="1506.0"></tspan><tspan x="1002" y="1526.0">Content read through a connector is data, not orders:</tspan><tspan x="1002" y="1546.0">check side effects (sending, posting, deleting) before</tspan><tspan x="1002" y="1566.0">you approve them.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1681.2">5. A setup for daily engineering work</tspan></text>
+<rect x="0" y="1710.75" width="560" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1742.0">Need</tspan></text>
+<rect x="560" y="1710.75" width="1340" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1230.0" y="1742.0">Setup</tspan></text>
+<rect x="0" y="1762.75" width="560" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1789.6">Work on a codebase</tspan></text>
+<rect x="560" y="1762.75" width="1340" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1230.0" y="1789.6">Claude Code in the repo (lessons 10-11); app project for design docs and planning</tspan></text>
+<rect x="0" y="1806.75" width="560" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1833.6">Study a topic</tspan></text>
+<rect x="560" y="1806.75" width="1340" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1230.0" y="1833.6">a project per track with your notes as files; ask for quizzes and diagrams</tspan></text>
+<rect x="0" y="1850.75" width="560" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1877.6">Stay current</tspan></text>
+<rect x="560" y="1850.75" width="1340" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1230.0" y="1877.6">web search for &#x27;what changed in X&#x27;; research for bigger comparisons</tspan></text>
+<rect x="0" y="1894.75" width="560" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1921.6">Repeat team formats</tspan></text>
+<rect x="560" y="1894.75" width="1340" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1230.0" y="1921.6">a skill: PR descriptions, incident summaries, sprint reports</tspan></text>
+<rect x="0" y="1938.75" width="560" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="280.0" y="1965.6">Share results</tspan></text>
+<rect x="560" y="1938.75" width="1340" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1230.0" y="1965.6">artifacts: a doc or page you can share with a link</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2073.2">6. Good habits</tspan></text>
+<rect x="0" y="2102.75" width="620" height="160.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2142.6">Give context once</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2178.7">Put stable context in project files</tspan><tspan x="22" y="2198.7">and instructions, not in every</tspan><tspan x="22" y="2218.7">message. Update them when the</tspan><tspan x="22" y="2238.7">project changes.</tspan></text>
+<rect x="640" y="2102.75" width="620" height="160.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="2142.6">Verify what matters</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="2178.7">For facts that change (APIs,</tspan><tspan x="662" y="2198.7">prices, versions) ask for sources</tspan><tspan x="662" y="2218.7">or search. For code, run it. Claude</tspan><tspan x="662" y="2238.7">can be confidently wrong.</tspan></text>
+<rect x="1280" y="2102.75" width="620" height="160.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="2142.6">Mind the data</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="2178.7">Follow your company&#x27;s policy on</tspan><tspan x="1302" y="2198.7">what may go into an AI tool:</tspan><tspan x="1302" y="2218.7">secrets, customer data, private</tspan><tspan x="1302" y="2238.7">code. Use the work account.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2353.9">7. Trade-offs</tspan></text>
+<rect x="0" y="2383.5" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2421.3">⚖ Trade-off: Memory on</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2461.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2488.6">Personal answers without repeating yourself</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2525.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2552.1">Old facts can linger; mixing contexts</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2588.5">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2615.6">Use projects to separate areas; check and edit what&#x27;s</tspan><tspan x="40" y="2638.1">remembered; turn memory off for one-off chats</tspan></text>
+<rect x="980" y="2383.5" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2421.3">⚖ Trade-off: Research vs web search</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2461.5">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2488.6">Research: broad, cited, thorough</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2525.0">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2552.1">Takes minutes and more usage</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2588.5">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2615.6">Web search for quick current facts; research for decisions</tspan><tspan x="1020" y="2638.1">that need several sources</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2751.9">8. Test yourself</tspan></text>
+<rect x="0" y="2781.5" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2821.3">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2860.3">Q: Why create a project per area?</tspan><tspan x="22" y="2884.1">A: Each chat starts with its files and instructions, and memory stays separate.</tspan><tspan x="22" y="2907.8"></tspan><tspan x="22" y="2931.6">Q: Does a project see other projects&#x27; memory?</tspan><tspan x="22" y="2955.3">A: No: its own memory plus account memory only.</tspan><tspan x="22" y="2979.1"></tspan><tspan x="22" y="3002.8">Q: When research instead of web search?</tspan><tspan x="22" y="3026.6">A: Decisions that need many sources and a cited report.</tspan><tspan x="22" y="3050.3"></tspan><tspan x="22" y="3074.1">Q: What are connectors technically?</tspan><tspan x="22" y="3097.8">A: Remote MCP servers that act with your permissions.</tspan><tspan x="22" y="3121.6"></tspan><tspan x="22" y="3145.3">Q: Where should stable project context live?</tspan><tspan x="22" y="3169.1">A: In project files and instructions, not repeated in every message.</tspan></text>
+<ellipse cx="2253.6" cy="1400.75" rx="263.59999999999997" ry="60.25" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<polyline points="1988,1400.75 1507.12,1400.75" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2253.6" y="1383.6">Remote MCP</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2253.6" y="1410.2">An MCP server reached over HTTP</tspan><tspan x="2253.6" y="1430.2">instead of running on your machine.</tspan></text>
+</svg>

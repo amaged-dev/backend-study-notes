@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2577 2999" width="2577" height="2999">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2577.2" height="2999.0" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Cost &amp; Speed: Caching, Batches &amp; Context — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">The four levers that cut a Claude bill: prompt caching, the Batch API, choosing the model, and keeping context small. How each works and what breaks it.</tspan></text>
+<ellipse cx="1574.3" cy="46.435" rx="74.3" ry="46.435" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.3" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.3" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.6" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.87" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Where the money goes</tspan></text>
+<rect x="0" y="230" width="920" height="268.25" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.9">A support bot, per request</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="305.0">system prompt + policies   12,000 tokens  (same every time)</tspan><tspan x="22" y="323.8">conversation history        3,000 tokens</tspan><tspan x="22" y="342.5">user message                  100 tokens</tspan><tspan x="22" y="361.2">answer (output)               400 tokens</tspan><tspan x="22" y="380.0"></tspan><tspan x="22" y="398.8">→ ~80% of input is the SAME prefix on every call</tspan></text>
+<rect x="980" y="230" width="920" height="268.25" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="269.9">Why that matters</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="305.0">Without caching you pay full input price for the 12k</tspan><tspan x="1002" y="323.8">fixed tokens on every single request.</tspan><tspan x="1002" y="342.5"></tspan><tspan x="1002" y="361.2">With prompt caching, after the first request that prefix</tspan><tspan x="1002" y="380.0">is read from cache at a fraction of the price (0.05× on</tspan><tspan x="1002" y="398.8">Opus 5.5 / Sonnet 5.5, 0.1× on most models) and the</tspan><tspan x="1002" y="417.5">first token arrives sooner.</tspan><tspan x="1002" y="436.2"></tspan><tspan x="1002" y="455.0">Output tokens are the expensive kind per token: keep</tspan><tspan x="1002" y="473.8">answers as long as needed, not longer.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="588.6">2. Prompt caching</tspan></text>
+<rect x="0" y="618.25" width="640" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="649.5">Rule</tspan></text>
+<rect x="640" y="618.25" width="1260" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1270.0" y="649.5">Detail</tspan></text>
+<rect x="0" y="670.25" width="640" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="697.1">Prefix order</tspan></text>
+<rect x="640" y="670.25" width="1260" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1270.0" y="697.1">tools → system → messages; cached up to the block with cache_control</tspan></text>
+<rect x="0" y="714.25" width="640" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="741.1">Automatic or explicit</tspan></text>
+<rect x="640" y="714.25" width="1260" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1270.0" y="741.1">one top-level cache_control (moves forward as the chat grows) or up to 4 breakpoints</tspan></text>
+<rect x="0" y="758.25" width="640" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="785.1">Lifetime</tspan></text>
+<rect x="640" y="758.25" width="1260" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1270.0" y="785.1">5 minutes by default, refreshed free on each hit; 1-hour option with ttl: &#x27;1h&#x27;</tspan></text>
+<rect x="0" y="802.25" width="640" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="829.1">Price</tspan></text>
+<rect x="640" y="802.25" width="1260" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1270.0" y="829.1">write 1.25× (5 min) or 2× (1 h) of base input; read 0.1× (0.05× Opus / Sonnet 5.5)</tspan></text>
+<rect x="0" y="846.25" width="640" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="873.1">Minimum size</tspan></text>
+<rect x="640" y="846.25" width="1260" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1270.0" y="873.1">512 tokens on current models; shorter prompts are just not cached (no error)</tspan></text>
+<rect x="0" y="890.25" width="640" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="320.0" y="917.1">Check it worked</tspan></text>
+<rect x="640" y="890.25" width="1260" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1270.0" y="917.1">usage.cache_read_input_tokens &gt; 0; both cache fields 0 = nothing cached</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1024.7">3. What breaks the cache</tspan></text>
+<rect x="0" y="1054.25" width="620" height="180.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1094.1">Changes before the breakpoint</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1130.2">A timestamp, user name or request</tspan><tspan x="22" y="1150.2">id at the TOP of the system prompt</tspan><tspan x="22" y="1170.2">makes every prefix unique: 0 hits.</tspan><tspan x="22" y="1190.2">Put changing content after the</tspan><tspan x="22" y="1210.2">cached part.</tspan></text>
+<rect x="640" y="1054.25" width="620" height="180.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1094.1">Config changes</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="662" y="1130.2">Changing tool definitions clears</tspan><tspan x="662" y="1150.2">everything. Changing system prompt</tspan><tspan x="662" y="1170.2">(or web search / citations) clears</tspan><tspan x="662" y="1190.2">system + messages. Changing effort,</tspan><tspan x="662" y="1210.2">thinking or tool_choice clears messages.</tspan></text>
+<rect x="1280" y="1054.25" width="620" height="180.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1094.1">Idle too long</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1302" y="1130.2">Default lifetime is 5 minutes. Low</tspan><tspan x="1302" y="1150.2">-traffic features may never hit:</tspan><tspan x="1302" y="1170.2">use the 1-hour TTL if requests come</tspan><tspan x="1302" y="1190.2">every few minutes and the prefix</tspan><tspan x="1302" y="1210.2">is big.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1325.4">4. The Batch API</tspan></text>
+<rect x="0" y="1355.0" width="920" height="260.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1394.8">Use it for</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1431.0">• nightly classification of yesterday&#x27;s tickets</tspan><tspan x="22" y="1451.0">• re-summarising 50k product descriptions</tspan><tspan x="22" y="1471.0">• running your eval set</tspan><tspan x="22" y="1491.0">• backfills after a prompt change</tspan></text>
+<rect x="980" y="1355.0" width="920" height="260.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1394.8">How it works</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1431.0">Send up to 100,000 requests (or 256 MB) in one batch.</tspan><tspan x="1002" y="1451.0">50% cheaper than normal calls.</tspan><tspan x="1002" y="1471.0"></tspan><tspan x="1002" y="1491.0">Most batches finish within 1 hour; anything not done in</tspan><tspan x="1002" y="1511.0">24 hours expires. Results stay downloadable for 29 days.</tspan><tspan x="1002" y="1531.0"></tspan><tspan x="1002" y="1551.0">Each request has your custom_id: results can come back</tspan><tspan x="1002" y="1571.0">in any order, so map them by id, not by position.</tspan><tspan x="1002" y="1591.0">Not for anything a user is waiting on.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1706.2">5. Keep context small</tspan></text>
+<rect x="0" y="1735.75" width="460" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1767.0">Tool</tspan></text>
+<rect x="460" y="1735.75" width="840" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="880.0" y="1767.0">What it does</tspan></text>
+<rect x="1300" y="1735.75" width="600" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="1767.0">Use when</tspan></text>
+<rect x="0" y="1787.75" width="460" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1814.6">Retrieval</tspan></text>
+<rect x="460" y="1787.75" width="840" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="880.0" y="1814.6">send only the relevant chunks, not the whole knowledge base</tspan></text>
+<rect x="1300" y="1787.75" width="600" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="1814.6">large documentation or catalogs</tspan></text>
+<rect x="0" y="1831.75" width="460" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1858.6">Compaction</tspan></text>
+<rect x="460" y="1831.75" width="840" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="880.0" y="1858.6">server writes a summary of older turns and replaces them</tspan></text>
+<rect x="1300" y="1831.75" width="600" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="1858.6">long chats and long agent runs</tspan></text>
+<rect x="0" y="1875.75" width="460" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1902.6">Context editing</tspan></text>
+<rect x="460" y="1875.75" width="840" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="880.0" y="1902.6">clears old tool results / thinking by rule</tspan></text>
+<rect x="1300" y="1875.75" width="600" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="1902.6">agents with many big tool outputs</tspan></text>
+<rect x="0" y="1919.75" width="460" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1946.6">Token counting</tspan></text>
+<rect x="460" y="1919.75" width="840" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="880.0" y="1946.6">count tokens before sending a request</tspan></text>
+<rect x="1300" y="1919.75" width="600" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="1946.6">budget checks, choosing to trim first</tspan></text>
+<rect x="0" y="1963.75" width="460" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="230.0" y="1990.6">Model routing</tspan></text>
+<rect x="460" y="1963.75" width="840" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="880.0" y="1990.6">easy requests → Haiku / Sonnet, hard → Opus / Fable</tspan></text>
+<rect x="1300" y="1963.75" width="600" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1600.0" y="1990.6">mixed traffic</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2098.2">6. Trade-offs</tspan></text>
+<rect x="0" y="2127.75" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2165.6">⚖ Trade-off: 1-hour cache TTL</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2205.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2232.8">Hits even with gaps of many minutes between requests</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2269.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2296.3">Cache write costs 2× instead of 1.25×</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2332.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2359.8">Use when the same big prefix is reused at least every hour</tspan><tspan x="40" y="2382.3">but not every few minutes</tspan></text>
+<rect x="980" y="2127.75" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2165.6">⚖ Trade-off: Batch API</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2205.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2232.8">Half price, no rate-limit pressure on live traffic</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2269.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2296.3">Results within hours, not seconds; up to 24 h</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2332.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2359.8">All offline work: backfills, evals, nightly jobs</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2496.2">7. Test yourself</tspan></text>
+<rect x="0" y="2525.75" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2565.6">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2604.6">Q: Cache hit rate is 0. First thing to check?</tspan><tspan x="22" y="2628.3">A: Something changing before the breakpoint (timestamp, ids).</tspan><tspan x="22" y="2652.1"></tspan><tspan x="22" y="2675.8">Q: What is the order of the cached prefix?</tspan><tspan x="22" y="2699.6">A: tools, then system, then messages.</tspan><tspan x="22" y="2723.3"></tspan><tspan x="22" y="2747.1">Q: How much cheaper is the Batch API?</tspan><tspan x="22" y="2770.8">A: 50%.</tspan><tspan x="22" y="2794.6"></tspan><tspan x="22" y="2818.3">Q: Batch results come back in a different order. How do you match them?</tspan><tspan x="22" y="2842.1">A: By the custom_id you set on each request.</tspan><tspan x="22" y="2865.8"></tspan><tspan x="22" y="2889.6">Q: Chat history keeps growing. Options?</tspan><tspan x="22" y="2913.3">A: Compaction, context editing, or your own summary of old turns.</tspan></text>
+<ellipse cx="2253.6" cy="1545.75" rx="263.59999999999997" ry="60.25" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<polyline points="1988,1545.75 1507.12,1545.75" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2253.6" y="1528.6">custom_id</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2253.6" y="1555.2">Your own id per batch request, used</tspan><tspan x="2253.6" y="1575.2">to match results to inputs.</tspan></text>
+</svg>

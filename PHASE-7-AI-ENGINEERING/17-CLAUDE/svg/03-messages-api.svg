@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 2605 3101" width="2605" height="3101">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="2605.04" height="3101.0" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">The Messages API in Production — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">One endpoint does almost everything. The request and response shape, stop reasons, streaming, errors and retries, and how to wrap it all in a Node.js service.</tspan></text>
+<ellipse cx="1574.3" cy="46.435" rx="74.3" ry="46.435" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.3" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.3" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.6" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.87" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="200.4">1. Anatomy of a request</tspan></text>
+<rect x="0" y="230" width="920" height="305.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="269.9">Node.js (TypeScript SDK)</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="305.0">import Anthropic from &#x27;@anthropic-ai/sdk&#x27;</tspan><tspan x="22" y="323.8">const client = new Anthropic()   // reads ANTHROPIC_API_KEY</tspan><tspan x="22" y="342.5"></tspan><tspan x="22" y="361.2">const msg = await client.messages.create({</tspan><tspan x="22" y="380.0">  model: process.env.CLAUDE_MODEL,   // &#x27;claude-opus-5-5&#x27;</tspan><tspan x="22" y="398.8">  max_tokens: 1024,</tspan><tspan x="22" y="417.5">  system: &#x27;You classify support tickets.&#x27;,</tspan><tspan x="22" y="436.2">  messages: [</tspan><tspan x="22" y="455.0">    { role: &#x27;user&#x27;, content: ticketText },</tspan><tspan x="22" y="473.8">  ],</tspan><tspan x="22" y="492.5">})</tspan></text>
+<rect x="980" y="230" width="920" height="305.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="269.9">What each part means</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="305.0">model: pinned snapshot id; keep it in config.</tspan><tspan x="1002" y="323.8"></tspan><tspan x="1002" y="342.5">max_tokens: cap on output tokens for this call.</tspan><tspan x="1002" y="361.2"></tspan><tspan x="1002" y="380.0">system: instructions and role, separate from the chat.</tspan><tspan x="1002" y="398.8"></tspan><tspan x="1002" y="417.5">messages: the whole conversation, alternating user /</tspan><tspan x="1002" y="436.2">assistant. The API is stateless: send every turn the</tspan><tspan x="1002" y="455.0">model should see, every time.</tspan><tspan x="1002" y="473.8"></tspan><tspan x="1002" y="492.5">content can be a string or blocks: text, image, document,</tspan><tspan x="1002" y="511.2">tool_use, tool_result.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="626.1">2. The response and stop_reason</tspan></text>
+<rect x="0" y="655.75" width="380" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="687.0">stop_reason</tspan></text>
+<rect x="380" y="655.75" width="760" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="760.0" y="687.0">Meaning</tspan></text>
+<rect x="1140" y="655.75" width="760" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1520.0" y="687.0">What your code does</tspan></text>
+<rect x="0" y="707.75" width="380" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="734.6">end_turn</tspan></text>
+<rect x="380" y="707.75" width="760" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="760.0" y="734.6">Claude finished its answer</tspan></text>
+<rect x="1140" y="707.75" width="760" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1520.0" y="734.6">use the text content</tspan></text>
+<rect x="0" y="751.75" width="380" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="778.6">max_tokens</tspan></text>
+<rect x="380" y="751.75" width="760" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="760.0" y="778.6">hit your max_tokens: answer is cut off</tspan></text>
+<rect x="1140" y="751.75" width="760" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1520.0" y="778.6">raise max_tokens, or continue / summarise; never show half JSON</tspan></text>
+<rect x="0" y="795.75" width="380" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="822.6">tool_use</tspan></text>
+<rect x="380" y="795.75" width="760" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="760.0" y="822.6">Claude wants you to run a tool</tspan></text>
+<rect x="1140" y="795.75" width="760" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1520.0" y="822.6">run it, send tool_result, call again (lesson 04)</tspan></text>
+<rect x="0" y="839.75" width="380" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="866.6">pause_turn</tspan></text>
+<rect x="380" y="839.75" width="760" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="760.0" y="866.6">server-tool loop paused before finishing</tspan></text>
+<rect x="1140" y="839.75" width="760" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1520.0" y="866.6">re-send the conversation incl. the paused response</tspan></text>
+<rect x="0" y="883.75" width="380" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="910.6">stop_sequence</tspan></text>
+<rect x="380" y="883.75" width="760" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="760.0" y="910.6">hit one of your stop_sequences</tspan></text>
+<rect x="1140" y="883.75" width="760" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1520.0" y="910.6">expected end for that format</tspan></text>
+<rect x="0" y="927.75" width="380" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="190.0" y="954.6">refusal</tspan></text>
+<rect x="380" y="927.75" width="760" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="760.0" y="954.6">Claude declined the request</tspan></text>
+<rect x="1140" y="927.75" width="760" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1520.0" y="954.6">show a safe message; log for review</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1004.8">usage in every response: input_tokens, output_tokens, cache_creation_input_tokens, cache_read_input_tokens. Log them per feature: that is your cost data.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1084.9">3. Streaming</tspan></text>
+<rect x="0" y="1114.5" width="920" height="260.75" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1154.3">Stream with the SDK</tspan></text>
+<text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1190.5">const stream = client.messages.stream({ model, max_tokens,</tspan><tspan x="22" y="1210.5">                                        messages })</tspan><tspan x="22" y="1230.5">stream.on(&#x27;text&#x27;, (t) =&gt; res.write(t))   // SSE to browser</tspan><tspan x="22" y="1250.5">const final = await stream.finalMessage()</tspan><tspan x="22" y="1270.5">log(final.usage)</tspan></text>
+<rect x="980" y="1114.5" width="920" height="260.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1154.3">Why and when</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1002" y="1190.5">Without streaming the user stares at a spinner until the</tspan><tspan x="1002" y="1210.5">whole answer is generated. With streaming, text appears</tspan><tspan x="1002" y="1230.5">as tokens arrive (server-sent events).</tspan><tspan x="1002" y="1250.5"></tspan><tspan x="1002" y="1270.5">The docs also recommend streaming for long requests so</tspan><tspan x="1002" y="1290.5">the HTTP connection doesn&#x27;t time out while waiting.</tspan><tspan x="1002" y="1310.5"></tspan><tspan x="1002" y="1330.5">Catch: an error can arrive AFTER the 200 status, inside</tspan><tspan x="1002" y="1350.5">the stream. Handle error events, not only status codes.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1465.7">4. Errors and retries</tspan></text>
+<rect x="0" y="1495.25" width="300" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1526.5">Status</tspan></text>
+<rect x="300" y="1495.25" width="400" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="500.0" y="1526.5">Type</tspan></text>
+<rect x="700" y="1495.25" width="260" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="830.0" y="1526.5">Retry?</tspan></text>
+<rect x="960" y="1495.25" width="940" height="52" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1430.0" y="1526.5">Action</tspan></text>
+<rect x="0" y="1547.25" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1574.1">400</tspan></text>
+<rect x="300" y="1547.25" width="400" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="500.0" y="1574.1">invalid_request_error</tspan></text>
+<rect x="700" y="1547.25" width="260" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="830.0" y="1574.1">no</tspan></text>
+<rect x="960" y="1547.25" width="940" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1430.0" y="1574.1">fix the request (also returned when a spend limit you set is reached)</tspan></text>
+<rect x="0" y="1591.25" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1618.1">401 / 403</tspan></text>
+<rect x="300" y="1591.25" width="400" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="500.0" y="1618.1">authentication / permission</tspan></text>
+<rect x="700" y="1591.25" width="260" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="830.0" y="1618.1">no</tspan></text>
+<rect x="960" y="1591.25" width="940" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1430.0" y="1618.1">check key, workspace and model access</tspan></text>
+<rect x="0" y="1635.25" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1662.1">413</tspan></text>
+<rect x="300" y="1635.25" width="400" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="500.0" y="1662.1">request_too_large</tspan></text>
+<rect x="700" y="1635.25" width="260" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="830.0" y="1662.1">no</tspan></text>
+<rect x="960" y="1635.25" width="940" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1430.0" y="1662.1">send less: trim history, use the Files API for big documents</tspan></text>
+<rect x="0" y="1679.25" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1706.1">429</tspan></text>
+<rect x="300" y="1679.25" width="400" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="500.0" y="1706.1">rate_limit_error</tspan></text>
+<rect x="700" y="1679.25" width="260" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="830.0" y="1706.1">yes, later</tspan></text>
+<rect x="960" y="1679.25" width="940" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1430.0" y="1706.1">respect retry-after; queue; smooth bursts</tspan></text>
+<rect x="0" y="1723.25" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1750.1">500</tspan></text>
+<rect x="300" y="1723.25" width="400" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="500.0" y="1750.1">api_error</tspan></text>
+<rect x="700" y="1723.25" width="260" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="830.0" y="1750.1">yes</tspan></text>
+<rect x="960" y="1723.25" width="940" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1430.0" y="1750.1">unless x-should-retry: false; backoff with jitter</tspan></text>
+<rect x="0" y="1767.25" width="300" height="44" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="150.0" y="1794.1">529</tspan></text>
+<rect x="300" y="1767.25" width="400" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="500.0" y="1794.1">overloaded_error</tspan></text>
+<rect x="700" y="1767.25" width="260" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="830.0" y="1794.1">yes</tspan></text>
+<rect x="960" y="1767.25" width="940" height="44" rx="12" fill="#ffffff" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1430.0" y="1794.1">backoff with jitter; fallback model for critical paths</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#868e96" text-anchor="start" opacity="1.0"><tspan x="0" y="1844.3">Every error carries a request_id: log it, it&#x27;s what support needs. The official SDKs already retry some errors with backoff; don&#x27;t stack your own retries on top blindly.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1924.4">5. Wrap it in one service</tspan></text>
+<rect x="0" y="1954.0" width="460" height="155.75" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="1993.8">One client module</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2029.0">All calls go through one</tspan><tspan x="22" y="2047.8">wrapper: model from config,</tspan><tspan x="22" y="2066.5">timeouts, logging, retries,</tspan><tspan x="22" y="2085.2">cost tracking per feature.</tspan></text>
+<rect x="480" y="1954.0" width="460" height="155.75" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="1993.8">Timeouts</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502" y="2029.0">Set a timeout per use case:</tspan><tspan x="502" y="2047.8">chat UI (stream) vs batch</tspan><tspan x="502" y="2066.5">job. Never let a request</tspan><tspan x="502" y="2085.2">hang forever.</tspan></text>
+<rect x="960" y="1954.0" width="460" height="155.75" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="1993.8">Secrets</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="982" y="2029.0">API key in a secrets</tspan><tspan x="982" y="2047.8">manager, server side only.</tspan><tspan x="982" y="2066.5">Never ship it to the</tspan><tspan x="982" y="2085.2">browser or a mobile app.</tspan></text>
+<rect x="1440" y="1954.0" width="460" height="155.75" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="1993.8">Observability</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1462" y="2029.0">Log model, prompt version,</tspan><tspan x="1462" y="2047.8">tokens, latency, stop_reason,</tspan><tspan x="1462" y="2066.5">request_id. Alert on cost</tspan><tspan x="1462" y="2085.2">per hour and error rate.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2200.2">6. Trade-offs</tspan></text>
+<rect x="0" y="2229.75" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="2267.6">⚖ Trade-off: Streaming</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="2307.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2334.8">Fast perceived response, no long-request timeouts</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="2371.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2398.3">More complex: partial output, errors mid-stream</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="2434.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="2461.8">Stream user-facing chat and long outputs; plain requests for</tspan><tspan x="40" y="2484.3">short internal calls</tspan></text>
+<rect x="980" y="2229.75" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="2267.6">⚖ Trade-off: Sending full history every turn</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="2307.8">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2334.8">Claude sees the whole conversation</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="2371.2">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2398.3">Cost and latency grow with every turn</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="2434.8">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="2461.8">Cache the stable prefix; summarise / compact old turns once</tspan><tspan x="1020" y="2484.3">the conversation gets long</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2598.2">7. Test yourself</tspan></text>
+<rect x="0" y="2627.75" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2667.6">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="2706.6">Q: Is the Messages API stateful?</tspan><tspan x="22" y="2730.3">A: No. Each request must include the conversation the model should see.</tspan><tspan x="22" y="2754.1"></tspan><tspan x="22" y="2777.8">Q: stop_reason is max_tokens. What happened?</tspan><tspan x="22" y="2801.6">A: Output hit your max_tokens; the answer is cut off.</tspan><tspan x="22" y="2825.3"></tspan><tspan x="22" y="2849.1">Q: Which errors are worth retrying?</tspan><tspan x="22" y="2872.8">A: 429 (after retry-after), 500 unless x-should-retry is false, 529.</tspan><tspan x="22" y="2896.6"></tspan><tspan x="22" y="2920.3">Q: Why can a streaming request fail after a 200?</tspan><tspan x="22" y="2944.1">A: Errors can arrive as events inside the stream.</tspan><tspan x="22" y="2967.8"></tspan><tspan x="22" y="2991.6">Q: Where do you get token usage for cost tracking?</tspan><tspan x="22" y="3015.3">A: The usage object in every response.</tspan></text>
+<ellipse cx="2267.52" cy="1225.25" rx="277.52" ry="60.25" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<polyline points="1988,1225.25 1358.6399999999999,1225.25" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2267.52" y="1208.1">SSE</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2267.52" y="1234.7">Server-sent events: one HTTP response</tspan><tspan x="2267.52" y="1254.7">that pushes chunks as they&#x27;re ready.</tspan></text>
+</svg>
