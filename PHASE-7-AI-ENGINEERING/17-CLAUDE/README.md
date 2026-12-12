@@ -27,6 +27,7 @@ Every topic has a **detailed** version (glossary notes, trade-offs, a Test yours
 | 11 | Claude Code Workflows for Backend Work | [view](svg/11-claude-code-workflows.svg) · [.excalidraw](11-claude-code-workflows.excalidraw) | [view](svg/11-claude-code-workflows-simple.svg) · [.excalidraw](11-claude-code-workflows-simple.excalidraw) |
 | 12 | Getting the Most from the Claude App | [view](svg/12-claude-app-features.svg) · [.excalidraw](12-claude-app-features.excalidraw) | [view](svg/12-claude-app-features-simple.svg) · [.excalidraw](12-claude-app-features-simple.excalidraw) |
 | 13 | Shipping Claude Features to Production | [view](svg/13-shipping-claude-features.svg) · [.excalidraw](13-shipping-claude-features.excalidraw) | [view](svg/13-shipping-claude-features-simple.svg) · [.excalidraw](13-shipping-claude-features-simple.excalidraw) |
+| 14 | Claude, the Whole Track as Decisions | [view](svg/14-claude-decision-guide.svg) · [.excalidraw](14-claude-decision-guide.excalidraw) | [view](svg/14-claude-decision-guide-simple.svg) · [.excalidraw](14-claude-decision-guide-simple.excalidraw) |
 
 ## How to open the files
 

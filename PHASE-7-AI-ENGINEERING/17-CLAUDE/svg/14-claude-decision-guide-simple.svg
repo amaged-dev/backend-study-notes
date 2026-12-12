@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 1960 690" width="1960" height="690">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-30" y="-30" width="1960" height="690" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="44" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="41.8">Claude Decision Guide — the simple version</tspan></text>
+<rect x="0" y="100" width="940" height="90" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="24" y="137.0">Rule for every task</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="24" y="168.9">→ CLAUDE.md</tspan></text>
+<rect x="960" y="100" width="940" height="90" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="984" y="137.0">Procedure for one kind of task</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="984" y="168.9">→ Skill</tspan></text>
+<rect x="0" y="210" width="940" height="90" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="24" y="247.0">Must never be skipped</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="24" y="278.9">→ Hook / deny rule</tspan></text>
+<rect x="960" y="210" width="940" height="90" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="984" y="247.0">Feature in my backend</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="984" y="278.9">→ Messages API</tspan></text>
+<rect x="0" y="320" width="940" height="90" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="24" y="357.0">Agent in my product</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="24" y="388.9">→ Agent SDK / Managed Agents</tspan></text>
+<rect x="960" y="320" width="940" height="90" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="984" y="357.0">Act or read live data</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="984" y="388.9">→ Tool</tspan></text>
+<rect x="0" y="430" width="940" height="90" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="24" y="467.0">Same integration everywhere</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="24" y="498.9">→ MCP server</tspan></text>
+<rect x="960" y="430" width="940" height="90" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="984" y="467.0">JSON my code parses</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="984" y="498.9">→ Structured outputs</tspan></text>
+<rect x="0" y="540" width="940" height="90" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="24" y="577.0">Bill too high</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="24" y="608.9">→ Caching · Batch · routing</tspan></text>
+<rect x="960" y="540" width="940" height="90" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="984" y="577.0">Wrong answers</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="984" y="608.9">→ Grounding + evals</tspan></text>
+</svg>

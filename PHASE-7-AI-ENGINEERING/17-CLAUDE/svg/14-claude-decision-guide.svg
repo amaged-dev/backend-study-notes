@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-145 -30 2650 4299" width="2650" height="4299">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect x="-144.87999999999988" y="-30" width="2650.3199999999997" height="4299.25" fill="#ffffff"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Claude, the Whole Track as Decisions — the detailed version</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">The summary of 17-CLAUDE in one page: start from what you want to do, follow the branch, and go to the lesson that has the details.</tspan></text>
+<ellipse cx="1574.3" cy="46.435" rx="74.3" ry="46.435" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.3" y="39.3">Term</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.3" y="65.9">explained</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e8590c" text-anchor="start" opacity="1.0"><tspan x="1663.6" y="53.4">= glossary note</tspan></text>
+<rect x="1500" y="106.87" width="120" height="44" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1515" y="136.9">⚖</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1635" y="135.9">= trade-off / best practice</tspan></text>
+<rect x="1500" y="164.87" width="120" height="44" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#6741d9" text-anchor="start" opacity="1.0"><tspan x="1635" y="193.9">= interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="280.4">1. Instructions in Claude Code</tspan></text>
+<rect x="707.22" y="312" width="485.55999999999995" height="54" rx="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="345.9">? Where does this instruction go?</tspan></text>
+<polyline points="950,366 950,396" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="226.25,396 1673.75,396" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="226.25,396 226.25,446" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="708.75,396 708.75,446" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="1191.25,396 1191.25,446" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="1673.75,396 1673.75,446" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<rect x="114.72000000000001" y="401" width="223.05999999999997" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="226.25" y="420.1">Applies to every task</tspan></text>
+<rect x="592.29" y="401" width="232.92" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="708.75" y="420.1">Tied to a kind of task</tspan></text>
+<rect x="1069.8600000000001" y="401" width="242.77999999999997" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="1191.25" y="420.1">Claude must not skip it</tspan></text>
+<rect x="1503.06" y="401" width="341.38" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="1673.75" y="420.1">Big side job, need only a summary</tspan></text>
+<rect x="0.0" y="450" width="452.5" height="174.0" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20.0" y="488.9">→ CLAUDE.md</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20.0" y="525.2">Build / test commands, naming,</tspan><tspan x="20.0" y="545.2">where files go, gotchas.</tspan><tspan x="20.0" y="565.2">Keep it under ~200 lines.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="20.0" y="598.2">lesson 10</tspan></text>
+<rect x="482.5" y="450" width="452.5" height="174.0" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502.5" y="488.9">→ A skill</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502.5" y="525.2">A procedure + reference files +</tspan><tspan x="502.5" y="545.2">scripts, loaded only when that</tspan><tspan x="502.5" y="565.2">kind of task comes up.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="502.5" y="598.2">lesson 09</tspan></text>
+<rect x="965.0" y="450" width="452.5" height="174.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="985.0" y="488.9">→ A hook or deny rule</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="985.0" y="525.2">Code the harness runs every</tspan><tspan x="985.0" y="545.2">time. Instructions can be</tspan><tspan x="985.0" y="565.2">skipped; hooks can&#x27;t.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="985.0" y="598.2">lesson 10</tspan></text>
+<rect x="1447.5" y="450" width="452.5" height="174.0" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="488.9">→ A subagent</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="525.2">Own context window and tools;</tspan><tspan x="1467.5" y="545.2">only the result comes back to</tspan><tspan x="1467.5" y="565.2">the main conversation.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="598.2">lesson 10</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="704.4">2. Which product or SDK</tspan></text>
+<rect x="777.4" y="736.0" width="345.2" height="54" rx="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="769.9">? Where do I build it?</tspan></text>
+<polyline points="950,790.0 950,820.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="226.25,820.0 1673.75,820.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="226.25,820.0 226.25,870.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="708.75,820.0 708.75,870.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="1191.25,820.0 1191.25,870.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="1673.75,820.0 1673.75,870.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<rect x="75.28" y="825.0" width="301.94" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="226.25" y="844.1">Chat, docs, research, my apps</tspan></text>
+<rect x="626.8" y="825.0" width="163.89999999999998" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="708.75" y="844.1">Code in my repo</tspan></text>
+<rect x="1069.8600000000001" y="825.0" width="242.77999999999997" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="1191.25" y="844.1">A feature in my backend</tspan></text>
+<rect x="1537.57" y="825.0" width="272.35999999999996" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="1673.75" y="844.1">An agent inside my product</tspan></text>
+<rect x="0.0" y="874.0" width="452.5" height="174.0" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20.0" y="912.9">→ The Claude app</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20.0" y="949.2">Projects, memory, artifacts,</tspan><tspan x="20.0" y="969.2">research, connectors to</tspan><tspan x="20.0" y="989.2">Drive / GitHub / Slack.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="20.0" y="1022.2">lesson 12</tspan></text>
+<rect x="482.5" y="874.0" width="452.5" height="174.0" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502.5" y="912.9">→ Claude Code</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502.5" y="949.2">Terminal / IDE agent that reads,</tspan><tspan x="502.5" y="969.2">edits and runs your tests.</tspan><tspan x="502.5" y="989.2">CLAUDE.md + hooks + subagents.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="502.5" y="1022.2">lessons 10-11</tspan></text>
+<rect x="965.0" y="874.0" width="452.5" height="174.0" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="985.0" y="912.9">→ Client SDK + Messages API</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="985.0" y="949.2">You call the API from your</tspan><tspan x="985.0" y="969.2">Node service and own the tool</tspan><tspan x="985.0" y="989.2">loop, retries and logging.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="985.0" y="1022.2">lessons 03-06</tspan></text>
+<rect x="1447.5" y="874.0" width="452.5" height="174.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="912.9">→ Agent SDK / Managed Agents</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="949.2">Agent SDK: Claude Code&#x27;s loop as</tspan><tspan x="1467.5" y="969.2">a library. Managed Agents:</tspan><tspan x="1467.5" y="989.2">Anthropic hosts loop + sandbox.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="1022.2">lesson 07</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1128.4">3. Giving Claude what it needs</tspan></text>
+<rect x="764.64" y="1160.0" width="370.71999999999997" height="54" rx="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="1193.9">? What does Claude need?</tspan></text>
+<polyline points="950,1214.0 950,1244.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="226.25,1244.0 1673.75,1244.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="226.25,1244.0 226.25,1294.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="708.75,1244.0 708.75,1294.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="1191.25,1244.0 1191.25,1294.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="1673.75,1244.0 1673.75,1294.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<rect x="114.72000000000001" y="1249.0" width="223.05999999999997" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="226.25" y="1268.2">Facts it doesn&#x27;t know</tspan></text>
+<rect x="582.4300000000001" y="1249.0" width="252.64" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="708.75" y="1268.2">To act or read live data</tspan></text>
+<rect x="1020.56" y="1249.0" width="341.38" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="1191.25" y="1268.2">Same integration for many AI apps</tspan></text>
+<rect x="1547.43" y="1249.0" width="252.64" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="1673.75" y="1268.2">Output my code can parse</tspan></text>
+<rect x="0.0" y="1298.0" width="452.5" height="174.0" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20.0" y="1336.9">→ Retrieval or web search</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20.0" y="1373.2">Send the relevant docs, or</tspan><tspan x="20.0" y="1393.2">enable web search / fetch for</tspan><tspan x="20.0" y="1413.2">public, current information.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="20.0" y="1446.2">lessons 01, 04</tspan></text>
+<rect x="482.5" y="1298.0" width="452.5" height="174.0" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502.5" y="1336.9">→ A tool</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502.5" y="1373.2">Your function with a schema;</tspan><tspan x="502.5" y="1393.2">permission checks inside the</tspan><tspan x="502.5" y="1413.2">tool code, not the prompt.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="502.5" y="1446.2">lesson 04</tspan></text>
+<rect x="965.0" y="1298.0" width="452.5" height="174.0" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="985.0" y="1336.9">→ An MCP server</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="985.0" y="1373.2">Wrap the system once; Claude</tspan><tspan x="985.0" y="1393.2">Code, the app and your agents</tspan><tspan x="985.0" y="1413.2">can all connect to it.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="985.0" y="1446.2">lesson 08</tspan></text>
+<rect x="1447.5" y="1298.0" width="452.5" height="174.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="1336.9">→ Structured outputs</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="1373.2">JSON schema in output_config:</tspan><tspan x="1467.5" y="1393.2">always valid shape. Still check</tspan><tspan x="1467.5" y="1413.2">the values yourself.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="1446.2">lesson 05</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1552.4">4. Model and effort</tspan></text>
+<rect x="758.26" y="1584.0" width="383.47999999999996" height="54" rx="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="1617.9">? Which model and effort?</tspan></text>
+<polyline points="950,1638.0 950,1668.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="226.25,1668.0 1673.75,1668.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="226.25,1668.0 226.25,1718.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="708.75,1668.0 708.75,1718.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="1191.25,1668.0 1191.25,1718.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="1673.75,1668.0 1673.75,1718.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<rect x="104.86000000000001" y="1673.0" width="242.77999999999997" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="226.25" y="1692.2">High volume, easy tasks</tspan></text>
+<rect x="656.38" y="1673.0" width="104.74" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="708.75" y="1692.2">Most work</tspan></text>
+<rect x="1074.79" y="1673.0" width="232.92" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="1191.25" y="1692.2">Speed and intelligence</tspan></text>
+<rect x="1517.85" y="1673.0" width="311.79999999999995" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="1673.75" y="1692.2">Hardest reasoning, long agents</tspan></text>
+<rect x="0.0" y="1722.0" width="452.5" height="154.0" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20.0" y="1760.9">→ Haiku 5.5, low effort</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20.0" y="1797.2">Classify, extract, route.</tspan><tspan x="20.0" y="1817.2">Fastest and cheapest.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="20.0" y="1850.2">lessons 01, 05</tspan></text>
+<rect x="482.5" y="1722.0" width="452.5" height="154.0" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502.5" y="1760.9">→ Opus 5.5 (default)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502.5" y="1797.2">The docs&#x27; starting point.</tspan><tspan x="502.5" y="1817.2">Default effort medium.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="502.5" y="1850.2">lesson 01</tspan></text>
+<rect x="965.0" y="1722.0" width="452.5" height="154.0" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="985.0" y="1760.9">→ Sonnet 5.5</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="985.0" y="1797.2">Good middle ground for</tspan><tspan x="985.0" y="1817.2">interactive features.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="985.0" y="1850.2">lesson 01</tspan></text>
+<rect x="1447.5" y="1722.0" width="452.5" height="154.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="1760.9">→ Fable 5.2, high effort</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="1797.2">Use where evals on Opus</tspan><tspan x="1467.5" y="1817.2">still fall short.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="1850.2">lessons 01, 05</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="1956.4">5. Cutting cost</tspan></text>
+<rect x="649.8" y="1988.0" width="600.4" height="54" rx="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="2021.9">? The bill is too high. What&#x27;s driving it?</tspan></text>
+<polyline points="950,2042.0 950,2072.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="226.25,2072.0 1673.75,2072.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="226.25,2072.0 226.25,2122.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="708.75,2072.0 708.75,2122.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="1191.25,2072.0 1191.25,2122.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="1673.75,2072.0 1673.75,2122.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<rect x="90.07000000000002" y="2077.0" width="272.35999999999996" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="226.25" y="2096.2">Same big prefix every call</tspan></text>
+<rect x="582.4300000000001" y="2077.0" width="252.64" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="708.75" y="2096.2">Nobody is waiting for it</tspan></text>
+<rect x="1045.21" y="2077.0" width="292.08" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="1191.25" y="2096.2">Easy requests on a big model</tspan></text>
+<rect x="1537.57" y="2077.0" width="272.35999999999996" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="1673.75" y="2096.2">Conversations keep growing</tspan></text>
+<rect x="0.0" y="2126.0" width="452.5" height="174.0" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20.0" y="2164.9">→ Prompt caching</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20.0" y="2201.2">Fixed parts first, nothing that</tspan><tspan x="20.0" y="2221.2">changes before the breakpoint.</tspan><tspan x="20.0" y="2241.2">Check cache_read tokens.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="20.0" y="2274.2">lesson 06</tspan></text>
+<rect x="482.5" y="2126.0" width="452.5" height="174.0" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502.5" y="2164.9">→ Batch API</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502.5" y="2201.2">50% cheaper, done within 24 h.</tspan><tspan x="502.5" y="2221.2">Match results by custom_id.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="502.5" y="2274.2">lesson 06</tspan></text>
+<rect x="965.0" y="2126.0" width="452.5" height="174.0" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="985.0" y="2164.9">→ Model routing</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="985.0" y="2201.2">Send easy traffic to Haiku /</tspan><tspan x="985.0" y="2221.2">Sonnet; keep big models for</tspan><tspan x="985.0" y="2241.2">hard cases.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="985.0" y="2274.2">lessons 01, 06</tspan></text>
+<rect x="1447.5" y="2126.0" width="452.5" height="174.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="2164.9">→ Compaction / context editing</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="2201.2">Summarise old turns, clear old</tspan><tspan x="1467.5" y="2221.2">tool results, retrieve only</tspan><tspan x="1467.5" y="2241.2">what&#x27;s relevant.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="2274.2">lesson 06</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2380.4">6. Troubleshooting</tspan></text>
+<rect x="637.04" y="2412.0" width="625.92" height="54" rx="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="2445.9">? Something is going wrong. What do you see?</tspan></text>
+<polyline points="950,2466.0 950,2496.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="226.25,2496.0 1673.75,2496.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="226.25,2496.0 226.25,2546.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="708.75,2496.0 708.75,2546.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="1191.25,2496.0 1191.25,2546.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="1673.75,2496.0 1673.75,2546.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<rect x="109.79" y="2501.0" width="232.92" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="226.25" y="2520.2">429 / 500 / 529 errors</tspan></text>
+<rect x="631.73" y="2501.0" width="154.04" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="708.75" y="2520.2">Answer cut off</tspan></text>
+<rect x="1060.0" y="2501.0" width="262.5" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="1191.25" y="2520.2">Wrong or invented answers</tspan></text>
+<rect x="1537.57" y="2501.0" width="272.35999999999996" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="1673.75" y="2520.2">Claude Code ignores a rule</tspan></text>
+<rect x="0.0" y="2550.0" width="452.5" height="174.0" rx="12" fill="#ffc9c9" stroke="#e03131" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20.0" y="2588.9">→ Backoff + retry, fallback</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20.0" y="2625.2">Respect retry-after, jitter,</tspan><tspan x="20.0" y="2645.2">log request_id; fallback model</tspan><tspan x="20.0" y="2665.2">for critical paths.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="20.0" y="2698.2">lesson 03</tspan></text>
+<rect x="482.5" y="2550.0" width="452.5" height="174.0" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502.5" y="2588.9">→ Raise max_tokens</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502.5" y="2625.2">stop_reason = max_tokens.</tspan><tspan x="502.5" y="2645.2">Thinking counts toward it too.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="502.5" y="2698.2">lessons 03, 05</tspan></text>
+<rect x="965.0" y="2550.0" width="452.5" height="174.0" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="985.0" y="2588.9">→ Ground it + evals</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="985.0" y="2625.2">Sources, &#x27;I don&#x27;t know&#x27; allowed,</tspan><tspan x="985.0" y="2645.2">eval set in CI, human review</tspan><tspan x="985.0" y="2665.2">for risky output.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="985.0" y="2698.2">lessons 02, 13</tspan></text>
+<rect x="1447.5" y="2550.0" width="452.5" height="174.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="2588.9">→ Move it to a hook</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="2625.2">If emphasis in CLAUDE.md</tspan><tspan x="1467.5" y="2645.2">doesn&#x27;t work, enforce it with</tspan><tspan x="1467.5" y="2665.2">a hook or deny rule.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="2698.2">lesson 10</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="2804.4">7. Workflow patterns</tspan></text>
+<rect x="790.1600000000001" y="2836.0" width="319.67999999999995" height="54" rx="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="2869.9">? Workflow or agent?</tspan></text>
+<polyline points="950,2890.0 950,2920.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="226.25,2920.0 1673.75,2920.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="226.25,2920.0 226.25,2970.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="708.75,2920.0 708.75,2970.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="1191.25,2920.0 1191.25,2970.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<polyline points="1673.75,2920.0 1673.75,2970.0" fill="none" stroke="#868e96" stroke-width="2" opacity="1.0"/>
+<rect x="119.65" y="2925.0" width="213.2" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="226.25" y="2944.2">Fixed steps in order</tspan></text>
+<rect x="582.4300000000001" y="2925.0" width="252.64" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="708.75" y="2944.2">Different kinds of input</tspan></text>
+<rect x="1099.44" y="2925.0" width="183.61999999999998" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="1191.25" y="2944.2">Independent parts</tspan></text>
+<rect x="1547.43" y="2925.0" width="252.64" height="27" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="middle" opacity="1.0"><tspan x="1673.75" y="2944.2">Steps can&#x27;t be predicted</tspan></text>
+<rect x="0.0" y="2974.0" width="452.5" height="174.0" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20.0" y="3012.9">→ Prompt chaining</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="20.0" y="3049.2">Step 1 output feeds step 2,</tspan><tspan x="20.0" y="3069.2">with code checks between.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="20.0" y="3122.2">lesson 07</tspan></text>
+<rect x="482.5" y="2974.0" width="452.5" height="174.0" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502.5" y="3012.9">→ Routing</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="502.5" y="3049.2">Classify first, then send to</tspan><tspan x="502.5" y="3069.2">the right prompt / model.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="502.5" y="3122.2">lesson 07</tspan></text>
+<rect x="965.0" y="2974.0" width="452.5" height="174.0" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="985.0" y="3012.9">→ Parallelization</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="985.0" y="3049.2">Run parts at once, or the</tspan><tspan x="985.0" y="3069.2">same task N times and vote.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="985.0" y="3122.2">lesson 07</tspan></text>
+<rect x="1447.5" y="2974.0" width="452.5" height="174.0" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="3012.9">→ An agent, with limits</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="3049.2">Max iterations, budget,</tspan><tspan x="1467.5" y="3069.2">timeout, least privilege,</tspan><tspan x="1467.5" y="3089.2">approvals for risky actions.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1467.5" y="3122.2">lesson 07</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="3228.4">8. Before you ship (lesson 13)</tspan></text>
+<rect x="0" y="3258.0" width="1900" height="90" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="950.0" y="3308.8">Auth + rate limits before the model · gateway with routing, caching, retries · validate output like user input · eval set in CI · log model, prompt version, tokens, request_id · alert on cost and failures</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="3418.4">9. The two trade-offs behind every branch</tspan></text>
+<rect x="0" y="3448.0" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="22" y="3485.8">⚖ Trade-off: Instruction vs enforcement</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="22" y="3526.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="3553.1">Instructions (CLAUDE.md, skills): flexible, Claude judges</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="22" y="3589.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="3616.6">Not guaranteed: a rule can be skipped on a given turn</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="22" y="3653.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="40" y="3680.1">Prefer instructions; move only must-never / must-always</tspan><tspan x="40" y="3702.6">rules into hooks, deny rules or CI</tspan></text>
+<rect x="980" y="3448.0" width="920" height="278.0" rx="12" fill="#e3fafc" stroke="#0c8599" stroke-width="2" stroke-dasharray="8 6" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#0c8599" text-anchor="start" opacity="1.0"><tspan x="1002" y="3485.8">⚖ Trade-off: Simple vs powerful</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="1002" y="3526.0">✓ Pros</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="3553.1">Agents, big models, high effort: handle hard, open tasks</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#e03131" text-anchor="start" opacity="1.0"><tspan x="1002" y="3589.5">✗ Cons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="3616.6">More cost, latency and ways to fail</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="1002" y="3653.0">→ Best practice</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1020" y="3680.1">Start with one prompt + tools on the cheapest model that</tspan><tspan x="1020" y="3702.6">passes evals; add power only where evals demand it</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" fill="#1971c2" text-anchor="start" opacity="1.0"><tspan x="0" y="3796.4">10. Test yourself</tspan></text>
+<rect x="0" y="3826.0" width="1900" height="413.25" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3865.8">◎ Interview check</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="22" y="3904.8">Q: A naming convention for every file: where?</tspan><tspan x="22" y="3928.6">A: CLAUDE.md.</tspan><tspan x="22" y="3952.3"></tspan><tspan x="22" y="3976.1">Q: &#x27;Never edit src/gen/&#x27;: where?</tspan><tspan x="22" y="3999.8">A: A hook or deny rule: it must not be skippable.</tspan><tspan x="22" y="4023.6"></tspan><tspan x="22" y="4047.3">Q: Your release-notes procedure with a script: where?</tspan><tspan x="22" y="4071.1">A: A skill.</tspan><tspan x="22" y="4094.8"></tspan><tspan x="22" y="4118.6">Q: Nightly re-summarising of 50k records: which API feature?</tspan><tspan x="22" y="4142.3">A: The Batch API.</tspan><tspan x="22" y="4166.1"></tspan><tspan x="22" y="4189.8">Q: The same GitHub integration for Claude Code and your agent?</tspan><tspan x="22" y="4213.6">A: An MCP server.</tspan></text>
+<ellipse cx="2232.72" cy="520.0" rx="242.71999999999997" ry="60.25" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<polyline points="1988.0,520.0 1740.62,520.0" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="2232.72" y="502.9">Context window</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="2232.72" y="529.5">Everything the model sees in one</tspan><tspan x="2232.72" y="549.5">request, measured in tokens.</tspan></text>
+</svg>

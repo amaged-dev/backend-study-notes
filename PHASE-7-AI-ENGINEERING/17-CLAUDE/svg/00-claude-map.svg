@@ -2,7 +2,7 @@
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
 <rect x="-30" y="-30" width="2160" height="1594.5" fill="#ffffff"/>
 <text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="0" y="43.7">Claude: Models, API, Agents &amp; Tools — Study Map</tspan></text>
-<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Phase 7 · AI engineering. Study in order (01 → 13). Facts checked against Anthropic docs, Dec 2026.</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="0" y="86.9">Phase 7 · AI engineering. Study in order (01 → 14). Facts checked against Anthropic docs, Dec 2026.</tspan></text>
 <ellipse cx="1574.3" cy="46.435" rx="74.3" ry="46.435" fill="#fff4e6" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
 <text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#e8590c" text-anchor="middle" opacity="1.0"><tspan x="1574.3" y="39.3">Term</tspan></text>
 <text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1.0"><tspan x="1574.3" y="65.9">explained</tspan></text>
@@ -63,11 +63,15 @@
 <text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="1560" y="925.0">12 · The Claude App</tspan></text>
 <text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="1560" y="968.1">projects, memory, research,</tspan><tspan x="1560" y="989.4">connectors, artifacts</tspan></text>
 <polyline points="1484,965 1536,965" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
-<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#c2255c" text-anchor="start" opacity="1.0"><tspan x="0" y="1184.7">Production</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="26" fill="#c2255c" text-anchor="start" opacity="1.0"><tspan x="0" y="1184.7">Production &amp; wrap-up</tspan></text>
 <rect x="300" y="1110" width="560" height="150" rx="12" fill="#ffc9c9" stroke="#c2255c" stroke-width="2" opacity="1.0"/>
 <text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="320" y="1145.0">13 · Shipping Claude Features</tspan></text>
 <text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="320" y="1188.2">architecture, checklist,</tspan><tspan x="320" y="1209.4">logging, alerts</tspan></text>
 <polyline points="1820,1044 580,1106" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
+<rect x="920" y="1110" width="560" height="150" rx="12" fill="#ffc9c9" stroke="#c2255c" stroke-width="2" opacity="1.0"/>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="940" y="1145.0">14 · Decision Guide (summary)</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="940" y="1188.2">want X? go to Y:</tspan><tspan x="940" y="1209.4">the whole track as decisions</tspan></text>
+<polyline points="864,1185 916,1185" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" opacity="1.0"/>
 <rect x="300" y="1290" width="1800" height="124.5" rx="12" fill="#e9ecef" stroke="#495057" stroke-width="2" opacity="1.0"/>
 <text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="322" y="1328.9">Related lessons elsewhere</tspan></text>
 <text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="322" y="1365.1">• 08-SYSTEM-DESIGN/FAILURE-SCENARIOS 02 (LLM down / cost), 06 (versioned KB), 07 (wrong answers)</tspan><tspan x="322" y="1387.6">• 04-SECURITY (auth, injection) · 11-PRODUCTION (observability) · 06-CACHING-MESSAGING (queues)</tspan></text>

@@ -124,7 +124,7 @@
 <rect x="280" y="2810" width="600" height="300" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
 <text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="300" y="2845.8">17 · Claude: API, Agents &amp; Tools</tspan></text>
 <text font-family="'SF Mono',Menlo,Consolas,monospace" font-size="15" fill="#495057" text-anchor="start" opacity="1.0"><tspan x="300" y="2876.2">Study/PHASE-7-AI-ENGINEERING/17-CLAUDE</tspan></text>
-<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="300" y="2909.2">models &amp; prompting · Messages API · tool use</tspan><tspan x="300" y="2929.2">structured outputs · caching &amp; batch · agents</tspan><tspan x="300" y="2949.2">MCP · skills · Claude Code · Claude app</tspan><tspan x="300" y="2969.2">13 lessons</tspan></text>
+<text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start" opacity="1.0"><tspan x="300" y="2909.2">models &amp; prompting · Messages API · tool use</tspan><tspan x="300" y="2929.2">structured outputs · caching &amp; batch · agents</tspan><tspan x="300" y="2949.2">MCP · skills · Claude Code · Claude app</tspan><tspan x="300" y="2969.2">14 lessons (incl. decision guide)</tspan></text>
 <text font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#2f9e44" text-anchor="start" opacity="1.0"><tspan x="300" y="3095.2">✓ done</tspan></text>
 <polyline points="580,2744 580,2806" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)" opacity="1.0"/>
 </svg>
